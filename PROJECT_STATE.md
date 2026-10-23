@@ -1,7 +1,8 @@
 # Nirvana 0.4.0 — overnight stability checkpoint
 
 Updated 2026-10-17. Workspace: `E:\Nirvana`. Use the current source checkout;
-historical wheels remain unchanged. No Git repository is present.
+historical wheels remain unchanged. A local Git repository was created on
+2026-10-23 (branch `main`, no remote); earlier sections predate it.
 
 ## Handoff re-verification — 2026-10-23
 

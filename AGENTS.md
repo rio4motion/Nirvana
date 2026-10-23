@@ -105,10 +105,12 @@ recorded the result.
   wrong, change it only with a written justification in the sprint report.
 - Regenerate a `.luau` example only when compiler output changes on purpose. Use
   UTF-8 with LF line endings and list it as modified.
-- **Git:** none exists in this workspace. Before editing source files, snapshot
-  them to `.tools/<sprint>-baseline/` with a SHA-256 manifest, as earlier sprints
-  did. Do not delete files, reset the workspace or rebuild `dist/` unless the
-  owner asks for it.
+- **Git:** a local repository exists since 2026-10-23 (branch `main`, no remote).
+  Work on a task branch, and commit only when the owner asks. `.gitattributes`
+  keeps every file byte-for-byte (`* -text`); do not remove it, because LF
+  examples and SHA-256 manifests depend on exact bytes. Older sprints used
+  `.tools/<sprint>-baseline/` snapshots instead of Git. Do not delete files,
+  reset or force-push, or rebuild `dist/` unless the owner asks for it.
 
 ## English and Romanian support (required)
 
