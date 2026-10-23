@@ -1,0 +1,26 @@
+# Aceeași scenă ca demo.nir, în limba română.
+creează o piesă numită house
+creează o piesă numită tower
+creează o piesă numită stage
+creează 2 piese
+
+colorează toate piesele în albastru
+colorează house în verde
+colorează stage în portocaliu
+colorează piesa numărul 4 în roșu
+colorează piesa numărul 5 în mov
+
+dimensionează house la 8 8 8
+dimensionează tower la 6 14 6
+dimensionează stage la 10 4 8
+dimensionează piesa numărul 4 la 4 4 4
+dimensionează piesa numărul 5 la 4 4 4
+
+mută house la -16 4 -20
+mută tower la 0 7 -20
+mută stage la 16 2 -20
+mută piesa numărul 4 la -5 2 -6
+mută piesa numărul 5 la 5 2 -6
+
+ancorează toate piesele
+pune toate piesele în workspace

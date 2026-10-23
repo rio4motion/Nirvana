@@ -1,0 +1,62 @@
+# Numere, text, valori adevărat/fals, expresii și modificarea valorilor.
+reține score ca 0
+reține title ca "Welcome" .. " to Nirvana!"
+reține enabled ca adevărat
+reține width ca (2 + 2) * 6
+reține channel ca 180
+setează score la 0
+
+creează o piesă numită platform
+dimensionează platform la width 1 12
+mută platform la 0 1 0
+ancorează platform
+schimbă platform proprietatea transparență la 0.2
+schimbă platform proprietatea reflexie la 0.1
+schimbă platform proprietatea material la neon
+schimbă platform proprietatea coliziune la adevărat
+schimbă platform proprietatea atingere la adevărat
+schimbă platform proprietatea interogare la adevărat
+schimbă platform proprietatea umbră la fals
+schimbă platform proprietatea fărămasă la adevărat
+
+acțiune decorate cu blue
+pictează platform rgb 40 channel blue
+afișează title
+sfârșit
+execută decorate cu 255
+
+cât timp score < 3
+mărește score cu 1
+sfârșit
+dacă enabled și (score == 3)
+afișează "Ready!"
+altfel dacă score < 0
+afișează "Check the score."
+altfel
+afișează "Keep going."
+sfârșit
+
+# Contorul este local; fiecare repetare creează propria piesă tile.
+numără index de la 1 până la 4
+dacă index == 2
+continuă bucla
+sfârșit
+dacă index == 4
+oprește bucla
+sfârșit
+reține x ca (index - 2) * 6
+creează o piesă numită tile
+dimensionează tile la 4 1 4
+mută tile la x 3 0
+ancorează tile
+sfârșit
+
+repetă score - 1 ori
+afișează title
+sfârșit
+când jucătorul atinge platform
+rănește jucătorul cu 2
+sfârșit
+când jucătorul nu mai atinge platform
+vindecă jucătorul cu 1
+sfârșit

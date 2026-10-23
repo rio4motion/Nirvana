@@ -1,0 +1,19 @@
+# Equivalent object verbs: create / build / make / spawn
+store height as 3
+spawn a part named "Platform"
+set the size of Platform to 12, 1, 12
+set the position of Platform to -1.5, height plus 2, 0
+fix Platform
+adjust Platform property material to neon
+
+define action raisePlatform with amount
+    position Platform at -1.5, height + amount, 0
+finish
+
+for step from 1 to 3
+    call raisePlatform with step
+finish
+
+on player touching Platform
+    print "Welcome!"
+finish

@@ -1,0 +1,8 @@
+{
+  "creations": 2048,
+  "live_parts": 4096,
+  "creation_rate": 256,
+  "creation_burst": 2048,
+  "loop_iterations": 20000,
+  "action_calls": 20000
+}

@@ -1,0 +1,6 @@
+creează o funcție numită doubleNumber care primește un număr numit value și returnează un număr
+    returnează value * 2
+sfârșit
+
+execută funcția numită doubleNumber cu 5 și salvează răspunsul ca doubledValue
+afișează doubledValue

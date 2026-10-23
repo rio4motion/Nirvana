@@ -1,0 +1,20 @@
+# Defining these functions does not run their bodies.
+create a function called openDoor
+    show "Opening door!"
+end
+
+the function greetPlayer with text called playerName
+    show playerName
+end
+
+function giveReward with text playerName, number amount returns number
+    show playerName
+    show amount
+    return amount
+end
+
+run the function called openDoor
+run the function called greetPlayer with "Alex"
+run the function called giveReward with "Alex", 10
+# The returned number is discarded in both statement forms.
+giveReward("Mara", 20)

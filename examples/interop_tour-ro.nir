@@ -1,0 +1,18 @@
+# Numele API sunt identice in ambele limbi. Se accepta doar registrul documentat.
+creeaza o piesa numita Door
+include Door in workspace
+retine location ca vector3(0, 5, 0)
+schimba Door proprietatea pozitie la location
+retine tint ca rgb(20, 160, 220)
+coloreaza Door tint
+retine finish ca material("Neon")
+schimba Door material la finish
+retine doorRef ca object("Door")
+retine isPart ca method(doorRef, "IsA", "BasePart")
+retine fullName ca method(doorRef, "GetFullName")
+retine playersService ca service("Players")
+afiseaza read_property(playersService, "Name")
+afiseaza fullName
+afiseaza string_upper("hello") .. string_sub(" world!", 1, 7)
+afiseaza math_clamp(math_abs(-10), 0, 5)
+apeleaza metoda IsA pe Door cu "BasePart"

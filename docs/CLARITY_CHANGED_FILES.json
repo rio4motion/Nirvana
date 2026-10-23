@@ -1,0 +1,45 @@
+{
+  "date": "2026-10-16",
+  "baseline": "Local before-edit snapshot and SHA-256 manifest; no Git repository",
+  "modified": [
+    "PROJECT_STATE.md",
+    "README.md",
+    "docs/DEVELOPER_HANDBOOK.md",
+    "docs/EDITOR.md",
+    "docs/LANGUAGE_PACKS.md",
+    "docs/M3_LANGUAGE.md",
+    "nirvana/assistance.py",
+    "nirvana/data/instructions.json",
+    "nirvana/definitions.py",
+    "nirvana/expansion_pack.py",
+    "nirvana/expansion_semantics.py",
+    "nirvana/language_pack.py",
+    "nirvana/packs/en.json",
+    "nirvana/packs/ro.json",
+    "nirvana/parser.py",
+    "tests/test_m3.py",
+    "tools/build_catalog.py",
+    "tools/verify_luau.py"
+  ],
+  "created": [
+    "NEXT_STEPS.md",
+    "docs/CLARITY_CHANGED_FILES.json",
+    "docs/CLARITY_SPRINT.md",
+    "docs/NIRVANA_FEATURE_TRACKER.md",
+    "examples/natural_functions-ro.luau",
+    "examples/natural_functions-ro.nir",
+    "examples/natural_functions.luau",
+    "examples/natural_functions.nir",
+    "nirvana/function_syntax.py",
+    "tests/test_clarity.py",
+    "tools/verify_editor_clarity.cjs"
+  ],
+  "excluded": [
+    ".tools local verification artifacts",
+    "__pycache__"
+  ],
+  "original_examples_unchanged": true,
+  "ir_and_backend_unchanged": true,
+  "frozen_fixtures_unchanged": true,
+  "fixed_checklist_unchanged": true
+}

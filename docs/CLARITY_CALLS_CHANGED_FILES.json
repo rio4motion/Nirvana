@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-16",
+  "scope": "Clarity sprint 2: natural and explicitly approved compact statement calls",
+  "baseline": ".tools/calls-baseline and calls-baseline-hashes.json; no Git repository",
+  "modified": [
+    "NEXT_STEPS.md",
+    "PROJECT_STATE.md",
+    "README.md",
+    "docs/CLARITY_SPRINT.md",
+    "docs/DEVELOPER_HANDBOOK.md",
+    "docs/EDITOR.md",
+    "docs/LANGUAGE_PACKS.md",
+    "docs/M3_LANGUAGE.md",
+    "docs/NIRVANA_FEATURE_TRACKER.md",
+    "nirvana/assistance.py",
+    "nirvana/data/instructions.json",
+    "nirvana/expansion_pack.py",
+    "nirvana/expansion_semantics.py",
+    "nirvana/m2_semantics.py",
+    "nirvana/packs/en.json",
+    "nirvana/packs/ro.json",
+    "nirvana/parser.py",
+    "tools/build_catalog.py",
+    "tools/verify_luau.py"
+  ],
+  "created": [
+    "docs/CLARITY_CALLS_CHANGED_FILES.json",
+    "docs/CLARITY_SPRINT_2.md",
+    "examples/natural_calls-ro.luau",
+    "examples/natural_calls-ro.nir",
+    "examples/natural_calls.luau",
+    "examples/natural_calls.nir",
+    "nirvana/function_calls.py",
+    "tests/test_function_calls.py",
+    "tools/verify_editor_calls.cjs"
+  ],
+  "preservation": {
+    "previous_examples_unchanged": true,
+    "nir_and_backend_helpers_unchanged": true,
+    "previous_tests_and_fixtures_unchanged": true,
+    "fixed_checklist_unchanged": true
+  },
+  "excluded": [
+    ".tools snapshots and verification logs",
+    "__pycache__"
+  ]
+}

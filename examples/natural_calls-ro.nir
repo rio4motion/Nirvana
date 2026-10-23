@@ -1,0 +1,20 @@
+# Definirea funcțiilor nu execută instrucțiunile lor.
+creeaza o functie numita openDoor
+    afiseaza "Opening door!"
+sfarsit
+
+functia greetPlayer cu text numit playerName
+    afiseaza playerName
+sfarsit
+
+functie giveReward cu text playerName, numar amount returneaza numar
+    afiseaza playerName
+    afiseaza amount
+    returneaza amount
+sfarsit
+
+executa functia numita openDoor
+executa functia numita greetPlayer cu "Alex"
+executa functia numita giveReward cu "Alex", 10
+# Rezultatul numeric este ignorat în ambele forme de apel.
+giveReward("Mara", 20)

@@ -1,0 +1,26 @@
+# Aceleași funcții; identificatorii și textul rămân neschimbate.
+functia totalReward cu o lista numita amounts returneaza un numar
+    retine total ca 0
+    pentru fiecare amount in amounts
+        mareste total cu amount
+    sfarsit
+    returneaza total
+sfarsit
+
+creeaza o functie numita doubleNumber care primeste un numar numit value si returneaza un numar
+    returneaza value * 2
+sfarsit
+
+creeaza o functie numita greetPlayer care primeste text numit playerName
+    afiseaza playerName
+sfarsit
+
+creeaza o functie numita openDoor
+    afiseaza "Opening door"
+sfarsit
+
+retine rewards ca [2, 3, 5]
+retine payout ca doubleNumber(totalReward(rewards))
+creeaza un dictionar numit settings
+seteaza intrarea Bonus din settings la payout
+afiseaza settings["Bonus"]

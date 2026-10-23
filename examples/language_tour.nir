@@ -1,0 +1,62 @@
+# Numbers, text, booleans, expressions, and changing existing values.
+remember score as 0
+remember title as "Welcome" .. " to Nirvana!"
+remember enabled as true
+remember width as (2 + 2) * 6
+remember channel as 180
+set score to 0
+
+build a part called platform
+size platform to width 1 12
+move platform to 0 1 0
+anchor platform
+change platform property transparency to 0.2
+change platform property reflectance to 0.1
+change platform property material to neon
+change platform property cancollide to true
+change platform property cantouch to true
+change platform property canquery to true
+change platform property castshadow to false
+change platform property massless to true
+
+action decorate with blue
+paint platform rgb 40 channel blue
+show title
+end
+do decorate with 255
+
+while score < 3
+increase score by 1
+end
+if enabled and (score == 3)
+show "Ready!"
+otherwise if score < 0
+show "Check the score."
+otherwise
+show "Keep going."
+end
+
+# The counter is local; each iteration has its own tile object.
+count index from 1 to 4
+if index == 2
+continue
+end
+if index == 4
+break
+end
+remember x as (index - 2) * 6
+build a part called tile
+size tile to 4 1 4
+move tile to x 3 0
+anchor tile
+end
+
+repeat score - 1 times
+show title
+end
+when player touches platform
+damage player by 2
+end
+when player stops touching platform
+heal player by 1
+end

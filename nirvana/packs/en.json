@@ -1,0 +1,2856 @@
+{
+  "schema_version": 1,
+  "id": "en",
+  "name": "English",
+  "rules": [
+    {
+      "op": "create",
+      "pattern": "build a part",
+      "defaults": {
+        "count": 1
+      }
+    },
+    {
+      "op": "create",
+      "pattern": "build a part called {name}",
+      "defaults": {
+        "count": 1
+      }
+    },
+    {
+      "op": "create",
+      "pattern": "build {count} parts",
+      "defaults": {}
+    },
+    {
+      "op": "create",
+      "pattern": "build a part without a parent",
+      "defaults": {
+        "count": 1,
+        "unparented": true
+      }
+    },
+    {
+      "op": "create",
+      "pattern": "build a part called {name} without a parent",
+      "defaults": {
+        "count": 1,
+        "unparented": true
+      }
+    },
+    {
+      "op": "color",
+      "pattern": "color {reference} {color}",
+      "defaults": {}
+    },
+    {
+      "op": "rgb",
+      "pattern": "paint {reference} rgb {r} {g} {b}",
+      "defaults": {}
+    },
+    {
+      "op": "parent",
+      "pattern": "place {reference} in {container}",
+      "defaults": {}
+    },
+    {
+      "op": "size",
+      "pattern": "size {reference} to {x} {y} {z}",
+      "defaults": {}
+    },
+    {
+      "op": "position",
+      "pattern": "move {reference} to {x} {y} {z}",
+      "defaults": {}
+    },
+    {
+      "op": "anchor",
+      "pattern": "anchor {reference}",
+      "defaults": {
+        "value": true
+      }
+    },
+    {
+      "op": "anchor",
+      "pattern": "unanchor {reference}",
+      "defaults": {
+        "value": false
+      }
+    },
+    {
+      "op": "name",
+      "pattern": "name {reference} as {name}",
+      "defaults": {}
+    },
+    {
+      "op": "if",
+      "pattern": "if {condition}",
+      "defaults": {}
+    },
+    {
+      "op": "otherwise",
+      "pattern": "otherwise",
+      "defaults": {}
+    },
+    {
+      "op": "end",
+      "pattern": "end",
+      "defaults": {}
+    },
+    {
+      "op": "remember",
+      "pattern": "remember {name} as {value}",
+      "defaults": {}
+    },
+    {
+      "op": "increase",
+      "pattern": "increase {name} by {amount}",
+      "defaults": {}
+    },
+    {
+      "op": "decrease",
+      "pattern": "decrease {name} by {amount}",
+      "defaults": {}
+    },
+    {
+      "op": "repeat",
+      "pattern": "repeat {count} times",
+      "defaults": {}
+    },
+    {
+      "op": "wait",
+      "pattern": "wait {seconds} seconds",
+      "defaults": {}
+    },
+    {
+      "op": "touch",
+      "pattern": "when player touches {reference}",
+      "defaults": {}
+    },
+    {
+      "op": "damage",
+      "pattern": "damage player by {amount}",
+      "defaults": {}
+    },
+    {
+      "op": "heal",
+      "pattern": "heal player by {amount}",
+      "defaults": {}
+    },
+    {
+      "op": "destroy",
+      "pattern": "destroy {reference}",
+      "defaults": {}
+    },
+    {
+      "op": "action",
+      "pattern": "action {name}",
+      "defaults": {}
+    },
+    {
+      "op": "action",
+      "pattern": "action {name} with {parameter}",
+      "defaults": {}
+    },
+    {
+      "op": "call",
+      "pattern": "do {name}",
+      "defaults": {}
+    },
+    {
+      "op": "call",
+      "pattern": "do {name} with {amount}",
+      "defaults": {}
+    },
+    {
+      "op": "assign",
+      "pattern": "set {name} to {value}",
+      "defaults": {}
+    },
+    {
+      "op": "show",
+      "pattern": "show {value}",
+      "defaults": {}
+    },
+    {
+      "op": "elseif",
+      "pattern": "otherwise if {condition}",
+      "defaults": {}
+    },
+    {
+      "op": "while",
+      "pattern": "while {condition}",
+      "defaults": {}
+    },
+    {
+      "op": "count",
+      "pattern": "count {name} from {start} to {stop}",
+      "defaults": {}
+    },
+    {
+      "op": "break",
+      "pattern": "break",
+      "defaults": {}
+    },
+    {
+      "op": "continue",
+      "pattern": "continue",
+      "defaults": {}
+    },
+    {
+      "op": "property",
+      "pattern": "change {reference} property {property} to {value}",
+      "defaults": {}
+    },
+    {
+      "op": "untouch",
+      "pattern": "when player stops touching {reference}",
+      "defaults": {}
+    },
+    {
+      "op": "stat",
+      "pattern": "create a leaderboard stat named {name} starting at {value}",
+      "defaults": {}
+    },
+    {
+      "op": "number_stat",
+      "pattern": "create a numeric leaderboard stat named {name} starting at {value}",
+      "defaults": {}
+    },
+    {
+      "op": "stat_set",
+      "pattern": "set player stat {name} to {value}",
+      "defaults": {}
+    },
+    {
+      "op": "stat_increase",
+      "pattern": "increase player stat {name} by {amount}",
+      "defaults": {}
+    },
+    {
+      "op": "stat_decrease",
+      "pattern": "decrease player stat {name} by {amount}",
+      "defaults": {}
+    },
+    {
+      "op": "stat_reset",
+      "pattern": "reset player stat {name}",
+      "defaults": {}
+    },
+    {
+      "op": "stat_read",
+      "pattern": "read player's {name} into {alias}",
+      "defaults": {}
+    },
+    {
+      "op": "prompt",
+      "pattern": "attach an interaction prompt to {reference}",
+      "defaults": {}
+    },
+    {
+      "op": "prompt_key",
+      "pattern": "set interaction key of {reference} to {key}",
+      "defaults": {}
+    },
+    {
+      "op": "prompt_property",
+      "pattern": "configure prompt on {reference} property {property} to {value}",
+      "defaults": {}
+    },
+    {
+      "op": "interact",
+      "pattern": "when player interacts with {reference}",
+      "defaults": {}
+    },
+    {
+      "op": "instance",
+      "pattern": "create instance {class} named {name}",
+      "defaults": {}
+    },
+    {
+      "op": "parent_object",
+      "pattern": "put {reference} inside {container}",
+      "defaults": {}
+    },
+    {
+      "op": "find",
+      "pattern": "find {class} named {name} in {container} as {alias}",
+      "defaults": {}
+    },
+    {
+      "op": "method",
+      "pattern": "invoke method {method} on {reference} with {arguments}",
+      "defaults": {}
+    },
+    {
+      "op": "prompt_cooldown",
+      "pattern": "set interaction cooldown of {reference} to {seconds} seconds",
+      "defaults": {}
+    },
+    {
+      "op": "prompt_hold_duration",
+      "pattern": "set interaction hold duration of {reference} to {seconds} seconds",
+      "defaults": {}
+    },
+    {
+      "op": "hold_start",
+      "pattern": "when player starts holding interaction on {reference}",
+      "defaults": {}
+    },
+    {
+      "op": "hold_stop",
+      "pattern": "when player stops holding interaction on {reference}",
+      "defaults": {}
+    },
+    {
+      "op": "color_value",
+      "pattern": "restore color of {reference} from {value}",
+      "defaults": {}
+    },
+    {
+      "op": "material_value",
+      "pattern": "restore material of {reference} from {value}",
+      "defaults": {}
+    },
+    {
+      "op": "after",
+      "pattern": "after {seconds} seconds",
+      "defaults": {}
+    },
+    {
+      "op": "list",
+      "pattern": "create a list named {name}",
+      "defaults": {}
+    },
+    {
+      "op": "dictionary",
+      "pattern": "create a dictionary named {name}",
+      "defaults": {}
+    },
+    {
+      "op": "append",
+      "pattern": "append {value} to {collection}",
+      "defaults": {}
+    },
+    {
+      "op": "insert",
+      "pattern": "insert {value} at {index} in {collection}",
+      "defaults": {}
+    },
+    {
+      "op": "remove",
+      "pattern": "remove item {index} from {collection}",
+      "defaults": {}
+    },
+    {
+      "op": "index_set",
+      "pattern": "set {target} to {value}",
+      "defaults": {}
+    },
+    {
+      "op": "index_increase",
+      "pattern": "increase {target} by {amount}",
+      "defaults": {}
+    },
+    {
+      "op": "index_decrease",
+      "pattern": "decrease {target} by {amount}",
+      "defaults": {}
+    },
+    {
+      "op": "each",
+      "pattern": "for each {name} in {collection}",
+      "defaults": {}
+    },
+    {
+      "op": "each_pair",
+      "pattern": "for every key {key} and value {name} in {collection}",
+      "defaults": {}
+    },
+    {
+      "op": "function",
+      "pattern": "function {name} with {parameters} returns {type}",
+      "defaults": {}
+    },
+    {
+      "op": "return",
+      "pattern": "return {value}",
+      "defaults": {}
+    },
+    {
+      "op": "function",
+      "pattern": "the function {name} with {parameters} returns {type}",
+      "defaults": {
+        "natural": true
+      }
+    },
+    {
+      "op": "function",
+      "pattern": "create a function called {name}",
+      "defaults": {
+        "natural": true,
+        "procedure": true
+      }
+    },
+    {
+      "op": "function",
+      "pattern": "the function {name} returns {type}",
+      "defaults": {
+        "natural": true
+      }
+    },
+    {
+      "op": "function",
+      "pattern": "create a function called {name} that takes {parameters}",
+      "defaults": {
+        "natural": true,
+        "procedure": true
+      }
+    },
+    {
+      "op": "entry_set",
+      "pattern": "set dictionary entry {key} in {collection} to {value}",
+      "defaults": {}
+    },
+    {
+      "op": "function_call",
+      "pattern": "run the function called {name}",
+      "defaults": {}
+    },
+    {
+      "op": "function_call",
+      "pattern": "run the function called {name} with {arguments}",
+      "defaults": {}
+    },
+    {
+      "op": "function_answer",
+      "pattern": "run the function called {name} and save the answer as {answer}",
+      "defaults": {}
+    },
+    {
+      "op": "function_answer",
+      "pattern": "run the function called {name} with {arguments} and save the answer as {answer}",
+      "defaults": {}
+    }
+  ],
+  "vocabulary": {
+    "colors": {
+      "green": [
+        0,
+        255,
+        0
+      ],
+      "blue": [
+        0,
+        0,
+        255
+      ],
+      "red": [
+        255,
+        0,
+        0
+      ],
+      "yellow": [
+        255,
+        255,
+        0
+      ],
+      "white": [
+        255,
+        255,
+        255
+      ],
+      "black": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        255,
+        165,
+        0
+      ],
+      "purple": [
+        128,
+        0,
+        128
+      ],
+      "pink": [
+        255,
+        192,
+        203
+      ],
+      "gray": [
+        128,
+        128,
+        128
+      ]
+    },
+    "containers": {
+      "workspace": "workspace"
+    },
+    "properties": {
+      "transparency": "Transparency",
+      "reflectance": "Reflectance",
+      "cancollide": "CanCollide",
+      "cantouch": "CanTouch",
+      "canquery": "CanQuery",
+      "castshadow": "CastShadow",
+      "massless": "Massless",
+      "material": "Material",
+      "value": "Value",
+      "name": "Name",
+      "actiontext": "ActionText",
+      "objecttext": "ObjectText",
+      "holdduration": "HoldDuration",
+      "maxactivationdistance": "MaxActivationDistance",
+      "enabled": "Enabled",
+      "requireslineofsight": "RequiresLineOfSight",
+      "keyboardkeycode": "KeyboardKeyCode",
+      "color": "Color",
+      "size": "Size",
+      "position": "Position",
+      "anchored": "Anchored"
+    },
+    "materials": {
+      "plastic": "Plastic",
+      "smoothplastic": "SmoothPlastic",
+      "neon": "Neon",
+      "wood": "Wood",
+      "metal": "Metal",
+      "glass": "Glass",
+      "concrete": "Concrete",
+      "brick": "Brick",
+      "grass": "Grass",
+      "ice": "Ice",
+      "slate": "Slate",
+      "sand": "Sand"
+    },
+    "classes": {
+      "part": "Part",
+      "folder": "Folder",
+      "model": "Model",
+      "int value": "IntValue",
+      "integer value": "IntValue",
+      "number value": "NumberValue",
+      "bool value": "BoolValue",
+      "boolean value": "BoolValue",
+      "string value": "StringValue",
+      "text value": "StringValue",
+      "proximity prompt": "ProximityPrompt"
+    },
+    "types": {
+      "number": "number",
+      "text": "string",
+      "boolean": "boolean",
+      "list": "list",
+      "dictionary": "dictionary",
+      "value": "value",
+      "nil": "nil",
+      "string": "string",
+      "color": "color",
+      "vector": "vector",
+      "material": "material"
+    }
+  },
+  "references": {
+    "all": [
+      "all parts"
+    ],
+    "single": [
+      "the part"
+    ],
+    "ordinal": [
+      "part number {index}"
+    ]
+  },
+  "aliases": [],
+  "render": {
+    "create": "build a part",
+    "create_named": "build a part called {name}",
+    "create_unparented": "build a part without a parent",
+    "create_named_unparented": "build a part called {name} without a parent",
+    "reference": "part number {index}",
+    "name": "name {reference} as {name}",
+    "color": "color {reference} {color}",
+    "rgb": "paint {reference} rgb {r} {g} {b}",
+    "parent": "place {reference} in {container}",
+    "size": "size {reference} to {x} {y} {z}",
+    "position": "move {reference} to {x} {y} {z}",
+    "anchor": "anchor {reference}",
+    "unanchor": "unanchor {reference}"
+  },
+  "logic": {
+    "comparisons": {
+      "is equal to": "eq",
+      "equal to": "eq",
+      "is not equal to": "ne",
+      "not equal to": "ne",
+      "is above": "gt",
+      "above": "gt",
+      "is below": "lt",
+      "below": "lt",
+      "is at least": "ge",
+      "at least": "ge",
+      "is at most": "le",
+      "at most": "le",
+      "is greater than": "gt",
+      "greater than": "gt",
+      "is less than": "lt",
+      "less than": "lt",
+      "equals": "eq",
+      "differs from": "ne",
+      "is bigger than": "gt",
+      "is smaller than": "lt"
+    },
+    "operators": {
+      "and": "and",
+      "or": "or",
+      "not": "not"
+    },
+    "booleans": {
+      "true": true,
+      "false": false
+    },
+    "arithmetic": {
+      "plus": "+",
+      "minus": "-",
+      "times": "*",
+      "multiplied by": "*",
+      "divided by": "/",
+      "modulo": "%",
+      "to the power of": "^",
+      "joined with": ".."
+    },
+    "syntax": {
+      "length": "length of",
+      "list": "a list of",
+      "nil": "nil",
+      "none": "none",
+      "of": "of"
+    }
+  },
+  "diagnostics": {
+    "coordinate_expressions": "Coordinate expressions have unclear boundaries. Separate X, Y, Z (or RGB) expressions with commas. Choose a correction below or add commas at your intended boundaries.",
+    "action_if": "checking a condition",
+    "action_otherwise": "an alternative",
+    "action_end": "ending a block",
+    "action_remember": "remembering a number, text, or boolean",
+    "action_increase": "increasing a number",
+    "action_decrease": "decreasing a number",
+    "action_repeat": "repeating instructions",
+    "action_wait": "waiting",
+    "action_touch": "a player touch event",
+    "action_damage": "damaging the touching player",
+    "action_heal": "healing the touching player",
+    "action_destroy": "destroying parts",
+    "action_action": "defining an action",
+    "action_call": "calling an action",
+    "unfinished": "The block '{block}' on line {line} is unfinished. Add '{end}' to close it.",
+    "nesting": "This block ending or alternative does not belong here. Check the block on line {line}; otherwise belongs directly to one if. Nesting is limited to 16 blocks.",
+    "unknown_variable": "I don't know the variable '{name}'. Declare it with remember before using it.",
+    "variable_name": "Use a single identifier for a variable or action, such as score. Logical keywords cannot be names.",
+    "duplicate_variable": "'{name}' is already remembered here. Use set to change its value.",
+    "condition": "I expected a boolean condition or two matching values with a comparison. Check both sides and parentheses.",
+    "repeat_limit": "Repeat a whole number of times from 0 to 1000. At runtime each invocation permits at most 10000 loop iterations in total.",
+    "wait_limit": "Wait for a number from 0 to 3600 seconds.",
+    "amount_limit": "Use an amount from 0 to 1000000.",
+    "unsupported_event": "That event is not supported. Supported event forms: {forms}.",
+    "scope": "Define actions and register events at the top level, outside other blocks.",
+    "player_scope": "There is no event player here. Put this instruction or action call inside a player contact event.",
+    "unknown_action": "The action '{name}' is unknown. Define it before calling it. Recursive and forward calls are not supported.",
+    "arguments": "The call to '{name}' needs exactly the parameter declared by that action, or no parameter if none was declared.",
+    "declaration_limit": "This program has too many declarations. Use at most 32 variable/parameter declarations and 16 actions.",
+    "action_create": "creating parts",
+    "action_color": "changing a color",
+    "action_rgb": "changing an RGB color",
+    "action_parent": "placing parts",
+    "action_size": "changing a size",
+    "action_position": "moving parts",
+    "action_anchor": "changing whether parts stay fixed",
+    "action_name": "naming parts",
+    "syntax": "I don't understand '{text}'.",
+    "suggestion": "Did you mean '{text}'?",
+    "understood": "I understood: {text}.",
+    "unknown_reference": "I couldn't find '{reference}' among the parts created so far.",
+    "ambiguous_reference": "'{reference}' refers to more than one part. Please choose one.",
+    "empty_selection": "There are no parts yet. Build a part before changing it.",
+    "quantity": "Please build between 1 and 128 parts, with at most 128 in one program.",
+    "number": "Please use finite numbers between -1000000 and 1000000.",
+    "size": "Each size must be between 0.001 and 2048 studs.",
+    "rgb": "Each RGB channel must be a whole number from 0 to 255.",
+    "name": "Use a name of 1 to 128 characters without control characters. Put names containing spaces in double quotes.",
+    "ambiguous_syntax": "This instruction has more than one interpretation. Please make it more specific.",
+    "reference_help": "Try an exact quoted name or a numbered reference, such as {examples}.",
+    "expression": "I expected a value or expression. Use a number, remembered name, quoted text, or true/false; check operators and parentheses.",
+    "type_mismatch": "I expected {expected}, but this value is {actual}. Use matching value types.",
+    "loop_scope": "Use break or continue inside a repeat, count, or while block.",
+    "property_name": "The property {name} is unsupported. Choose a property from the suggestion list.",
+    "property_value": "The value for {name} is outside its allowed range or has the wrong type.",
+    "resource_limit": "This invocation would create more than {limit} parts. Reuse parts or reduce repetitions. Adjust creations explicitly with --limits or --resource-profile when appropriate.",
+    "action_assign": "changing a remembered value",
+    "action_show": "displaying a value in Output",
+    "action_elseif": "checking another condition",
+    "action_while": "repeating while a condition is true",
+    "action_count": "counting through numbers",
+    "action_break": "stopping a loop",
+    "action_continue": "continuing a loop",
+    "action_property": "changing a Part property",
+    "unreachable": "This instruction cannot run after break or continue. Move it before the loop exit or remove it.",
+    "action_untouch": "responding when player contact ends",
+    "missing_argument": "I expected {expected} after '{prefix}'. Finish the instruction.",
+    "expected_number": "a number or numeric expression",
+    "expected_value": "a value",
+    "expected_reference": "a part name or numbered reference",
+    "expected_name": "a name",
+    "expected_condition": "a true/false condition",
+    "instance_class": "Unsupported class '{name}'. Use Part, Folder, Model, IntValue, NumberValue, BoolValue, StringValue or ProximityPrompt.",
+    "instance_property": "Property '{name}' is not supported on {class}.",
+    "instance_parent": "Use a compatible parent. A prompt belongs inside a Part; an object cannot contain itself.",
+    "instance_value": "Use a compatible value for '{name}'. Object names must be literal text.",
+    "instance_container": "Choose one named container or workspace, replicatedstorage, serverstorage.",
+    "action_instance": "Create a named Roblox object of a supported class.",
+    "action_parent_object": "Put one object inside a supported container or another object.",
+    "action_find": "Find one direct child by name and class. Missing or duplicated names stop this run.",
+    "prompt_target": "Use a named ProximityPrompt, or attach an interaction prompt to a Part first.",
+    "prompt_duplicate": "This Part already has an interaction prompt. Configure the existing prompt.",
+    "event_duplicate": "This prompt already has an interaction block. Put the instructions in that block.",
+    "prompt_key_value": "Use a keyboard letter A through Z, such as E, without quotes.",
+    "action_prompt": "Attach one real ProximityPrompt to a Part.",
+    "action_prompt_key": "Choose a keyboard letter A through Z for this prompt.",
+    "action_prompt_property": "Configure a prompt on a Part. Use actiontext, objecttext, holdduration or maxactivationdistance.",
+    "action_interact": "Run a guarded server event for the player activating this prompt.",
+    "stat_unknown": "Unknown statistic '{name}'. Declare that exact stat name before using it.",
+    "stat_definition": "Declare at most 16 unique stats at the top level with literal numeric starts. Integer stats require whole numbers.",
+    "action_stat": "Create a session-only integer score for every existing and joining player.",
+    "action_number_stat": "Create a session-only numeric score that can contain fractions.",
+    "action_stat_set": "Replace this player’s statistic. A player event or player action is required.",
+    "action_stat_increase": "Add to this player’s statistic on the server.",
+    "action_stat_decrease": "Subtract from this player’s statistic on the server.",
+    "action_stat_reset": "Restore this player’s statistic to its declared starting value.",
+    "action_stat_read": "Remember a snapshot of this player’s score in a local numeric variable.",
+    "collection_type": "Use a list, dictionary or a compatible value.",
+    "collection_index": "Use whole list indices from 1 to 256 and text dictionary keys.",
+    "collection_nil": "Collections cannot store nil. Remove the entry explicitly.",
+    "function_unknown": "Unknown function '{name}'. Define it before calling it.",
+    "function_arguments": "Function '{name}' needs its declared number of arguments.",
+    "function_signature": "Use a unique function name, at most 16 typed parameters, and a supported return type.",
+    "return_scope": "Return a value only inside a function.",
+    "return_missing": "Every function path must return a value.",
+    "action_list": "Create an empty ordered list. Its first item has index 1.",
+    "action_dictionary": "Create an empty dictionary that associates text keys with values.",
+    "action_append": "Add one value at the end of a list.",
+    "action_insert": "Insert a value at a list index and shift later items forward.",
+    "action_remove": "Remove a list item or dictionary key; list indices close the gap.",
+    "action_index_set": "Replace a list item or add/replace a dictionary key.",
+    "action_index_increase": "Increase a numeric collection entry without converting text to numbers.",
+    "action_index_decrease": "Decrease a numeric collection entry.",
+    "action_each": "Visit a snapshot of the collection values; the loop item is local.",
+    "action_each_pair": "Visit each key and value from a snapshot; dictionary order is unspecified.",
+    "action_function": "Define a reusable calculation with typed parameters and one returned value.",
+    "action_return": "Finish the current function and give its caller this value.",
+    "action_after": "Schedule this block to run later without pausing the current instructions.",
+    "property_read": "Read a supported property of one named object.",
+    "action_prompt_cooldown": "Set the delay before the same player can complete another interaction. Zero allows immediate reuse after the handler finishes.",
+    "action_prompt_hold_duration": "Set how long the player holds the interaction key, from 0 to 60 seconds.",
+    "action_hold_start": "Run this block when a nearby valid player starts holding the prompt key.",
+    "action_hold_stop": "Run this block when a nearby valid player releases the prompt key.",
+    "action_color_value": "Apply a previously stored Color3 value to a Part.",
+    "action_material_value": "Apply a supported material or a previously stored material value.",
+    "interop": "Use an approved service, object, property or method with typed arguments. Raw Luau and unsupported APIs are not accepted.",
+    "action_method": "Call an approved object method with checked arguments.",
+    "action_entry_set": "Set one dictionary entry, preserving the key exactly as written.",
+    "action_function_call": "Run the named function once and discard its result. Only the function body adds output.",
+    "action_function_answer": "Run the function once and remember its answer in a new local variable. This does not store data permanently."
+  },
+  "intelligence": {
+    "commands": {
+      "create": {
+        "semantic_id": "object.create",
+        "primary": "create",
+        "description": "Create real Roblox parts. Names are optional; otherwise Roblox keeps Part.",
+        "category": "Objects",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "create",
+              "build",
+              "make",
+              "spawn"
+            ],
+            "from": "build"
+          }
+        ],
+        "words": {
+          "called": [
+            "called",
+            "named"
+          ],
+          "a": [
+            "a",
+            ""
+          ]
+        },
+        "forms": [
+          {
+            "pattern": "build part {name}",
+            "defaults": {
+              "count": 1
+            }
+          }
+        ],
+        "examples": [
+          "create a part"
+        ],
+        "concept": "Instance.new(\"Part\") and optional Name assignment",
+        "mistakes": [
+          "Use whole quantities from 1 to 128.",
+          "Quote names containing spaces."
+        ],
+        "argument_labels": {
+          "count": "count",
+          "name": "name",
+          "unparented": "unparented"
+        }
+      },
+      "color": {
+        "semantic_id": "object.color",
+        "primary": "color",
+        "description": "Change the color of the selected parts.",
+        "category": "Objects",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "color",
+              "colour",
+              "tint"
+            ],
+            "from": "color"
+          }
+        ],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "set {reference} color to {color}",
+            "defaults": {}
+          },
+          {
+            "pattern": "set the color of {reference} to {color}",
+            "defaults": {}
+          },
+          {
+            "pattern": "make {reference} {color}",
+            "defaults": {}
+          },
+          {
+            "pattern": "change {reference} color to {color}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "build a part called house\ncolor house green"
+        ],
+        "concept": "Color3.fromRGB and BasePart.Color",
+        "mistakes": [
+          "Use a color in the chosen language pack.",
+          "Build a part before referring to it."
+        ],
+        "argument_labels": {
+          "reference": "reference",
+          "color": "color"
+        }
+      },
+      "rgb": {
+        "semantic_id": "object.rgb",
+        "primary": "paint",
+        "description": "Choose a color using red, green and blue channels.",
+        "category": "Objects",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "paint",
+              "recolor"
+            ],
+            "from": "paint"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "build a part called house\npaint house rgb 12 34 56"
+        ],
+        "concept": "Color3.fromRGB",
+        "mistakes": [
+          "Use three whole numbers from 0 to 255."
+        ],
+        "argument_labels": {
+          "reference": "reference",
+          "r": "r",
+          "g": "g",
+          "b": "b"
+        }
+      },
+      "parent": {
+        "semantic_id": "object.parent",
+        "primary": "place",
+        "description": "Put the selected parts in Workspace so Roblox can display them.",
+        "category": "Objects",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "place",
+              "put"
+            ],
+            "from": "place"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "build a part called house\nplace house in workspace"
+        ],
+        "concept": "Instance.Parent = workspace",
+        "mistakes": [
+          "Only Workspace is supported.",
+          "Existing unrelated objects are never selected."
+        ],
+        "argument_labels": {
+          "reference": "reference",
+          "container": "container"
+        }
+      },
+      "size": {
+        "semantic_id": "object.size",
+        "primary": "size",
+        "description": "Set width, height and depth in studs.",
+        "category": "Objects",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "size",
+              "resize"
+            ],
+            "from": "size"
+          }
+        ],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "set the size of {reference} to {x} {y} {z}",
+            "defaults": {}
+          },
+          {
+            "pattern": "set {reference} size to {x} {y} {z}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "build a part called house\nsize house to 4 4 4"
+        ],
+        "concept": "BasePart.Size = Vector3.new",
+        "mistakes": [
+          "Use three numbers separated by spaces.",
+          "Each axis must be 0.001 to 2048."
+        ],
+        "argument_labels": {
+          "reference": "reference",
+          "x": "x",
+          "y": "y",
+          "z": "z"
+        }
+      },
+      "position": {
+        "semantic_id": "object.position",
+        "primary": "move",
+        "description": "Set a position using X, Y and Z coordinates in studs.",
+        "category": "Objects",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "move",
+              "position"
+            ],
+            "from": "move"
+          }
+        ],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "position {reference} at {x} {y} {z}",
+            "defaults": {}
+          },
+          {
+            "pattern": "set the position of {reference} to {x} {y} {z}",
+            "defaults": {}
+          },
+          {
+            "pattern": "set {reference} position to {x} {y} {z}",
+            "defaults": {}
+          },
+          {
+            "pattern": "place {reference} at {x} {y} {z}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "build a part called house\nmove house to 4 4 4"
+        ],
+        "concept": "BasePart.Position = Vector3.new",
+        "mistakes": [
+          "The second number is height.",
+          "Coordinates are absolute, not relative to the player."
+        ],
+        "argument_labels": {
+          "reference": "reference",
+          "x": "x",
+          "y": "y",
+          "z": "z"
+        }
+      },
+      "anchor": {
+        "semantic_id": "object.anchor",
+        "primary": "anchor",
+        "description": "Choose whether a part stays fixed instead of falling.",
+        "category": "Objects",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "anchor",
+              "fix"
+            ],
+            "from": "anchor"
+          },
+          {
+            "alternatives": [
+              "unanchor",
+              "unfix"
+            ],
+            "from": "unanchor"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "build a part called house\nanchor house"
+        ],
+        "concept": "BasePart.Anchored",
+        "mistakes": [
+          "Use unanchor to allow movement again."
+        ],
+        "argument_labels": {
+          "reference": "reference",
+          "value": "value"
+        }
+      },
+      "name": {
+        "semantic_id": "object.name",
+        "primary": "name",
+        "description": "Change a part’s displayed name and its reference alias in this block.",
+        "category": "Objects",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "name",
+              "rename"
+            ],
+            "from": "name"
+          }
+        ],
+        "words": {
+          "as": [
+            "as",
+            "to"
+          ]
+        },
+        "forms": [],
+        "examples": [
+          "build a part called house\nname house as tower"
+        ],
+        "concept": "Instance.Name",
+        "mistakes": [
+          "Duplicate names need numbered references.",
+          "Aliases changed inside a block stay local to that block."
+        ],
+        "argument_labels": {
+          "reference": "reference",
+          "name": "name"
+        }
+      },
+      "if": {
+        "semantic_id": "control.if",
+        "primary": "if",
+        "description": "Run a block only when a boolean expression is true.",
+        "category": "Conditions and blocks",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "if",
+              "check if"
+            ],
+            "from": "if"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "remember score as 0\nif score is above 0\nincrease score by 1\nend"
+        ],
+        "concept": "if expression then",
+        "mistakes": [
+          "End the block.",
+          "Compare compatible values; parentheses group expressions."
+        ],
+        "argument_labels": {
+          "condition": "condition"
+        }
+      },
+      "otherwise": {
+        "semantic_id": "control.else",
+        "primary": "otherwise",
+        "description": "Run the alternative when its if condition is false.",
+        "category": "Conditions and blocks",
+        "contexts": [
+          "if_branch"
+        ],
+        "prefixes": [
+          {
+            "alternatives": [
+              "otherwise",
+              "else"
+            ],
+            "from": "otherwise"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "remember score as 0\nif score is above 0\nincrease score by 1\notherwise\ndecrease score by 1\nend"
+        ],
+        "concept": "else",
+        "mistakes": [
+          "It belongs directly to an if.",
+          "Use only one otherwise per if."
+        ],
+        "argument_labels": {}
+      },
+      "end": {
+        "semantic_id": "control.end",
+        "primary": "end",
+        "description": "Close the innermost unfinished block.",
+        "category": "Conditions and blocks",
+        "contexts": [
+          "block"
+        ],
+        "prefixes": [
+          {
+            "alternatives": [
+              "end",
+              "finish"
+            ],
+            "from": "end"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "repeat 1 times\nwait 0 seconds\nend"
+        ],
+        "concept": "end or end of event callback",
+        "mistakes": [
+          "Each condition, loop, event and action needs its own end."
+        ],
+        "argument_labels": {}
+      },
+      "remember": {
+        "semantic_id": "value.declare",
+        "primary": "remember",
+        "description": "Remember a number, text, or boolean under a readable name.",
+        "category": "Variables",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "remember",
+              "store"
+            ],
+            "from": "remember"
+          }
+        ],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "let {name} be {value}",
+            "defaults": {}
+          },
+          {
+            "pattern": "define {name} as {value}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "remember score as 0"
+        ],
+        "concept": "local typed variable",
+        "mistakes": [
+          "Declare a name before using it.",
+          "Use set to change its value; keep the original type."
+        ],
+        "argument_labels": {
+          "name": "name",
+          "value": "value"
+        }
+      },
+      "increase": {
+        "semantic_id": "value.increase",
+        "primary": "increase",
+        "description": "Add an amount to a remembered number.",
+        "category": "Variables",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "increase",
+              "raise"
+            ],
+            "from": "increase"
+          }
+        ],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "add {amount} to {name}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "remember score as 0\nincrease score by 10"
+        ],
+        "concept": "numeric addition assignment",
+        "mistakes": [
+          "The name must already be remembered.",
+          "Use a nonnegative amount."
+        ],
+        "argument_labels": {
+          "name": "name",
+          "amount": "amount"
+        }
+      },
+      "decrease": {
+        "semantic_id": "value.decrease",
+        "primary": "decrease",
+        "description": "Subtract an amount from a remembered number.",
+        "category": "Variables",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "decrease",
+              "reduce"
+            ],
+            "from": "decrease"
+          }
+        ],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "subtract {amount} from {name}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "remember score as 0\ndecrease score by 10"
+        ],
+        "concept": "numeric subtraction assignment",
+        "mistakes": [
+          "The name must already be remembered.",
+          "Use a nonnegative amount."
+        ],
+        "argument_labels": {
+          "name": "name",
+          "amount": "amount"
+        }
+      },
+      "repeat": {
+        "semantic_id": "loop.repeat",
+        "primary": "repeat",
+        "description": "Run the block a whole number of times, using a literal, variable or expression.",
+        "category": "Loops",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "repeat",
+              "loop"
+            ],
+            "from": "repeat"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "repeat 5 times\nwait 0 seconds\nend"
+        ],
+        "concept": "numeric for loop",
+        "mistakes": [
+          "Use 0 to 1000 repetitions.",
+          "A main run or event invocation allows 10000 total loop iterations."
+        ],
+        "argument_labels": {
+          "count": "count"
+        }
+      },
+      "wait": {
+        "semantic_id": "timing.wait",
+        "primary": "wait",
+        "description": "Pause this running block for a number of seconds.",
+        "category": "Timing",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "wait",
+              "pause"
+            ],
+            "from": "wait"
+          }
+        ],
+        "words": {
+          "seconds": [
+            "seconds",
+            "second"
+          ]
+        },
+        "forms": [],
+        "examples": [
+          "wait 2 seconds"
+        ],
+        "concept": "task.wait",
+        "mistakes": [
+          "Use 0 to 3600 seconds.",
+          "Waiting in an event does not block other players."
+        ],
+        "argument_labels": {
+          "seconds": "seconds"
+        }
+      },
+      "touch": {
+        "semantic_id": "event.touch",
+        "primary": "when player touches",
+        "description": "React to a player touching the chosen part; ignore other objects and debounce that player.",
+        "category": "Player events",
+        "contexts": [
+          "top"
+        ],
+        "prefixes": [
+          {
+            "alternatives": [
+              "when player touches",
+              "on player touching"
+            ],
+            "from": "when player touches"
+          }
+        ],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "when a player touches {reference}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "build a part called house\nwhen player touches house\ndamage player by 20\nend"
+        ],
+        "concept": "BasePart.Touched:Connect; Players:GetPlayerFromCharacter",
+        "mistakes": [
+          "Use a server Script.",
+          "A player stays locked through the body and one second afterward."
+        ],
+        "argument_labels": {
+          "reference": "reference"
+        }
+      },
+      "damage": {
+        "semantic_id": "player.damage",
+        "primary": "damage player by",
+        "description": "Damage the living player identified by the current touch event.",
+        "category": "Player health",
+        "contexts": [
+          "player"
+        ],
+        "prefixes": [
+          {
+            "alternatives": [
+              "damage player by",
+              "hurt player by"
+            ],
+            "from": "damage player by"
+          }
+        ],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "deal {amount} damage to player",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "build a part called house\nwhen player touches house\ndamage player by 10\nend"
+        ],
+        "concept": "Humanoid:TakeDamage",
+        "mistakes": [
+          "Use inside a touch event or an action called from one.",
+          "Spawn ForceFields prevent TakeDamage."
+        ],
+        "argument_labels": {
+          "amount": "amount"
+        }
+      },
+      "heal": {
+        "semantic_id": "player.heal",
+        "primary": "heal player by",
+        "description": "Heal that same living character without exceeding maximum health.",
+        "category": "Player health",
+        "contexts": [
+          "player"
+        ],
+        "prefixes": [
+          {
+            "alternatives": [
+              "heal player by",
+              "restore player health by"
+            ],
+            "from": "heal player by"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "build a part called house\nwhen player touches house\nheal player by 10\nend"
+        ],
+        "concept": "Humanoid.Health = math.min(MaxHealth, Health + amount)",
+        "mistakes": [
+          "It does not revive dead players.",
+          "A respawned replacement character is not healed by an old event."
+        ],
+        "argument_labels": {
+          "amount": "amount"
+        }
+      },
+      "destroy": {
+        "semantic_id": "object.destroy",
+        "primary": "destroy",
+        "description": "Remove selected created parts; later writes to a script-destroyed part are safely skipped.",
+        "category": "Objects",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "destroy",
+              "remove",
+              "delete"
+            ],
+            "from": "destroy"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "build a part called house\ndestroy house"
+        ],
+        "concept": "Instance:Destroy and clear internal reference",
+        "mistakes": [
+          "This cannot select unrelated Workspace objects."
+        ],
+        "argument_labels": {
+          "reference": "reference"
+        }
+      },
+      "action": {
+        "semantic_id": "action.define",
+        "primary": "action",
+        "description": "Define reusable instructions with zero or one numeric parameter.",
+        "category": "Actions",
+        "contexts": [
+          "top"
+        ],
+        "prefixes": [
+          {
+            "alternatives": [
+              "action",
+              "define action",
+              "function"
+            ],
+            "from": "action"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "remember score as 0\naction award\nincrease score by 1\nend\ndo award"
+        ],
+        "concept": "named function stored in an action table",
+        "mistakes": [
+          "Define actions at the top level before calling them.",
+          "Recursive and forward calls are not supported."
+        ],
+        "argument_labels": {
+          "name": "name",
+          "parameter": "parameter"
+        }
+      },
+      "call": {
+        "semantic_id": "action.call",
+        "primary": "do",
+        "description": "Run a previously defined action, optionally passing one number.",
+        "category": "Actions",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "do",
+              "run",
+              "call"
+            ],
+            "from": "do"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "remember score as 0\naction award\nincrease score by 1\nend\ndo award"
+        ],
+        "concept": "function call with shared event context",
+        "mistakes": [
+          "Match the declared parameter count.",
+          "Player actions require a touch event context."
+        ],
+        "argument_labels": {
+          "name": "name",
+          "amount": "amount"
+        }
+      },
+      "assign": {
+        "semantic_id": "value.assign",
+        "primary": "set",
+        "description": "Change an existing value without declaring it again.",
+        "category": "Variables",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "set",
+              "change",
+              "update"
+            ],
+            "from": "set"
+          }
+        ],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "assign {value} to {name}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "remember house as 1\nset house to 0"
+        ],
+        "concept": "typed assignment",
+        "mistakes": [
+          "Keep the original value type."
+        ],
+        "argument_labels": {
+          "name": "name",
+          "value": "value"
+        }
+      },
+      "show": {
+        "semantic_id": "output.show",
+        "primary": "show",
+        "description": "Display text, a number, or a boolean in Roblox Output.",
+        "category": "Output",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "show",
+              "print",
+              "log",
+              "display"
+            ],
+            "from": "show"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "show 0"
+        ],
+        "concept": "print",
+        "mistakes": [
+          "Quote literal text."
+        ],
+        "argument_labels": {
+          "value": "value"
+        }
+      },
+      "elseif": {
+        "semantic_id": "control.elseif",
+        "primary": "otherwise if",
+        "description": "Try another condition when earlier conditions are false.",
+        "category": "Conditions and blocks",
+        "contexts": [
+          "if_branch"
+        ],
+        "prefixes": [
+          {
+            "alternatives": [
+              "otherwise if",
+              "else if"
+            ],
+            "from": "otherwise if"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "remember score as 0\nif score is above 0\notherwise if score is above 0\nincrease score by 1\nend"
+        ],
+        "concept": "elseif equivalent",
+        "mistakes": [
+          "Use it before otherwise, inside an if."
+        ],
+        "argument_labels": {
+          "condition": "condition"
+        }
+      },
+      "while": {
+        "semantic_id": "loop.while",
+        "primary": "while",
+        "description": "Repeat while a boolean condition is true.",
+        "category": "Loops",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "while",
+              "as long as"
+            ],
+            "from": "while"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "remember score as 0\nwhile score is above 0\nbreak\nend"
+        ],
+        "concept": "while loop with shared iteration budget",
+        "mistakes": [
+          "Change the condition or break to finish."
+        ],
+        "argument_labels": {
+          "condition": "condition"
+        }
+      },
+      "count": {
+        "semantic_id": "loop.count",
+        "primary": "count",
+        "description": "Count upward through an inclusive range of whole numbers.",
+        "category": "Loops",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "count",
+              "for"
+            ],
+            "from": "count"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "count house from 1 to 3\nshow house\nend"
+        ],
+        "concept": "numeric for with local counter",
+        "mistakes": [
+          "At most 1000 numbers; the counter is local."
+        ],
+        "argument_labels": {
+          "name": "name",
+          "start": "start",
+          "stop": "stop"
+        }
+      },
+      "break": {
+        "semantic_id": "loop.break",
+        "primary": "break",
+        "description": "Stop the nearest loop.",
+        "category": "Loops",
+        "contexts": [
+          "loop"
+        ],
+        "prefixes": [
+          {
+            "alternatives": [
+              "break",
+              "stop loop"
+            ],
+            "from": "break"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "repeat 2 times\nbreak\nend"
+        ],
+        "concept": "break",
+        "mistakes": [
+          "Use inside a loop."
+        ],
+        "argument_labels": {}
+      },
+      "continue": {
+        "semantic_id": "loop.continue",
+        "primary": "continue",
+        "description": "Skip to the next iteration of the nearest loop.",
+        "category": "Loops",
+        "contexts": [
+          "loop"
+        ],
+        "prefixes": [
+          {
+            "alternatives": [
+              "continue",
+              "skip iteration"
+            ],
+            "from": "continue"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "repeat 2 times\ncontinue\nend"
+        ],
+        "concept": "continue",
+        "mistakes": [
+          "Use inside a loop."
+        ],
+        "argument_labels": {}
+      },
+      "property": {
+        "semantic_id": "object.property",
+        "primary": "change",
+        "description": "Change a supported Part appearance or physics property.",
+        "category": "Objects",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "change",
+              "set",
+              "adjust"
+            ],
+            "from": "change"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "build a part called house\nchange house property transparency to 0"
+        ],
+        "concept": "validated BasePart property assignment",
+        "mistakes": [
+          "Use properties and materials listed in the selected pack."
+        ],
+        "argument_labels": {
+          "reference": "reference",
+          "property": "property",
+          "value": "value"
+        }
+      },
+      "untouch": {
+        "semantic_id": "event.untouch",
+        "primary": "when player stops touching",
+        "description": "React when a player body part stops touching the chosen part.",
+        "category": "Player events",
+        "contexts": [
+          "top"
+        ],
+        "prefixes": [
+          {
+            "alternatives": [
+              "when player stops touching",
+              "on player stopping touching"
+            ],
+            "from": "when player stops touching"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "build a part called house\nwhen player stops touching house\ndamage player by 20\nend"
+        ],
+        "concept": "BasePart.TouchEnded:Connect; Players:GetPlayerFromCharacter",
+        "mistakes": [
+          "Use a server Script; this is a body-part contact event, not whole-player region exit.",
+          "A player stays locked through the body and one second afterward."
+        ],
+        "argument_labels": {
+          "reference": "reference"
+        }
+      },
+      "instance": {
+        "semantic_id": "instance.instance",
+        "primary": "create instance",
+        "description": "Create a named Roblox object of a supported class.",
+        "category": "Objects",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "make instance {class} named {name}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "create instance folder named GameData"
+        ],
+        "concept": "Instance.new(class)",
+        "mistakes": [
+          "Use the supported class/property list."
+        ],
+        "argument_labels": {
+          "class": "class",
+          "name": "name"
+        }
+      },
+      "parent_object": {
+        "semantic_id": "instance.parentobject",
+        "primary": "put",
+        "description": "Put one object inside a supported container or another object.",
+        "category": "Objects",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "place {reference} inside {container}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "create instance folder named GameData\ncreate instance int value named Score\nput Score inside GameData"
+        ],
+        "concept": "Instance.Parent",
+        "mistakes": [
+          "Use the supported class/property list."
+        ],
+        "argument_labels": {
+          "reference": "reference",
+          "container": "container"
+        }
+      },
+      "find": {
+        "semantic_id": "instance.find",
+        "primary": "find",
+        "description": "Find one direct child by name and class. Missing or duplicated names stop this run.",
+        "category": "Objects",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "find {class} in {container} named {name} as {alias}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "find folder named GameData in workspace as data"
+        ],
+        "concept": "GetChildren / ClassName",
+        "mistakes": [
+          "Use the supported class/property list."
+        ],
+        "argument_labels": {
+          "class": "class",
+          "name": "name",
+          "container": "container",
+          "alias": "alias"
+        }
+      },
+      "prompt": {
+        "semantic_id": "instance.prompt",
+        "primary": "attach an interaction prompt to",
+        "description": "Attach one real ProximityPrompt to a Part.",
+        "category": "Objects",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "attach a prompt to {reference}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "create a part named pad\nattach an interaction prompt to pad"
+        ],
+        "concept": "ProximityPrompt / Triggered",
+        "mistakes": [
+          "Use the supported class/property list."
+        ],
+        "argument_labels": {
+          "reference": "reference"
+        }
+      },
+      "prompt_key": {
+        "semantic_id": "instance.promptkey",
+        "primary": "set interaction key of",
+        "description": "Choose a keyboard letter A through Z for this prompt.",
+        "category": "Objects",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "set interaction key on {reference} to {key}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "create a part named pad\nattach an interaction prompt to pad\nset interaction key of pad to E"
+        ],
+        "concept": "ProximityPrompt / Triggered",
+        "mistakes": [
+          "Use the supported class/property list."
+        ],
+        "argument_labels": {
+          "reference": "reference",
+          "key": "key"
+        }
+      },
+      "prompt_property": {
+        "semantic_id": "instance.promptproperty",
+        "primary": "configure prompt on",
+        "description": "Configure a prompt on a Part. Use actiontext, objecttext, holdduration or maxactivationdistance.",
+        "category": "Objects",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "configure interaction on {reference} property {property} to {value}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "create a part named pad\nattach an interaction prompt to pad\nconfigure prompt on pad property actiontext to \"Press\""
+        ],
+        "concept": "ProximityPrompt / Triggered",
+        "mistakes": [
+          "Use the supported class/property list."
+        ],
+        "argument_labels": {
+          "reference": "reference",
+          "property": "property",
+          "value": "value"
+        }
+      },
+      "interact": {
+        "semantic_id": "instance.interact",
+        "primary": "when player interacts with",
+        "description": "Run a guarded server event for the player activating this prompt.",
+        "category": "Objects",
+        "contexts": [
+          "top"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "when player activates {reference}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "create a part named pad\nattach an interaction prompt to pad\nwhen player interacts with pad\nshow \"Pressed!\"\nend"
+        ],
+        "concept": "ProximityPrompt / Triggered",
+        "mistakes": [
+          "Use the supported class/property list."
+        ],
+        "argument_labels": {
+          "reference": "reference"
+        }
+      },
+      "stat": {
+        "semantic_id": "instance.stat",
+        "primary": "create a leaderboard stat named",
+        "description": "Create a session-only integer score for every existing and joining player.",
+        "category": "Objects",
+        "contexts": [
+          "top"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "create an integer leaderboard stat named {name} starting at {value}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "create a leaderboard stat named Score starting at 0"
+        ],
+        "concept": "leaderstats / IntValue / NumberValue",
+        "mistakes": [
+          "Use the supported class/property list."
+        ],
+        "argument_labels": {
+          "name": "name",
+          "value": "value"
+        }
+      },
+      "number_stat": {
+        "semantic_id": "instance.numberstat",
+        "primary": "create a numeric leaderboard stat named",
+        "description": "Create a session-only numeric score that can contain fractions.",
+        "category": "Objects",
+        "contexts": [
+          "top"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "create a number leaderboard stat named {name} starting at {value}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "create a numeric leaderboard stat named Score starting at 0.5"
+        ],
+        "concept": "leaderstats / IntValue / NumberValue",
+        "mistakes": [
+          "Use the supported class/property list."
+        ],
+        "argument_labels": {
+          "name": "name",
+          "value": "value"
+        }
+      },
+      "stat_set": {
+        "semantic_id": "instance.statset",
+        "primary": "set player stat",
+        "description": "Replace this player’s statistic. A player event or player action is required.",
+        "category": "Objects",
+        "contexts": [
+          "player"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "create a leaderboard stat named Score starting at 0\ncreate a part named pad\nwhen player touches pad\nset player stat Score to 20\nend"
+        ],
+        "concept": "leaderstats / IntValue / NumberValue",
+        "mistakes": [
+          "Use the supported class/property list."
+        ],
+        "argument_labels": {
+          "name": "name",
+          "value": "value"
+        }
+      },
+      "stat_increase": {
+        "semantic_id": "instance.statincrease",
+        "primary": "increase player stat",
+        "description": "Add to this player’s statistic on the server.",
+        "category": "Objects",
+        "contexts": [
+          "player"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "create a leaderboard stat named Score starting at 0\ncreate a part named pad\nwhen player touches pad\nincrease player stat Score by 10\nend"
+        ],
+        "concept": "leaderstats / IntValue / NumberValue",
+        "mistakes": [
+          "Use the supported class/property list."
+        ],
+        "argument_labels": {
+          "name": "name",
+          "amount": "amount"
+        }
+      },
+      "stat_decrease": {
+        "semantic_id": "instance.statdecrease",
+        "primary": "decrease player stat",
+        "description": "Subtract from this player’s statistic on the server.",
+        "category": "Objects",
+        "contexts": [
+          "player"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "create a leaderboard stat named Score starting at 0\ncreate a part named pad\nwhen player touches pad\ndecrease player stat Score by 10\nend"
+        ],
+        "concept": "leaderstats / IntValue / NumberValue",
+        "mistakes": [
+          "Use the supported class/property list."
+        ],
+        "argument_labels": {
+          "name": "name",
+          "amount": "amount"
+        }
+      },
+      "stat_reset": {
+        "semantic_id": "instance.statreset",
+        "primary": "reset player stat",
+        "description": "Restore this player’s statistic to its declared starting value.",
+        "category": "Objects",
+        "contexts": [
+          "player"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "create a leaderboard stat named Score starting at 0\ncreate a part named pad\nwhen player touches pad\nreset player stat Score\nend"
+        ],
+        "concept": "leaderstats / IntValue / NumberValue",
+        "mistakes": [
+          "Use the supported class/property list."
+        ],
+        "argument_labels": {
+          "name": "name"
+        }
+      },
+      "stat_read": {
+        "semantic_id": "instance.statread",
+        "primary": "read player's",
+        "description": "Remember a snapshot of this player’s score in a local numeric variable.",
+        "category": "Objects",
+        "contexts": [
+          "player"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "create a leaderboard stat named Score starting at 0\ncreate a part named pad\nwhen player touches pad\nread player's Score into current\nshow current\nend"
+        ],
+        "concept": "leaderstats / IntValue / NumberValue",
+        "mistakes": [
+          "Use the supported class/property list."
+        ],
+        "argument_labels": {
+          "name": "name",
+          "alias": "alias"
+        }
+      },
+      "list": {
+        "semantic_id": "language.list",
+        "primary": "create a list named",
+        "description": "Create an empty ordered list. Its first item has index 1.",
+        "category": "Collections",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "create a list named items"
+        ],
+        "concept": "Native Luau tables with checked indices and bounded snapshots",
+        "mistakes": [
+          "Check argument types and the supported syntax example."
+        ],
+        "argument_labels": {
+          "name": "name"
+        }
+      },
+      "dictionary": {
+        "semantic_id": "language.dictionary",
+        "primary": "create a dictionary named",
+        "description": "Create an empty dictionary that associates text keys with values.",
+        "category": "Collections",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "create a dictionary named data"
+        ],
+        "concept": "Native Luau tables with checked indices and bounded snapshots",
+        "mistakes": [
+          "Check argument types and the supported syntax example."
+        ],
+        "argument_labels": {
+          "name": "name"
+        }
+      },
+      "append": {
+        "semantic_id": "language.append",
+        "primary": "append",
+        "description": "Add one value at the end of a list.",
+        "category": "Collections",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "create a list named items\nappend \"Zombie\" to items"
+        ],
+        "concept": "Native Luau tables with checked indices and bounded snapshots",
+        "mistakes": [
+          "Check argument types and the supported syntax example."
+        ],
+        "argument_labels": {
+          "value": "value",
+          "collection": "collection"
+        }
+      },
+      "insert": {
+        "semantic_id": "language.insert",
+        "primary": "insert",
+        "description": "Insert a value at a list index and shift later items forward.",
+        "category": "Collections",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "remember items as [1, 3]\ninsert 2 at 2 in items"
+        ],
+        "concept": "Native Luau tables with checked indices and bounded snapshots",
+        "mistakes": [
+          "Check argument types and the supported syntax example."
+        ],
+        "argument_labels": {
+          "value": "value",
+          "index": "index",
+          "collection": "collection"
+        }
+      },
+      "remove": {
+        "semantic_id": "language.remove",
+        "primary": "remove item",
+        "description": "Remove a list item or dictionary key; list indices close the gap.",
+        "category": "Collections",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "remember items as [1, 2]\nremove item 1 from items"
+        ],
+        "concept": "Native Luau tables with checked indices and bounded snapshots",
+        "mistakes": [
+          "Check argument types and the supported syntax example."
+        ],
+        "argument_labels": {
+          "index": "index",
+          "collection": "collection"
+        }
+      },
+      "index_set": {
+        "semantic_id": "language.indexset",
+        "primary": "set",
+        "description": "Replace a list item or add/replace a dictionary key.",
+        "category": "Collections",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "remember data as {}\nset data[\"Coins\"] to 100"
+        ],
+        "concept": "Native Luau tables with checked indices and bounded snapshots",
+        "mistakes": [
+          "Check argument types and the supported syntax example."
+        ],
+        "argument_labels": {
+          "target": "target",
+          "value": "value"
+        }
+      },
+      "index_increase": {
+        "semantic_id": "language.indexincrease",
+        "primary": "increase",
+        "description": "Increase a numeric collection entry without converting text to numbers.",
+        "category": "Collections",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "remember data as {\"Coins\": 100}\nincrease data[\"Coins\"] by 25"
+        ],
+        "concept": "Native Luau tables with checked indices and bounded snapshots",
+        "mistakes": [
+          "Check argument types and the supported syntax example."
+        ],
+        "argument_labels": {
+          "target": "target",
+          "amount": "amount"
+        }
+      },
+      "index_decrease": {
+        "semantic_id": "language.indexdecrease",
+        "primary": "decrease",
+        "description": "Decrease a numeric collection entry.",
+        "category": "Collections",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "remember items as [10]\ndecrease items[1] by 2"
+        ],
+        "concept": "Native Luau tables with checked indices and bounded snapshots",
+        "mistakes": [
+          "Check argument types and the supported syntax example."
+        ],
+        "argument_labels": {
+          "target": "target",
+          "amount": "amount"
+        }
+      },
+      "each": {
+        "semantic_id": "language.each",
+        "primary": "for each",
+        "description": "Visit a snapshot of the collection values; the loop item is local.",
+        "category": "Collections",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "remember items as [1, 2]\nfor each item in items\nshow item\nend"
+        ],
+        "concept": "Native Luau tables with checked indices and bounded snapshots",
+        "mistakes": [
+          "Check argument types and the supported syntax example."
+        ],
+        "argument_labels": {
+          "name": "name",
+          "collection": "collection"
+        }
+      },
+      "each_pair": {
+        "semantic_id": "language.eachpair",
+        "primary": "for every key",
+        "description": "Visit each key and value from a snapshot; dictionary order is unspecified.",
+        "category": "Collections",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "remember data as {\"Coins\": 10}\nfor every key key and value item in data\nshow item\nend"
+        ],
+        "concept": "Native Luau tables with checked indices and bounded snapshots",
+        "mistakes": [
+          "Check argument types and the supported syntax example."
+        ],
+        "argument_labels": {
+          "key": "key",
+          "name": "name",
+          "collection": "collection"
+        }
+      },
+      "function": {
+        "semantic_id": "language.function",
+        "primary": "function",
+        "description": "Define a reusable function with typed inputs. Without a declared result type, the function returns nil.",
+        "category": "Functions",
+        "contexts": [
+          "top"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "define function {name} with {parameters} returns {type}",
+            "defaults": {}
+          },
+          {
+            "pattern": "create a function called {name} that takes {parameters} and gives back {type}",
+            "defaults": {
+              "natural": true
+            }
+          },
+          {
+            "pattern": "create a function called {name} that gives back {type}",
+            "defaults": {
+              "natural": true
+            }
+          },
+          {
+            "pattern": "the function {name}",
+            "defaults": {
+              "natural": true,
+              "procedure": true
+            }
+          },
+          {
+            "pattern": "the function {name} with {parameters}",
+            "defaults": {
+              "natural": true,
+              "procedure": true
+            }
+          }
+        ],
+        "examples": [
+          "create a function called double that takes a number called value and gives back a number\nreturn value * 2\nend\nshow double(5)",
+          "function double with number value returns number\nreturn value * 2\nend\nshow double(5)"
+        ],
+        "concept": "Typed lexical functions and a checked return value",
+        "mistakes": [
+          "Check argument types and the supported syntax example."
+        ],
+        "argument_labels": {
+          "name": "name",
+          "parameters": "parameters",
+          "type": "type"
+        }
+      },
+      "return": {
+        "semantic_id": "language.return",
+        "primary": "return",
+        "description": "Finish the current function and give its caller this value.",
+        "category": "Functions",
+        "contexts": [
+          "function"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "function double with number value returns number\nreturn value * 2\nend\nshow double(5)"
+        ],
+        "concept": "Typed lexical functions and a checked return value",
+        "mistakes": [
+          "Check argument types and the supported syntax example."
+        ],
+        "argument_labels": {
+          "value": "value"
+        }
+      },
+      "after": {
+        "semantic_id": "language.after",
+        "primary": "after",
+        "description": "Schedule this block to run later without pausing the current instructions.",
+        "category": "Timing",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "after 0.5 seconds\nshow \"Later\"\nend"
+        ],
+        "concept": "Bounded task.delay callback",
+        "mistakes": [
+          "Check argument types and the supported syntax example."
+        ],
+        "argument_labels": {
+          "seconds": "seconds"
+        }
+      },
+      "prompt_cooldown": {
+        "semantic_id": "language.promptcooldown",
+        "primary": "set interaction cooldown of",
+        "description": "Set the delay before the same player can complete another interaction. Zero allows immediate reuse after the handler finishes.",
+        "category": "Interactions",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "create a part named pad\nattach a prompt to pad\nset interaction cooldown of pad to 3 seconds"
+        ],
+        "concept": "Per-player prompt cooldown metadata",
+        "mistakes": [
+          "Check argument types and the supported syntax example."
+        ],
+        "argument_labels": {
+          "reference": "reference",
+          "seconds": "seconds"
+        }
+      },
+      "prompt_hold_duration": {
+        "semantic_id": "language.promptholdduration",
+        "primary": "set interaction hold duration of",
+        "description": "Set how long the player holds the interaction key, from 0 to 60 seconds.",
+        "category": "Interactions",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "create a part named pad\nattach a prompt to pad\nset interaction hold duration of pad to 1.5 seconds"
+        ],
+        "concept": "ProximityPrompt.HoldDuration",
+        "mistakes": [
+          "Check argument types and the supported syntax example."
+        ],
+        "argument_labels": {
+          "reference": "reference",
+          "seconds": "seconds"
+        }
+      },
+      "hold_start": {
+        "semantic_id": "language.holdstart",
+        "primary": "when player starts holding interaction on",
+        "description": "Run this block when a nearby valid player starts holding the prompt key.",
+        "category": "Interactions",
+        "contexts": [
+          "top"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "create a part named pad\nattach a prompt to pad\nwhen player starts holding interaction on pad\nshow \"Start\"\nend"
+        ],
+        "concept": "ProximityPrompt.PromptButtonHoldBegan",
+        "mistakes": [
+          "Check argument types and the supported syntax example."
+        ],
+        "argument_labels": {
+          "reference": "reference"
+        }
+      },
+      "hold_stop": {
+        "semantic_id": "language.holdstop",
+        "primary": "when player stops holding interaction on",
+        "description": "Run this block when a nearby valid player releases the prompt key.",
+        "category": "Interactions",
+        "contexts": [
+          "top"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "create a part named pad\nattach a prompt to pad\nwhen player stops holding interaction on pad\nshow \"Stop\"\nend"
+        ],
+        "concept": "ProximityPrompt.PromptButtonHoldEnded",
+        "mistakes": [
+          "Check argument types and the supported syntax example."
+        ],
+        "argument_labels": {
+          "reference": "reference"
+        }
+      },
+      "color_value": {
+        "semantic_id": "language.colorvalue",
+        "primary": "restore color of",
+        "description": "Apply a previously stored Color3 value to a Part.",
+        "category": "Objects",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "color {reference} {value}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "create a part named pad\nremember originalColor as color of pad\nrestore color of pad from originalColor"
+        ],
+        "concept": "Stored typed Instance property value",
+        "mistakes": [
+          "Check argument types and the supported syntax example."
+        ],
+        "argument_labels": {
+          "reference": "reference",
+          "value": "value"
+        }
+      },
+      "material_value": {
+        "semantic_id": "language.materialvalue",
+        "primary": "restore material of",
+        "description": "Apply a supported material or a previously stored material value.",
+        "category": "Objects",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "change {reference} material to {value}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "create a part named pad\nremember originalMaterial as material of pad\nrestore material of pad from originalMaterial"
+        ],
+        "concept": "Stored typed Instance property value",
+        "mistakes": [
+          "Check argument types and the supported syntax example."
+        ],
+        "argument_labels": {
+          "reference": "reference",
+          "value": "value"
+        }
+      },
+      "method": {
+        "semantic_id": "language.method",
+        "primary": "invoke method",
+        "description": "Call an approved object method with checked arguments.",
+        "category": "API calls",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "create a part named Door\ninvoke method IsA on Door with \"BasePart\""
+        ],
+        "concept": "Allowlisted typed Instance method call",
+        "mistakes": [
+          "Check argument types and the supported syntax example."
+        ],
+        "argument_labels": {
+          "method": "method",
+          "reference": "reference",
+          "arguments": "arguments"
+        }
+      },
+      "entry_set": {
+        "semantic_id": "language.entry.set",
+        "primary": "set the",
+        "description": "Set one dictionary entry, preserving the key exactly as written.",
+        "category": "Collections",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "set {key} entry in {collection} to {value}",
+            "defaults": {}
+          },
+          {
+            "pattern": "set the {key} entry in {collection} to {value}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "create a dictionary named settings\nset the Bonus entry in settings to 1\nshow settings[\"Bonus\"]"
+        ],
+        "concept": "Dictionary entry assignment with a literal text key",
+        "mistakes": [
+          "Use a dictionary and a literal text key. Quote keys containing spaces."
+        ],
+        "argument_labels": {
+          "key": "key",
+          "collection": "dictionary",
+          "value": "value"
+        }
+      },
+      "function_call": {
+        "semantic_id": "language.function.call",
+        "primary": "run the function called",
+        "description": "Run the named function once and discard its result. Only the function body adds output.",
+        "category": "Functions",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "create a function called openDoor\nshow \"Opening door!\"\nend\nrun the function called openDoor",
+          "create a function called greetPlayer that takes text called playerName\nshow playerName\nend\nrun the function called greetPlayer with \"Alex\""
+        ],
+        "concept": "Evaluate the existing typed function invocation once; discard its result",
+        "mistakes": [
+          "Define the function before calling it. Separate inputs with commas; and remains a boolean operator."
+        ],
+        "argument_labels": {
+          "name": "name",
+          "arguments": "inputs"
+        }
+      },
+      "function_answer": {
+        "semantic_id": "language.function.answer",
+        "primary": "run the function called",
+        "description": "Run the function once and remember its answer in a new local variable. This does not store data permanently.",
+        "category": "Functions",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "create a function called doubleNumber that takes a number called value and gives back a number\nreturn value * 2\nend\nrun the function called doubleNumber with 5 and save the answer as doubledValue\nshow doubledValue"
+        ],
+        "concept": "Existing Remember/Invoke: evaluate once and declare a typed local variable",
+        "mistakes": [
+          "Separate inputs with commas; and remains a Boolean operator. Nil functions provide no answer."
+        ],
+        "argument_labels": {
+          "name": "function",
+          "arguments": "inputs",
+          "answer": "new variable"
+        }
+      }
+    },
+    "messages": {
+      "duplicate_meaning": "'{first}' and '{second}' mean the same operation here. Choose one.",
+      "partial_expected": "After '{prefix}', expected {expected}.",
+      "unknown_word": "I recognized '{prefix}', but '{word}' does not fit here. Expected {expected}.",
+      "equivalent": "These alternatives perform the same operation here; they add no extra functionality.",
+      "position": "This Part has no explicit position. X and Z are horizontal axes; Y controls height. Choose coordinates for your scene.",
+      "anchor": "This Part is not explicitly anchored. Roblox physics may cause it to fall.",
+      "touch_size": "This touch Part has an explicitly tiny dimension. A larger platform may be easier to test.",
+      "unknown_command": "I don't recognize '{word}' as a supported instruction. Use the Language Guide to choose a command.",
+      "misspelled_command": "I don't recognize '{word}'. Did you mean {expected}?",
+      "function_parameter_name": "You said this function receives {type}, but you forgot to give that input a name.",
+      "function_parameter_type": "This input type is not supported. Use a supported type from the function example; nil cannot be an input type.",
+      "function_parameter_called": "Write called between the input type and its name.",
+      "function_parameter_format": "Each input needs a type and a name. Separate inputs with commas or, in the natural style, with and.",
+      "function_parameter_limit": "A function can receive at most 16 inputs. Split this declaration into smaller functions.",
+      "function_return_type": "The result clause needs a supported type, such as a number or text.",
+      "function_example": "For example: {example}",
+      "function_call_unknown": "I couldn't find a function called '{name}'. Define it before this call; names of actions are separate.",
+      "function_call_suggestion": "Did you mean {name}?",
+      "function_call_name": "Write a function name after called. Use an identifier such as openDoor; names with spaces are not supported.",
+      "function_call_inputs": "After with, provide an input expression. Separate multiple inputs with commas.",
+      "function_call_missing": "You didn't provide all the inputs for '{name}'. Missing: {parameters}. Expected {expected}; received {actual}. Separate inputs with commas.",
+      "function_call_unneeded": "The function '{name}' doesn't need any extra information. Remove the with clause.",
+      "function_call_extra": "The function '{name}' received too many inputs: expected {expected}, received {actual}. Remove the extra inputs.",
+      "function_call_type": "Input '{parameter}' for function '{name}' needs {expected}, but you gave {actual}.",
+      "function_call_separators": "Each input must be a complete expression. Separate inputs with commas; keep nested calls, lists and dictionaries balanced. Do not use and as an input separator.",
+      "function_call_limit": "A function call can pass at most 16 inputs.",
+      "function_call_syntax": "Use run the function called name, optionally followed by with and comma-separated inputs. A compact statement must be one user-function call such as name().",
+      "function_answer_name": "After and save the answer as, write a new variable name such as doubledValue. Logical keywords and names with spaces are not supported.",
+      "function_answer_syntax": "Use run the function called name [with inputs] and save the answer as newVariable. Write one answer-saving clause at the end.",
+      "function_answer_nil": "The function '{name}' returns nil, meaning no answer. Run it without saving, or use remember result as name() to explicitly remember nil."
+    },
+    "accent_insensitive": false,
+    "terms": {
+      "arithmetic.add": {
+        "description": "Add two numbers.",
+        "category": "Expressions",
+        "example": "2 plus 3"
+      },
+      "arithmetic.subtract": {
+        "description": "Subtract the second number from the first.",
+        "category": "Expressions",
+        "example": "5 minus 2"
+      },
+      "arithmetic.multiply": {
+        "description": "Multiply two numbers.",
+        "category": "Expressions",
+        "example": "2 * 3"
+      },
+      "arithmetic.divide": {
+        "description": "Divide two numbers; division by zero is an error.",
+        "category": "Expressions",
+        "example": "5 / 2"
+      },
+      "arithmetic.floor": {
+        "description": "Divide and round down to a whole number.",
+        "category": "Expressions",
+        "example": "5 // 2"
+      },
+      "arithmetic.modulo": {
+        "description": "Find the remainder after division.",
+        "category": "Expressions",
+        "example": "5 % 2"
+      },
+      "arithmetic.power": {
+        "description": "Raise a number to a power.",
+        "category": "Expressions",
+        "example": "2 ^ 3"
+      },
+      "arithmetic.concat": {
+        "description": "Join two text values. Both values must be text.",
+        "category": "Expressions",
+        "example": "\"Hello\" .. \"!\""
+      },
+      "comparison.eq": {
+        "description": "Check whether two values of the same type are equal.",
+        "category": "Expressions",
+        "example": "2 == 2"
+      },
+      "comparison.ne": {
+        "description": "Check whether two values of the same type differ.",
+        "category": "Expressions",
+        "example": "2 ~= 3"
+      },
+      "comparison.gt": {
+        "description": "Check whether the first value is greater.",
+        "category": "Expressions",
+        "example": "3 > 2"
+      },
+      "comparison.lt": {
+        "description": "Check whether the first value is smaller.",
+        "category": "Expressions",
+        "example": "2 < 3"
+      },
+      "comparison.ge": {
+        "description": "Check whether the first value is greater or equal.",
+        "category": "Expressions",
+        "example": "3 >= 3"
+      },
+      "comparison.le": {
+        "description": "Check whether the first value is smaller or equal.",
+        "category": "Expressions",
+        "example": "2 <= 3"
+      },
+      "logic.and": {
+        "description": "Both boolean conditions must be true.",
+        "category": "Expressions",
+        "example": "true and false"
+      },
+      "logic.or": {
+        "description": "At least one boolean condition must be true.",
+        "category": "Expressions",
+        "example": "true or false"
+      },
+      "logic.not": {
+        "description": "Reverse a boolean condition.",
+        "category": "Expressions",
+        "example": "not false"
+      },
+      "value.true": {
+        "description": "The boolean value meaning yes or enabled.",
+        "category": "Expressions",
+        "example": "true"
+      },
+      "value.false": {
+        "description": "The boolean value meaning no or disabled.",
+        "category": "Expressions",
+        "example": "false"
+      }
+    },
+    "articles": [
+      "the"
+    ],
+    "function_syntax": {
+      "articles": [
+        "a",
+        "an",
+        "the"
+      ],
+      "called": [
+        "called"
+      ],
+      "and": "and"
+    }
+  }
+}

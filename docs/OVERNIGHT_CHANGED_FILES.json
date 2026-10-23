@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "workspace": "E:\\Nirvana",
+  "summary": {
+    "completed_at": "2026-10-17T01:23:40.795343+03:00",
+    "elapsed_seconds": 1249,
+    "elapsed": "20 minutes 49 seconds",
+    "python_tests": 418,
+    "python_failures": 0,
+    "python_errors": 0,
+    "python_skips": 0,
+    "luau_fixtures": 29,
+    "browser_checks": 173,
+    "coverage_score": "15/21 (71.43%)",
+    "guide_programs": 13,
+    "bugs_fixed": 6,
+    "created_files": 10,
+    "modified_files": 31,
+    "protected_files": 32
+  },
+  "baseline_snapshot": ".tools/overnight-baseline",
+  "baseline_hashes": ".tools/overnight-baseline-hashes.json",
+  "excluded_local_artifacts": [
+    ".tools",
+    ".venv",
+    "__pycache__",
+    "build",
+    "dist",
+    "nirvana_lang.egg-info"
+  ],
+  "self_hash_note": "The manifest lists itself without a hash to avoid recursive hashing.",
+  "files": [
+    {
+      "path": "NEXT_STEPS.md",
+      "status": "modified",
+      "before_sha256": "7cc6ba8a35230ba87daa28b20ff044e49890e5769a30c16f1a2df7137bcaab56",
+      "after_sha256": "b18b9def8963856258ce1e220246697918b9f1618ed90d231b38e89aef615de4"
+    },
+    {
+      "path": "PROJECT_STATE.md",
+      "status": "modified",
+      "before_sha256": "f42a513f7cbf606496554efc87513edcd1b05ef8435103dc944b88d99ea22663",
+      "after_sha256": "59163bab6812d0cd5a89ceaeb96a79872731e0ca053b42b2f6cf23aaaf791c94"
+    },
+    {
+      "path": "README.md",
+      "status": "modified",
+      "before_sha256": "12c6f0028a937d92bcea590dc812cb437729da988e75794c9bb3bacead657c31",
+      "after_sha256": "414451d937638e77e000cf90fecb65179cec4e693d05d99764445aaae55a1f61"
+    },
+    {
+      "path": "docs/EDITOR.md",
+      "status": "modified",
+      "before_sha256": "7d523796063ef1cb26c6887696bb221c035149fc6c11ac572d3957e616d7b1b9",
+      "after_sha256": "53831ef4af0aaf3b19f2150b6588b298db582ccd366106e334facbeeb4fd12b0"
+    },
+    {
+      "path": "docs/M3_LANGUAGE.md",
+      "status": "modified",
+      "before_sha256": "f1c41707db5912c601f3e834bdc42de6d61dd240a5d8ed039f87c9bc0ffe2ade",
+      "after_sha256": "6affffa62fde4df3a3aa023e794c315033f6635dfa115f347424235fe303679b"
+    },
+    {
+      "path": "docs/NIRVANA_FEATURE_TRACKER.md",
+      "status": "modified",
+      "before_sha256": "bc4b735449954d6f2a47e8d6c270f46b273a0e62a25176f98aa310d4da4f4096",
+      "after_sha256": "bee40cf6f67c64a08cff5b486c700707efd8449246c5c21df071739ecebcd116"
+    },
+    {
+      "path": "docs/OVERNIGHT_BUG_LOG.md",
+      "status": "created",
+      "before_sha256": null,
+      "after_sha256": "16470a9fca11bde3bf41a2c31e5680fa041edf73bd7014d0721e6f0422add48c"
+    },
+    {
+      "path": "docs/OVERNIGHT_CHANGED_FILES.json",
+      "status": "created",
+      "before_sha256": null,
+      "after_sha256": null,
+      "self_manifest": true
+    },
+    {
+      "path": "docs/OVERNIGHT_STABILITY_SPRINT.md",
+      "status": "created",
+      "before_sha256": null,
+      "after_sha256": "3dc52d09273e6513a3944da6ab725adecdd250daf1236dc8604a1e9ff73d8687"
+    },
+    {
+      "path": "examples/natural_answers-ro.luau",
+      "status": "created",
+      "before_sha256": null,
+      "after_sha256": "47a72b0b60aec92010c392238c913275812517d23cbcfea0481517655f339f0a"
+    },
+    {
+      "path": "examples/natural_answers-ro.nir",
+      "status": "created",
+      "before_sha256": null,
+      "after_sha256": "8e99cdc50857d3784ea7ce01108e5fe1e6fedeb2ff64517372c45d42afd1c588"
+    },
+    {
+      "path": "examples/natural_answers.luau",
+      "status": "created",
+      "before_sha256": null,
+      "after_sha256": "b27a422667936add1561eb8b07dfdf6131dbe4f8b69773418e8593b447e040b4"
+    },
+    {
+      "path": "examples/natural_answers.nir",
+      "status": "created",
+      "before_sha256": null,
+      "after_sha256": "d021bc6bf86d7da3713885c398e685780f82ad9af8a7e98fddde82d330edcf71"
+    },
+    {
+      "path": "examples/natural_functions-ro.luau",
+      "status": "modified",
+      "before_sha256": "cfa94b480eecd31e0f21ff69f03a58af605b866c34f49513083f1f7093aca218",
+      "after_sha256": "ed640b3ea53e5137552c0431d923fb282b47d516ab1c7bf5c501fe5b6b0c3ff5"
+    },
+    {
+      "path": "examples/natural_functions.luau",
+      "status": "modified",
+      "before_sha256": "bc9090b2839e09d338c3ffd2d56385aa77d130ec89989dc7fefe73f5a9411940",
+      "after_sha256": "245df02335a3cda2fd7646f3c430c09cdd82aeb4bfec30deefca5c086dd16b4c"
+    },
+    {
+      "path": "examples/systems_sprint-ro.luau",
+      "status": "modified",
+      "before_sha256": "fd5e580467e9fdfcdef72bd116d1b958e7e80ade9c13539369d2643d12828a29",
+      "after_sha256": "c0e43af77f56397b4e9016b47c6f7ad0a13fdc68986b1f8eabb66874fe50076d"
+    },
+    {
+      "path": "examples/systems_sprint.luau",
+      "status": "modified",
+      "before_sha256": "70f16277284de5380aec08f1efe9fdd91e821506159d848f28add71f2dab7f48",
+      "after_sha256": "8c85912253f17d5d030d79703a49e9c377d03833605ae8171e79a0453af8dbf1"
+    },
+    {
+      "path": "nirvana/assistance.py",
+      "status": "modified",
+      "before_sha256": "26771d34ff330c42771f11b3947f45d4548c3fc3f54966aa2eec9b8211c440b8",
+      "after_sha256": "c298a1ea47bb7993d80cf677cb736fa16bdf837ecf2c5b36329ab46fd9d82760"
+    },
+    {
+      "path": "nirvana/backends/collection_runtime.py",
+      "status": "modified",
+      "before_sha256": "e5cde3abcbbf499ffcf6c3d40334d46bef1e41a9edb372b6c195340ac33f174c",
+      "after_sha256": "1e73f6e2c18f51de6d66f560410a10dae3c57d3399ea4f4a8efd0bea64886d6c"
+    },
+    {
+      "path": "nirvana/backends/expansion_luau.py",
+      "status": "modified",
+      "before_sha256": "9c258a0d943b2a5e28c03d3de571e9f1e42efec4332c413da449d6f57a217b19",
+      "after_sha256": "e00581ada7a1df5c6af6d4f768bf6c74c3c45ed4af5ff735d86298309a36a04c"
+    },
+    {
+      "path": "nirvana/backends/m2_luau.py",
+      "status": "modified",
+      "before_sha256": "37ab4701c23a7b2765ce65dde08f132258ff9c1c11f8af1d5ea58776ac1508b0",
+      "after_sha256": "0923bcd95b81cb7a3511f489d3399f0606f347713c89e0f7eecbcd99ed74e314"
+    },
+    {
+      "path": "nirvana/data/instructions.json",
+      "status": "modified",
+      "before_sha256": "706a5bd4da2069bf654c4f7de47772be180c0ce8f84a3ea29cc6495d86bb7ed4",
+      "after_sha256": "97379048152670b462a02e239725df7ab465786af8fa5a81e48c5d0ab397e619"
+    },
+    {
+      "path": "nirvana/editor/editor.js",
+      "status": "modified",
+      "before_sha256": "0c491e8bf2fa99f8bc8c934e5d82b2a65ce1f0e47d6110ccf8a73e0790b999ae",
+      "after_sha256": "c333b246eaf0cdd33885cd7e70749aa190b2c116dbfe30360534e82dd66c07e5"
+    },
+    {
+      "path": "nirvana/editor/index.html",
+      "status": "modified",
+      "before_sha256": "af56a2fbdd5548bbe409ef37d880a5c9c319fcdc192c1e28f01301a7ee72f781",
+      "after_sha256": "10b821bcea1cdd96cae5c773b2f0a7c25820ddc95384cf98714353f8ebf6230a"
+    },
+    {
+      "path": "nirvana/expansion_pack.py",
+      "status": "modified",
+      "before_sha256": "5ffef129719ae055a0259a8e45b1ab79eb80ff37c05c7185edadcc1a83cf25a3",
+      "after_sha256": "65611053576dc255c013c0bb145c0ea21582b3fe4c785ad7c17b07d8d4a68821"
+    },
+    {
+      "path": "nirvana/expansion_semantics.py",
+      "status": "modified",
+      "before_sha256": "a045db4ad4d93524545461dc14ee99d2a241e1008145ecd4bbc323503825361c",
+      "after_sha256": "76783fdc97898323163a918509b7a753f5570791a8463cf13022f7527338502c"
+    },
+    {
+      "path": "nirvana/function_calls.py",
+      "status": "modified",
+      "before_sha256": "1fd90db10b323dc22119ed1c7917536b7a192610a048008c6af92c2fa0539d27",
+      "after_sha256": "a76312ffd660554ca071ff27ec422f02d964ba2065c5b5181c50d9637536704e"
+    },
+    {
+      "path": "nirvana/language_pack.py",
+      "status": "modified",
+      "before_sha256": "2f7c787daad8e3de6f73bc24404566049a0fb9e1a6994e785b2b1eb0628f169e",
+      "after_sha256": "f0aefa46ea87a36e45abf5b0e2e7d30c0508bd54df693d0645760d1c69dc449d"
+    },
+    {
+      "path": "nirvana/packs/en.json",
+      "status": "modified",
+      "before_sha256": "e4005cef0c47f937926c54915aa790a5917800d4292118dff8842ea62cf1a497",
+      "after_sha256": "93e2fbceccc75a699b542296fb3aa9d982c268df31abb6184c4fd966fbc94e70"
+    },
+    {
+      "path": "nirvana/packs/ro.json",
+      "status": "modified",
+      "before_sha256": "573571dca3d40ebd02916fbd806dddf2e1bf3a267e676ca342b0f87bf13d1324",
+      "after_sha256": "7f841ba053cfb490e266caf718f4750a41c584636c2a78833459ca05821b572a"
+    },
+    {
+      "path": "nirvana/parser.py",
+      "status": "modified",
+      "before_sha256": "e5eab65b0078278cd9e0e02d837e474d858a42cb13775c693b28401a509d61e9",
+      "after_sha256": "1fea6a1532f8c9cbd8cc51c0bdc9bbb4047e299cd75618d515f1b74433cce634"
+    },
+    {
+      "path": "tests/test_clarity.py",
+      "status": "modified",
+      "before_sha256": "6a5d6dcb83a6e7192f7bfbbaaa30101095f2ea21f28f42f614e4e297d82596bd",
+      "after_sha256": "f6d2af56d853b0886ac9a0a5a129cf2f0cb75f2e85243297bbffcb861d9be535"
+    },
+    {
+      "path": "tests/test_function_answers.py",
+      "status": "created",
+      "before_sha256": null,
+      "after_sha256": "c1111e39dd07c6a1afe2f30bc61f294bfab170dcb9f412a55571771fa1a7d9bb"
+    },
+    {
+      "path": "tests/test_overnight_stability.py",
+      "status": "created",
+      "before_sha256": null,
+      "after_sha256": "d6cb92c6661ba430ab5f540fc86e6854def2e75472397a43f811d3c9794b2565"
+    },
+    {
+      "path": "tools/build_catalog.py",
+      "status": "modified",
+      "before_sha256": "fde9d90b13b2f1245bf344fbf4a23db82f13957d22bab77c18e847853124df56",
+      "after_sha256": "0a1a51cf31b3ae5964779e19331b3c46698d4e9e22ddf5f123b7488fd256be0a"
+    },
+    {
+      "path": "tools/verify_editor.cjs",
+      "status": "modified",
+      "before_sha256": "681942901a249d3ecdb68a94cc46dbba706da97aeb4c9baccd5735412615775d",
+      "after_sha256": "6b410cef324223f8e7ae772a50a3ca346e768af449a18611a707b6722070a8f0"
+    },
+    {
+      "path": "tools/verify_editor_calls.cjs",
+      "status": "modified",
+      "before_sha256": "e78e808e0b22ef39a2484308e4da9c53f0e9663b09b29c890139fb3a9514ba76",
+      "after_sha256": "fab7aaf5ea8f1ea0195e166aa7d13883c31bcb35bef5dca92111fe25e06ec5de"
+    },
+    {
+      "path": "tools/verify_editor_clarity.cjs",
+      "status": "modified",
+      "before_sha256": "7de8b12576957b919b8d37039ccf6ed048003b373af5fc2ab05264387903737c",
+      "after_sha256": "9a25831c271ef117a6b2a9452c2a35136bbfdde32e64caa337fc0c12989a6c78"
+    },
+    {
+      "path": "tools/verify_editor_m3.cjs",
+      "status": "modified",
+      "before_sha256": "9ce7efb782915f170165a28c981096df7b93cb250a12038a75067bb0a565f413",
+      "after_sha256": "d3cd1daec34bc5cbda0a6e32b25863cc4fa85c8568da3befd102906ea3226a26"
+    },
+    {
+      "path": "tools/verify_editor_overnight.cjs",
+      "status": "created",
+      "before_sha256": null,
+      "after_sha256": "e847b86d7277d1c7e298cbcc29ee940a875a8e94239e745f5984a44c92096eda"
+    },
+    {
+      "path": "tools/verify_luau.py",
+      "status": "modified",
+      "before_sha256": "38e8d59c8bb5ccf1d4bcab809afceae5b9aeff6e72a6e7f2e6e6ef705f4734e4",
+      "after_sha256": "223f1479ffd13b0414f224ff75719fefbf95b2008febd355671664f4ff8edd9a"
+    }
+  ],
+  "deleted_files": []
+}

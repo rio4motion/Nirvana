@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nirvana editor demo</title><link rel="stylesheet" href="/editor.css"></head>
+<body><main>
+<header><div><h1>Nirvana</h1><p id="subtitle">Local editor demonstration · English & Romanian</p></div><label><span id="languageLabel">Language</span><select id="language"><option value="en">English</option><option value="ro">Română</option></select></label><select id="exampleKind" aria-label="Example program"><option value="basics">Language basics</option><option value="score">Interactive Score Button</option><option value="systems">Functions & interactive systems</option></select><button id="example">Load example</button><button id="compile">Check & compile</button></header>
+<div id="frame"><div class="assist-note" id="note">Tab indents · Shift+Tab unindents · Enter / click accept suggestions · ↑ ↓ choose · Esc dismiss · Ctrl+Z undo</div>
+<div id="surface"><pre id="highlights" aria-hidden="true"></pre><textarea id="source" aria-label="Nirvana source code" spellcheck="false" wrap="off" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea><div id="mirror" aria-hidden="true"></div></div>
+<aside id="popup" hidden role="listbox" aria-label="Suggestions"><div id="problem"></div><div id="options"></div><div id="detail"></div><section id="guide" hidden><strong id="guideTitle"></strong><div id="guideDescription"></div><details id="guideMore"><summary>Language Guide</summary><div id="guideFacts"></div></details></section><button id="dismissAdvice" hidden>Dismiss suggestion</button></aside></div>
+<footer><span id="status" role="status">Ready</span><span id="privacy">Offline · No AI services · Source stays on this computer</span></footer>
+<div id="outputActions"><button id="copyLuau" disabled>Copy Entire Luau</button><span id="outputStatus" role="status" aria-live="polite">Compile to generate Luau.</span></div>
+<textarea id="output" hidden readonly spellcheck="false" wrap="off" aria-label="Generated Luau"></textarea>
+</main><script src="/editor.js"></script></body></html>

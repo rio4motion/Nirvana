@@ -1,0 +1,53 @@
+# Session-only scores. Shared Part appearance uses last-writer behavior.
+function totalReward with list amounts returns number
+    remember total as 0
+    for each amount in amounts
+        increase total by amount
+    end
+    return total
+end
+
+remember rewards as [2, 3, 5]
+remember settings as {"Bonus": 1, "Labels": ["Ready", "Reward"]}
+set settings["Bonus"] to math_abs(-1)
+create a part named "Score Button"
+size "Score Button" to 6, 1, 6
+move the "Score Button" to 0, 3, -8
+anchor the "Score Button"
+color "Score Button" red
+change "Score Button" material to plastic
+attach an interaction prompt to "Score Button"
+set interaction key of "Score Button" to E
+set interaction cooldown of "Score Button" to 1 seconds
+set interaction hold duration of "Score Button" to 1.5 seconds
+create a leaderboard stat named Score starting at 0
+
+when player starts holding interaction on "Score Button"
+    show settings["Labels"][1]
+end
+
+when player stops holding interaction on "Score Button"
+    show "Released"
+end
+
+when player interacts with "Score Button"
+    read player's Score into current
+    remember award as totalReward(rewards)
+    if current >= 50 and not (current > 100)
+        increase award by settings["Bonus"]
+    else if current > 100
+        show "Expert"
+    else
+        show settings["Labels"][2]
+    end
+    increase player stat Score by award
+    remember originalColor as color of "Score Button"
+    remember originalMaterial as material of "Score Button"
+    color "Score Button" green
+    change "Score Button" material to neon
+    after 0.2 seconds
+        wait 0.1 seconds
+        color "Score Button" originalColor
+        change "Score Button" material to originalMaterial
+    end
+end

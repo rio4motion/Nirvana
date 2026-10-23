@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nirvana-lang"
+version = "0.4.0"
+description = "An offline, multilingual controlled-natural-language compiler for Roblox"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+nirvana = "nirvana.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["nirvana*"]
+
+[tool.setuptools.package-data]
+nirvana = ["packs/*.json", "data/*.json", "editor/*.html", "editor/*.css", "editor/*.js"]

@@ -1,0 +1,322 @@
+{
+  "baseline": ".tools/sprint-baseline copied before edits",
+  "scope": "Source, tests, docs, examples, tools, PROJECT_STATE and README. Machine-local toolchains, snapshots, logs and caches excluded. This manifest omits its own hash.",
+  "count": 63,
+  "files": [
+    {
+      "path": "PROJECT_STATE.md",
+      "status": "modified",
+      "sha256": "6778697d667223a90c16513ab6986bf9c9f29bb87153789a698a94d37fb7e9ff"
+    },
+    {
+      "path": "README.md",
+      "status": "modified",
+      "sha256": "85da7e7b7168cc01de7cd3a681c0536566fff57b0bfbdc2cb3d41fa3f1689678"
+    },
+    {
+      "path": "docs/DEVELOPER_HANDBOOK.md",
+      "status": "modified",
+      "sha256": "47ff411d43424d4504d5dbe2e4121b3ed3c7d055fcd6f9e36d194508bd94969e"
+    },
+    {
+      "path": "docs/EDITOR.md",
+      "status": "modified",
+      "sha256": "52427ab862938e176a812f93ee959846bc7285f78e89f61438a592d5053e56ad"
+    },
+    {
+      "path": "docs/LANGUAGE.md",
+      "status": "modified",
+      "sha256": "c6c8d2e417dbc804db973f3ce5a79d48bfd38f8008717f1db7d30e1f1215ec66"
+    },
+    {
+      "path": "docs/LANGUAGE_PACKS.md",
+      "status": "modified",
+      "sha256": "7a57911a3c6feee2f914f08e74deacdbe45703bb8e7c8484280e77cd84751404"
+    },
+    {
+      "path": "docs/LUAU_COMPATIBILITY.md",
+      "status": "added",
+      "sha256": "ca2638db36872d9f1097797fe9ed62009c7b14c81c9c008df2d6b490421567f1"
+    },
+    {
+      "path": "docs/M3_LANGUAGE.md",
+      "status": "modified",
+      "sha256": "e4c229f65ee236766f83b8393eddc614dd3982e2508cd569a76f405ef817533d"
+    },
+    {
+      "path": "docs/M3_ROBLOX_STUDIO.md",
+      "status": "modified",
+      "sha256": "6d40043f9e44f6888eb08c9500c87447554effb4ece131db5abfbf0a0c7a582c"
+    },
+    {
+      "path": "docs/M3_STABILIZATION_REPORT.md",
+      "status": "modified",
+      "sha256": "4dc9b856f14071b7a82bad632e4981d95ebafaab4939dd9841985c3438569440"
+    },
+    {
+      "path": "docs/M4_LANGUAGE.md",
+      "status": "added",
+      "sha256": "62da8fc08855c2050c758c2e094612b8b0c32dddbe66894c127f6e4fd7682986"
+    },
+    {
+      "path": "docs/RESOURCES.md",
+      "status": "modified",
+      "sha256": "5675a730fa5b7c49bcc0f0ae46efc1aa1396a8b51806cc5e2c7fcc3e22dfd1dc"
+    },
+    {
+      "path": "docs/SPRINT_CHANGED_FILES.json",
+      "status": "added",
+      "sha256": null
+    },
+    {
+      "path": "docs/SPRINT_REPORT.md",
+      "status": "added",
+      "sha256": "355915323899bf2e8ac4cc1e997669a8c14ec08c1952b8381e30533256ff1793"
+    },
+    {
+      "path": "docs/coverage-end.json",
+      "status": "added",
+      "sha256": "b45c3a0feeee220654fac15846181823a87685c474fb35c49557b9795aab4f32"
+    },
+    {
+      "path": "docs/coverage-start.json",
+      "status": "added",
+      "sha256": "24bb1316af35a802b374446302afb47d8a5d8930170b1660a1babd2c5f199298"
+    },
+    {
+      "path": "examples/interactive_score_button-ro.luau",
+      "status": "modified",
+      "sha256": "cd4df9690893b67c3403ebf547743560d5fbdc1c8b569a39bf608b62a957d223"
+    },
+    {
+      "path": "examples/interactive_score_button.luau",
+      "status": "modified",
+      "sha256": "a1e56f1ad65a4684b2c3cb4d193a3899883c3980e1c9df3d87f42e72767ddb13"
+    },
+    {
+      "path": "examples/interop_tour-ro.luau",
+      "status": "added",
+      "sha256": "81faa40ace4434db5f0668213b613ba095e33a1e32777eee2b100bb2b01c89a5"
+    },
+    {
+      "path": "examples/interop_tour-ro.nir",
+      "status": "added",
+      "sha256": "60a20266cc3cd5178298d5fbc09a0c8156ef5f353c9375389ee1bbc6d28d6c64"
+    },
+    {
+      "path": "examples/interop_tour.luau",
+      "status": "added",
+      "sha256": "09169e75c4eece579f4ccd473912a2d4618e348530fc116418090c25351f7ba9"
+    },
+    {
+      "path": "examples/interop_tour.nir",
+      "status": "added",
+      "sha256": "b1f222214776152be20bf109f7b88b41dcb5a41ef2f9ced3c2b03c980f890114"
+    },
+    {
+      "path": "examples/systems_sprint-ro.luau",
+      "status": "added",
+      "sha256": "fd5e580467e9fdfcdef72bd116d1b958e7e80ade9c13539369d2643d12828a29"
+    },
+    {
+      "path": "examples/systems_sprint-ro.nir",
+      "status": "added",
+      "sha256": "a10590a9c9ab4bc9a421979c7fc8949e3a9c26c4c7a6c911810582b56d03b639"
+    },
+    {
+      "path": "examples/systems_sprint.luau",
+      "status": "added",
+      "sha256": "70f16277284de5380aec08f1efe9fdd91e821506159d848f28add71f2dab7f48"
+    },
+    {
+      "path": "examples/systems_sprint.nir",
+      "status": "added",
+      "sha256": "6a2eb4d0b851771c1b0f980261e6400b51fe558017b1d5ab620be2f6adaca8ec"
+    },
+    {
+      "path": "nirvana/assistance.py",
+      "status": "modified",
+      "sha256": "c73925e31d30ac435128cb3a573a8021bd30679938c1afcbd4b51f5734548982"
+    },
+    {
+      "path": "nirvana/backends/collection_runtime.py",
+      "status": "added",
+      "sha256": "e5cde3abcbbf499ffcf6c3d40334d46bef1e41a9edb372b6c195340ac33f174c"
+    },
+    {
+      "path": "nirvana/backends/expansion_luau.py",
+      "status": "added",
+      "sha256": "9c258a0d943b2a5e28c03d3de571e9f1e42efec4332c413da449d6f57a217b19"
+    },
+    {
+      "path": "nirvana/backends/m2_luau.py",
+      "status": "modified",
+      "sha256": "37ab4701c23a7b2765ce65dde08f132258ff9c1c11f8af1d5ea58776ac1508b0"
+    },
+    {
+      "path": "nirvana/backends/roblox_runtime.py",
+      "status": "modified",
+      "sha256": "a4ccb7b2785bd05ddd8cb49a5ba35076eb09a5f9ced59833bf8c2a61fa1fa169"
+    },
+    {
+      "path": "nirvana/data/instructions.json",
+      "status": "modified",
+      "sha256": "094ca25372c568c21c8e5c48bf8e60d40e4c0ef6fa9f933296bfbab68a083f54"
+    },
+    {
+      "path": "nirvana/data/sprint_examples.json",
+      "status": "added",
+      "sha256": "11ccab2fb06593dee24922295f4f38511f18e628839f6ad4dadf7c336fec29ad"
+    },
+    {
+      "path": "nirvana/definitions.py",
+      "status": "modified",
+      "sha256": "0ae7c31cb13b4ba4456032dbfe0d736bc47f6a07b9fc84cf48c1975109ea5cd4"
+    },
+    {
+      "path": "nirvana/editor/editor.css",
+      "status": "modified",
+      "sha256": "92598c0de21a36fa6a8739f0f4712f8c2d0466c8543e75629ddbe0eb46f9f4c0"
+    },
+    {
+      "path": "nirvana/editor/editor.js",
+      "status": "modified",
+      "sha256": "0c491e8bf2fa99f8bc8c934e5d82b2a65ce1f0e47d6110ccf8a73e0790b999ae"
+    },
+    {
+      "path": "nirvana/editor/index.html",
+      "status": "modified",
+      "sha256": "af56a2fbdd5548bbe409ef37d880a5c9c319fcdc192c1e28f01301a7ee72f781"
+    },
+    {
+      "path": "nirvana/editor_server.py",
+      "status": "modified",
+      "sha256": "7a58ab510b858bf5891bf1d2f54063671b814ff1128b6f06631a24d6254f9e4a"
+    },
+    {
+      "path": "nirvana/expansion_pack.py",
+      "status": "added",
+      "sha256": "7d48367bf5c36c662f4315914ce062e4b70920634530a0aeeeb51c72f993404a"
+    },
+    {
+      "path": "nirvana/expansion_semantics.py",
+      "status": "added",
+      "sha256": "dfefd45da3796eb1668721afc151a2afa4ce66d2a22db31770159b065ee96131"
+    },
+    {
+      "path": "nirvana/instances.py",
+      "status": "modified",
+      "sha256": "9c308eeb59ac0c74843238f758312dc4b825dce1fa3be26cb4caa8e714addd7d"
+    },
+    {
+      "path": "nirvana/interop.py",
+      "status": "added",
+      "sha256": "33a8aae60eac33b59e553e973842eebcae1acbc78e33fc6fde83fae1f991e6ec"
+    },
+    {
+      "path": "nirvana/ir.py",
+      "status": "modified",
+      "sha256": "61222c1a9103fa452a33dffb62ba6ef85bace5bda2c8e499a33a4053b90a464c"
+    },
+    {
+      "path": "nirvana/language_pack.py",
+      "status": "modified",
+      "sha256": "0fa0c5b7ea3fe96a0e8a4e91d022cc5d75b1b777795934a2eabf632198d5476d"
+    },
+    {
+      "path": "nirvana/m2_pack.py",
+      "status": "modified",
+      "sha256": "782669397f591ccb7df9d6c045311320908d5122444c37ffe3789caf4bca2feb"
+    },
+    {
+      "path": "nirvana/m2_semantics.py",
+      "status": "modified",
+      "sha256": "05756989617e531dfff4495f736c5982a15ab988fefeb39b3a8ae16f6f46901b"
+    },
+    {
+      "path": "nirvana/m3_pack.py",
+      "status": "modified",
+      "sha256": "518bbdf10fcf054c1883581f8126371c9ebf8050932b6c80130d4fa8d39fae2c"
+    },
+    {
+      "path": "nirvana/packs/en.json",
+      "status": "modified",
+      "sha256": "8c5879c9264c505909612041a017002eae4e2a16b01e3992842b6eb71ea7cd55"
+    },
+    {
+      "path": "nirvana/packs/ro.json",
+      "status": "modified",
+      "sha256": "7147c6f55bd4b2fbd231cbbe05636c842e0f118b0749eb7d277356cccdada31a"
+    },
+    {
+      "path": "nirvana/parser.py",
+      "status": "modified",
+      "sha256": "55bc78c64cb160fcb168d6b9c63af4813fb96280ea8ded999772929f8cbff352"
+    },
+    {
+      "path": "nirvana/references.py",
+      "status": "modified",
+      "sha256": "d7ad8be3b1764259cb6a4b039532c8df8210455c4ad5e5670f843abd0a3e1c5f"
+    },
+    {
+      "path": "nirvana/values.py",
+      "status": "modified",
+      "sha256": "fed766e72257849907f32ea4cab95dd010b0cd4c42e2384b0f382eba38527a65"
+    },
+    {
+      "path": "tests/fixtures/roblox_m2_host.luau",
+      "status": "modified",
+      "sha256": "2937043c7c51c5959190c1ba8163c3a00a10f2c872d5647c89e0cba9d4543f01"
+    },
+    {
+      "path": "tests/test_sprint.py",
+      "status": "added",
+      "sha256": "490d0e9b727c17febed49ba655a819ee3cf6f598f5a39e5778e33aa7facadea3"
+    },
+    {
+      "path": "tools/build_catalog.py",
+      "status": "modified",
+      "sha256": "fef384fa02e28bd70dcf6842b851872b473e8710ce7678386a36da604fa291a3"
+    },
+    {
+      "path": "tools/build_sprint_examples.py",
+      "status": "added",
+      "sha256": "380505d1e9e0840a16547fd7dd0e70bda89e7ce1c7434cac922326b177e9425b"
+    },
+    {
+      "path": "tools/coverage_checklist.json",
+      "status": "added",
+      "sha256": "1cb551b3dac076bc2ec627a0b00026d6a1e1ff5ebd7579459b226b24b4a0b639"
+    },
+    {
+      "path": "tools/measure_coverage.py",
+      "status": "added",
+      "sha256": "ee9262ba5abe45a7cccf6ab989f2180c866962c8b81f51e7a516255761b6bf81"
+    },
+    {
+      "path": "tools/verify_coverage.py",
+      "status": "added",
+      "sha256": "6bcebc0da021710b90b3e260ff47bcd799c2737ce3ba9159ad008f4d90d934a7"
+    },
+    {
+      "path": "tools/verify_editor_sprint.cjs",
+      "status": "added",
+      "sha256": "3b434b5f1e39e39407f56ef8debc135474e63e5e7fb7b957954ceca9af685157"
+    },
+    {
+      "path": "tools/verify_editor_stabilization.cjs",
+      "status": "modified",
+      "sha256": "44a2a09ad98deb9dfc88d87f56ba5a0282b367bfaf8e598b46b141af38221675"
+    },
+    {
+      "path": "tools/verify_luau.py",
+      "status": "modified",
+      "sha256": "c57e3a2408f432aab169af2064cb11612d5ab665fd0190e468ef268468eee54a"
+    },
+    {
+      "path": "tools/verify_sprint_docs.py",
+      "status": "added",
+      "sha256": "7f04341f36977f096d9bf03af5ea3e31b2477d1ab43cbfae8b624a2f7c6d7dc1"
+    }
+  ]
+}

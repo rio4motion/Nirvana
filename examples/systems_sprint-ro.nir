@@ -1,0 +1,53 @@
+# Scoruri doar pentru sesiune. Ultima modificare a piesei comune are efect.
+functie totalReward cu lista amounts returneaza numar
+    retine total ca 0
+    pentru fiecare amount in amounts
+        mareste total cu amount
+    sfarsit
+    returneaza total
+sfarsit
+
+retine rewards ca [2, 3, 5]
+retine settings ca {"Bonus": 1, "Labels": ["Ready", "Reward"]}
+seteaza settings["Bonus"] la math_abs(-1)
+creeaza o piesa numita "Score Button"
+dimensioneaza "Score Button" la 6, 1, 6
+muta "Score Button" la 0, 3, -8
+ancoreaza "Score Button"
+coloreaza "Score Button" rosu
+schimba "Score Button" material la plastic
+ataseaza o interactiune la "Score Button"
+seteaza tasta interactiunii pentru "Score Button" la E
+seteaza pauza interactiunii pentru "Score Button" la 1 secunde
+seteaza durata interactiunii pentru "Score Button" la 1.5 secunde
+creeaza o statistica numita Score pornind de la 0
+
+cand jucatorul incepe sa tina interactiunea pentru "Score Button"
+    afiseaza settings["Labels"][1]
+sfarsit
+
+cand jucatorul inceteaza sa tina interactiunea pentru "Score Button"
+    afiseaza "Released"
+sfarsit
+
+cand jucatorul interactioneaza cu "Score Button"
+    citeste statistica Score a jucatorului in current
+    retine award ca totalReward(rewards)
+    daca current >= 50 si nu (current > 100)
+        mareste award cu settings["Bonus"]
+    altfel daca current > 100
+        afiseaza "Expert"
+    altfel
+        afiseaza settings["Labels"][2]
+    sfarsit
+    mareste scorul jucatorului Score cu award
+    retine originalColor ca culoarea lui "Score Button"
+    retine originalMaterial ca materialul lui "Score Button"
+    coloreaza "Score Button" verde
+    schimba "Score Button" material la neon
+    dupa 0.2 secunde
+        asteapta 0.1 secunde
+        coloreaza "Score Button" in originalColor
+        schimba "Score Button" material la originalMaterial
+    sfarsit
+sfarsit

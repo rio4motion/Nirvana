@@ -1,0 +1,91 @@
+/* Optional browser verification: npm install --prefix .tools/editor-qa playwright --no-save --package-lock=false */
+const {chromium}=require('../.tools/editor-qa/node_modules/playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+(async()=>{
+ const browser=await chromium.launch({channel:'msedge',headless:true});
+ const page=await browser.newPage({viewport:{width:1100,height:850}}),errors=[];
+ page.on('pageerror',error=>errors.push(String(error)));
+ let checks=0;
+ const check=(condition,message)=>{assert.ok(condition,message);checks++;if(process.env.NIRVANA_BROWSER_VERBOSE)console.log(checks,message);};
+ try{
+ await page.goto(process.env.NIRVANA_EDITOR_URL||'http://127.0.0.1:8765');
+ const source=page.locator('#source');await page.waitForFunction(()=>document.querySelector('#source').value.includes('health'));
+ async function fill(text,cursor){await source.fill(text);if(cursor!==undefined)await source.evaluate((e,n)=>e.setSelectionRange(n,n),cursor);await page.evaluate(()=>window.NirvanaEditor.update());}
+ async function bounds(){return page.evaluate(()=>{const p=document.querySelector('#popup').getBoundingClientRect(),f=document.querySelector('#frame').getBoundingClientRect(),c=window.NirvanaEditor.caretRect();return {p:{left:p.left,right:p.right,top:p.top,bottom:p.bottom},f:{left:f.left,right:f.right,top:f.top,bottom:f.bottom},c};});}
+ await source.fill('');await source.pressSequentially('reme');
+ await page.waitForFunction(()=>!document.querySelector('#popup').hidden&&[...document.querySelectorAll('#options button')].some(e=>e.textContent==='remember'));
+ check((await page.locator('#options').innerText()).includes('remember'),'Typing alone triggers completion without an explicit analysis call');
+ await fill('remember health as 100\nif health is gre');
+ check(await page.locator('#options').innerText()==='greater than','Operator phrase suggestion');
+ check(await page.locator('#popup').isVisible(),'Automatic popup without a click');
+ let b=await bounds();check(b.p.bottom<=b.c.top-4,'Popup above caret');check(b.p.left>=b.c.right,'Popup toward upper right');
+ await source.press('Enter');check((await source.inputValue()).endsWith('greater than'),'Enter accepts');
+ await source.press('Control+z');check((await source.inputValue()).endsWith('is gre'),'Completion can be undone');
+ const typo='remember health as 100\nincrease healt by 10';await fill(typo);
+ check(await page.locator('#problem').innerText().then(t=>t.includes('healt')),'Correction explanation');check(await page.locator('#highlights mark').innerText()==='healt','Only wrong word highlighted');
+ await source.press('Enter');check(await source.inputValue()==='remember health as 100\nincrease health by 10','Enter changes only the misspelling');
+ await fill(typo);await page.locator('#options button').first().click();check((await source.inputValue()).endsWith('health by 10'),'Mouse accepts without losing edit');
+ await fill('remember alpha as 1\nremember amber as 2\nshow a');
+ await source.press('ArrowDown');check(await page.locator('#options button[aria-selected=true]').innerText()==='amber','Down selects next suggestion');
+ await source.press('ArrowUp');check(await page.locator('#options button[aria-selected=true]').innerText()==='alpha','Up selects previous suggestion');
+ await source.press('Escape');check(!await page.locator('#popup').isVisible(),'Escape dismisses');
+ await source.press('ArrowUp');await page.waitForFunction(()=>!document.querySelector('#popup').hidden);check(await page.locator('#popup').isVisible(),'Vertical caret movement reopens assistance after Escape');
+ await source.press('Escape');await source.press('ArrowDown');await source.press('End');await page.evaluate(()=>window.NirvanaEditor.update());
+ await source.pressSequentially('l');await page.waitForFunction(()=>!document.querySelector('#popup').hidden);check((await source.inputValue()).endsWith('show al'),'Normal typing remains uninterrupted');
+ await fill('reme');b=await bounds();check(b.p.top>=b.f.top&&b.p.bottom<=b.c.top,'Top-line popup stays above text inside editor');
+ const middle='remember health as 1\nincrease he by 10';await fill(middle,middle.indexOf('he by')+2);await source.press('Enter');check((await source.inputValue()).endsWith('increase health by 10'),'Middle-of-line acceptance preserves suffix');
+ const expression='remember health as 1\nshow (hea) * 2';await fill(expression,expression.indexOf('(hea')+4);await source.press('Enter');check((await source.inputValue()).endsWith('show (health) * 2'),'Expression completion preserves closing parentheses and operators');
+ await fill('remember health as 100\n'+'\n'.repeat(40)+'increase healt by 10');
+ await source.evaluate(e=>{e.scrollTop=e.scrollHeight;e.dispatchEvent(new Event('scroll'));});await page.evaluate(()=>window.NirvanaEditor.update());
+ // A typing timer can supersede the explicit update while its fetch awaits.
+ // Wait for that latest response to render before measuring hidden geometry.
+ await page.waitForFunction(()=>!document.querySelector('#popup').hidden);
+ b=await bounds();check(b.p.bottom<=b.c.top-4&&b.p.top>=b.f.top,'Scroll keeps popup anchored: '+JSON.stringify(b));
+ await page.setViewportSize({width:520,height:700});await fill('remember health as 100\n'+' '.repeat(30)+'increase healt by 10');
+ await source.evaluate(e=>{e.scrollLeft=e.scrollWidth;e.dispatchEvent(new Event('scroll'));});await page.evaluate(()=>window.NirvanaEditor.update());
+ b=await bounds();check(b.p.left>=b.f.left&&b.p.right<=b.f.right&&b.p.bottom<=b.c.top-4,'Narrow editor boundary adjustment');
+ await page.setViewportSize({width:1100,height:850});await page.locator('#language').selectOption('ro');
+ await fill('reține health ca 100\nmărește healt cu 10');check(await page.locator('#detail').innerText().then(t=>t.includes('Ai vrut')),'Romanian correction explanation');
+ await source.press('Enter');check((await source.inputValue()).endsWith('mărește health cu 10'),'Romanian acceptance');
+ await page.locator('#example').click();await page.locator('#compile').click();await page.waitForFunction(()=>document.querySelector('#output').textContent.includes('Generated by Nirvana'));check(await page.locator('#output').isVisible(),'Actual example compiles through UI');
+ await page.locator('#language').selectOption('en');
+ await fill('create a part named box');
+ check((await page.locator('#guideDescription').innerText()).includes('Roblox parts'),'Language Guide explains recognized creation');
+ await page.locator('#guideMore summary').click();
+ check(await page.locator('#popup').isVisible(),'Expanded guide preserves editor focus and popup');
+ check((await page.locator('#guideFacts').innerText()).includes('make, spawn'),'Guide lists actual equivalent alternatives');
+ b=await bounds();check(b.p.bottom<=b.c.top-4&&b.p.top>=b.f.top,'Expanded guide remains above caret');await page.screenshot({path:path.join(__dirname,'../.tools/editor-qa/editor-guide.png')});
+ await fill('remember n as 2 plus 3');await source.evaluate(e=>e.setSelectionRange(16,20));await page.evaluate(()=>window.NirvanaEditor.update());
+ check((await page.locator('#guideDescription').innerText()).includes('Add two numbers'),'Selected operator has its own explanation');
+ await fill('create build a part named box');
+ check((await page.locator('#problem').innerText()).includes('same operation'),'Duplicate meaning is explained in popup');
+ await source.press('Enter');check((await source.inputValue())==='build a part named box','Duplicate correction removes only redundant word');
+ await source.press('Control+z');check((await source.inputValue())==='create build a part named box','Duplicate correction is undoable');
+ await fill('create a part named box');
+ check((await page.locator('#problem').innerText()).includes('no explicit position'),'Missing position is optional advice');
+ await page.locator('#options button').filter({hasText:'Insert: move'}).click();
+ check((await source.inputValue())==='create a part named box\nmove part number 1 to 0 5 0\n','Context fix inserts only necessary valid code');
+ await source.press('Control+z');check((await source.inputValue())==='create a part named box','Context fix uses editor undo');
+ await fill('create a part named box');await source.press('Escape');
+ await fill('create a part named box\nshow 1','create a part named box'.length);
+ check(!(await page.locator('#problem').innerText()).includes('no explicit position'),'Dismissed position advice stays dismissed after unrelated edit');
+ await page.locator('#dismissAdvice').click();
+ check((await page.locator('#problem').innerText())==='','Dismiss button hides remaining unchanged advice');
+ await fill('create a part named box\nsize box to 2 3 4','create a part named box'.length);
+ check((await page.locator('#problem').innerText()).length>0,'Relevant object edit reactivates advice');
+ await fill('create a part named box\nmove box to 2 5 3\nunanchor box','create a part named box'.length);
+ check((await page.locator('#problem').innerText())==='','Intentional position and unanchoring produce no advice');
+ await page.locator('#language').selectOption('ro');await fill('construieste o piesa numita bloc');
+ check((await page.locator('#problem').innerText()).includes('poziție'),'Romanian contextual explanation');
+ await page.locator('#options button').filter({hasText:'mută'}).click();
+ check((await source.inputValue()).includes('mută piesa numărul 1'),'Romanian contextual fix uses Romanian grammar');
+ await fill('creeaza o');check((await page.locator('#options').innerText()).includes('o piesă'),'Partial Romanian command predicts next word');
+ await fill('reține health ca 100\nmărește healt cu 10');
+ fs.mkdirSync(path.join(__dirname,'../.tools/editor-qa'),{recursive:true});await page.screenshot({path:path.join(__dirname,'../.tools/editor-qa/editor-ro.png')});
+ await page.locator('#language').selectOption('en');await fill('remember health as 100\nif health is gre');await page.screenshot({path:path.join(__dirname,'../.tools/editor-qa/editor-en.png')});
+ check(errors.length===0,'No browser JavaScript errors: '+errors.join('\n'));
+ console.log(`Editor browser checks: ${checks} passed, 0 failed. Edge headless; screenshots in .tools/editor-qa.`);
+ }finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});

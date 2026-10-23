@@ -1,0 +1,26 @@
+# Five visible blocks. Paste the generated demo.luau into a server Script.
+build a part called house
+build a part called tower
+build a part called stage
+build 2 parts
+
+color all parts blue
+color house green
+color stage orange
+color part number 4 red
+color part number 5 purple
+
+size house to 8 8 8
+size tower to 6 14 6
+size stage to 10 4 8
+size part number 4 to 4 4 4
+size part number 5 to 4 4 4
+
+move house to -16 4 -20
+move tower to 0 7 -20
+move stage to 16 2 -20
+move part number 4 to -5 2 -6
+move part number 5 to 5 2 -6
+
+anchor all parts
+place all parts in workspace

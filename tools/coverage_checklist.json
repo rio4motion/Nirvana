@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "method": "21 equally weighted categories; two fixed acceptance probes each; 0, 0.5 or 1 per category. Compiler acceptance is necessary but runtime/regression evidence is also required before a score is called supported. This is checklist coverage, not a percentage of all possible Luau syntax or Roblox APIs.",
+  "categories": [
+    {"id":"variables","criterion":"Typed locals/reassignment; multiple simultaneous assignment","probes":["remember n as 1\nset n to 2","remember a, b as 1, 2"]},
+    {"id":"scope","criterion":"Lexical shadowing; nested action/function capture","probes":["remember n as 1\nif true\nremember n as 2\nend\nshow n","remember n as 1\naction add\nincrease n by 1\nend\ndo add"]},
+    {"id":"arithmetic","criterion":"Arithmetic/power/unary; floor division/modulo","probes":["show -(2^3) + 4 * 2 / 2 - 1","show 7 // 2 + 7 % 2"]},
+    {"id":"comparisons","criterion":"Equality/inequality; ordered comparisons","probes":["show 1 == 1 and 1 ~= 2","show 1 < 2 and 2 >= 2"]},
+    {"id":"boolean_logic","criterion":"and/or; not and parentheses with precedence","probes":["show true and false or true","show not (true and false)"]},
+    {"id":"conditions","criterion":"Nested if/else; else-if branches","probes":["if true\nif false\nshow 1\notherwise\nshow 2\nend\nend","if false\nshow 1\notherwise if true\nshow 2\notherwise\nshow 3\nend"]},
+    {"id":"loops","criterion":"While/numeric for/break/continue; repeat-until","probes":["remember n as 0\nwhile n < 1\nincrease n by 1\nend\ncount i from 1 to 3\nif i == 1\ncontinue\nend\nbreak\nend","repeat\nshow 1\nuntil true"]},
+    {"id":"functions","criterion":"Reusable procedures; expression calls with result","probes":["action work\nshow 1\nend\ndo work","function double with number n returns number\nreturn n * 2\nend\nshow double(5)"]},
+    {"id":"parameters_returns","criterion":"Arguments; multiple parameters and collection return","probes":["action work with n\nshow n\nend\ndo work with 2","function choose with list values, number n returns list\nreturn values\nend\nshow choose([1], 2)"]},
+    {"id":"closures","criterion":"Lexical captures; first-class returned closures","probes":["remember n as 1\naction capture\nshow n\nend\ndo capture","function factory with none returns function\nreturn function()\nend\nend"]},
+    {"id":"tables","criterion":"Nested lists/index mutation/insertion/removal; dictionaries/key mutation","probes":["remember xs as [[1, 2]]\nset xs[1][2] to 3\ninsert 4 at 2 in xs[1]\nremove item 1 from xs[1]\nshow length of xs","remember data as {\"Coins\": 10}\nincrease data[\"Coins\"] by 2\nshow data[\"Coins\"]"]},
+    {"id":"collection_iteration","criterion":"List values; dictionary key/value iteration","probes":["remember xs as [1, 2]\nfor each item in xs\nshow item\nend","remember data as {\"A\": 1}\nfor every key key and value item in data\nshow key\nshow item\nend"]},
+    {"id":"strings","criterion":"Literals/concatenation; string library manipulation","probes":["remember text as \"hello\" .. \"!\"\nshow text","show string_upper(\"hello\")"]},
+    {"id":"nil_booleans","criterion":"Boolean values; nil value/equality","probes":["remember enabled as true\nset enabled to false","remember missing as nil\nshow missing == nil"]},
+    {"id":"error_handling","criterion":"User protected blocks; user explicit raise","probes":["try\nshow 1 / 0\ncatch problem\nshow problem\nend","raise error \"problem\""]},
+    {"id":"type_annotations","criterion":"Emitted Luau annotations; structural aliases/unions","probes":["local n: number = 1","type Result = number | string"]},
+    {"id":"modules","criterion":"Require/import; exported module values","probes":["import module Shared as data","export data"]},
+    {"id":"method_calls","criterion":"Typed object method arguments; method return values","probes":["create a part named Door\ninvoke method Destroy on Door with none","create a part named Door\nremember result as object_is_a(\"Door\", \"BasePart\")"]},
+    {"id":"metatables","criterion":"Set/get metatable; custom metamethods","probes":["set metatable of data to behavior","define metamethod index for data"]},
+    {"id":"coroutines_async","criterion":"Yielding waits; asynchronous nested scheduling","probes":["wait 0.1 seconds","after 0.1 seconds\nafter 0 seconds\nshow 1\nend\nend"]},
+    {"id":"library_interop","criterion":"Parsed math/string calls; user table library interoperability","probes":["show math_abs(-2) + string_length(\"abc\")","remember xs as [2, 1]\ncall library table.sort with xs"]}
+  ]
+}

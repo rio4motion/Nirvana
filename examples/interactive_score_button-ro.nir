@@ -1,0 +1,16 @@
+# Scoruri doar pentru sesiune: fiecare jucător începe de la zero pe acest server.
+creează o piesă numită "ScoreButton"
+dimensionează ScoreButton la 6 1 6
+mută ScoreButton la 0 3 -8
+ancorează ScoreButton
+atașează o interacțiune la ScoreButton
+setează tasta interacțiunii pentru ScoreButton la E
+configurează interacțiunea pentru ScoreButton proprietatea textacțiune la "Add 10 points"
+configurează interacțiunea pentru ScoreButton proprietatea textobiect la "Score Button"
+configurează interacțiunea pentru ScoreButton proprietatea durată la 0
+configurează interacțiunea pentru ScoreButton proprietatea distanță la 12
+creează o statistică numită "Score" pornind de la 0
+
+când jucătorul interacționează cu ScoreButton
+    mărește scorul jucătorului Score cu 10
+sfârșit

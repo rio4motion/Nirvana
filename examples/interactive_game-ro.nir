@@ -1,0 +1,26 @@
+# Aceeași platformă; numele obiectelor și numerelor sunt păstrate.
+creează o piesă numită danger
+colorează danger în roșu
+dimensionează danger la 12 1 12
+mută danger la 0 0.5 -14
+ancorează danger
+pune danger în workspace
+
+reține score ca 0
+acțiune award cu amount
+    mărește score cu amount
+sfârșit
+repetă 5 ori
+    execută award cu 2
+sfârșit
+dacă score este egal cu 10 și nu score este sub 0
+    micșorează score cu 5
+altfel
+    mărește score cu 1
+sfârșit
+
+când jucătorul atinge danger
+    rănește jucătorul cu 20
+    așteaptă 2 secunde
+    vindecă jucătorul cu 10
+sfârșit

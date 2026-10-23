@@ -1,0 +1,18 @@
+# API names are stable in both languages. Only the documented registry is allowed.
+create a part named Door
+put Door inside workspace
+remember location as vector3(0, 5, 0)
+change Door property position to location
+remember tint as rgb(20, 160, 220)
+color Door tint
+remember finish as material("Neon")
+change Door material to finish
+remember doorRef as object("Door")
+remember isPart as method(doorRef, "IsA", "BasePart")
+remember fullName as method(doorRef, "GetFullName")
+remember playersService as service("Players")
+show read_property(playersService, "Name")
+show fullName
+show string_upper("hello") .. string_sub(" world!", 1, 7)
+show math_clamp(math_abs(-10), 0, 5)
+invoke method IsA on Door with "BasePart"

@@ -1,0 +1,16 @@
+# Session-only scores: each player starts at zero when joining this server.
+create a part named "ScoreButton"
+size ScoreButton to 6 1 6
+move ScoreButton to 0 3 -8
+anchor ScoreButton
+attach an interaction prompt to ScoreButton
+set interaction key of ScoreButton to E
+configure prompt on ScoreButton property actiontext to "Add 10 points"
+configure prompt on ScoreButton property objecttext to "Score Button"
+configure prompt on ScoreButton property holdduration to 0
+configure prompt on ScoreButton property maxactivationdistance to 12
+create a leaderboard stat named "Score" starting at 0
+
+when player interacts with ScoreButton
+    increase player stat Score by 10
+end

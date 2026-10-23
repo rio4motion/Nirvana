@@ -1,0 +1,6 @@
+create a function called doubleNumber that takes a number called value and gives back a number
+    return value * 2
+end
+
+run the function called doubleNumber with 5 and save the answer as doubledValue
+show doubledValue

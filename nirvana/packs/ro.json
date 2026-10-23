@@ -1,0 +1,2831 @@
+{
+  "schema_version": 1,
+  "id": "ro",
+  "name": "Română",
+  "rules": [
+    {
+      "op": "create",
+      "pattern": "creează o piesă",
+      "defaults": {
+        "count": 1
+      }
+    },
+    {
+      "op": "create",
+      "pattern": "creează o piesă numită {name}",
+      "defaults": {
+        "count": 1
+      }
+    },
+    {
+      "op": "create",
+      "pattern": "creează {count} piese",
+      "defaults": {}
+    },
+    {
+      "op": "create",
+      "pattern": "creează o piesă fără părinte",
+      "defaults": {
+        "count": 1,
+        "unparented": true
+      }
+    },
+    {
+      "op": "create",
+      "pattern": "creează o piesă numită {name} fără părinte",
+      "defaults": {
+        "count": 1,
+        "unparented": true
+      }
+    },
+    {
+      "op": "color",
+      "pattern": "colorează {reference} în {color}",
+      "defaults": {}
+    },
+    {
+      "op": "rgb",
+      "pattern": "pictează {reference} rgb {r} {g} {b}",
+      "defaults": {}
+    },
+    {
+      "op": "parent",
+      "pattern": "pune {reference} în {container}",
+      "defaults": {}
+    },
+    {
+      "op": "size",
+      "pattern": "dimensionează {reference} la {x} {y} {z}",
+      "defaults": {}
+    },
+    {
+      "op": "position",
+      "pattern": "mută {reference} la {x} {y} {z}",
+      "defaults": {}
+    },
+    {
+      "op": "anchor",
+      "pattern": "ancorează {reference}",
+      "defaults": {
+        "value": true
+      }
+    },
+    {
+      "op": "anchor",
+      "pattern": "dezancorează {reference}",
+      "defaults": {
+        "value": false
+      }
+    },
+    {
+      "op": "name",
+      "pattern": "numește {reference} ca {name}",
+      "defaults": {}
+    },
+    {
+      "op": "if",
+      "pattern": "dacă {condition}",
+      "defaults": {}
+    },
+    {
+      "op": "otherwise",
+      "pattern": "altfel",
+      "defaults": {}
+    },
+    {
+      "op": "end",
+      "pattern": "sfârșit",
+      "defaults": {}
+    },
+    {
+      "op": "remember",
+      "pattern": "reține {name} ca {value}",
+      "defaults": {}
+    },
+    {
+      "op": "increase",
+      "pattern": "mărește {name} cu {amount}",
+      "defaults": {}
+    },
+    {
+      "op": "decrease",
+      "pattern": "micșorează {name} cu {amount}",
+      "defaults": {}
+    },
+    {
+      "op": "repeat",
+      "pattern": "repetă {count} ori",
+      "defaults": {}
+    },
+    {
+      "op": "wait",
+      "pattern": "așteaptă {seconds} secunde",
+      "defaults": {}
+    },
+    {
+      "op": "touch",
+      "pattern": "când jucătorul atinge {reference}",
+      "defaults": {}
+    },
+    {
+      "op": "damage",
+      "pattern": "rănește jucătorul cu {amount}",
+      "defaults": {}
+    },
+    {
+      "op": "heal",
+      "pattern": "vindecă jucătorul cu {amount}",
+      "defaults": {}
+    },
+    {
+      "op": "destroy",
+      "pattern": "distruge {reference}",
+      "defaults": {}
+    },
+    {
+      "op": "action",
+      "pattern": "acțiune {name}",
+      "defaults": {}
+    },
+    {
+      "op": "action",
+      "pattern": "acțiune {name} cu {parameter}",
+      "defaults": {}
+    },
+    {
+      "op": "call",
+      "pattern": "execută {name}",
+      "defaults": {}
+    },
+    {
+      "op": "call",
+      "pattern": "execută {name} cu {amount}",
+      "defaults": {}
+    },
+    {
+      "op": "assign",
+      "pattern": "setează {name} la {value}",
+      "defaults": {}
+    },
+    {
+      "op": "show",
+      "pattern": "afișează {value}",
+      "defaults": {}
+    },
+    {
+      "op": "elseif",
+      "pattern": "altfel dacă {condition}",
+      "defaults": {}
+    },
+    {
+      "op": "while",
+      "pattern": "cât timp {condition}",
+      "defaults": {}
+    },
+    {
+      "op": "count",
+      "pattern": "numără {name} de la {start} până la {stop}",
+      "defaults": {}
+    },
+    {
+      "op": "break",
+      "pattern": "oprește bucla",
+      "defaults": {}
+    },
+    {
+      "op": "continue",
+      "pattern": "continuă bucla",
+      "defaults": {}
+    },
+    {
+      "op": "property",
+      "pattern": "schimbă {reference} proprietatea {property} la {value}",
+      "defaults": {}
+    },
+    {
+      "op": "untouch",
+      "pattern": "când jucătorul nu mai atinge {reference}",
+      "defaults": {}
+    },
+    {
+      "op": "stat",
+      "pattern": "creează o statistică numită {name} pornind de la {value}",
+      "defaults": {}
+    },
+    {
+      "op": "number_stat",
+      "pattern": "creează o statistică numerică numită {name} pornind de la {value}",
+      "defaults": {}
+    },
+    {
+      "op": "stat_set",
+      "pattern": "setează scorul jucătorului {name} la {value}",
+      "defaults": {}
+    },
+    {
+      "op": "stat_increase",
+      "pattern": "mărește scorul jucătorului {name} cu {amount}",
+      "defaults": {}
+    },
+    {
+      "op": "stat_decrease",
+      "pattern": "micșorează scorul jucătorului {name} cu {amount}",
+      "defaults": {}
+    },
+    {
+      "op": "stat_reset",
+      "pattern": "resetează scorul jucătorului {name}",
+      "defaults": {}
+    },
+    {
+      "op": "stat_read",
+      "pattern": "citește statistica {name} a jucătorului în {alias}",
+      "defaults": {}
+    },
+    {
+      "op": "prompt",
+      "pattern": "atașează o interacțiune la {reference}",
+      "defaults": {}
+    },
+    {
+      "op": "prompt_key",
+      "pattern": "setează tasta interacțiunii pentru {reference} la {key}",
+      "defaults": {}
+    },
+    {
+      "op": "prompt_property",
+      "pattern": "configurează interacțiunea pentru {reference} proprietatea {property} la {value}",
+      "defaults": {}
+    },
+    {
+      "op": "interact",
+      "pattern": "când jucătorul interacționează cu {reference}",
+      "defaults": {}
+    },
+    {
+      "op": "instance",
+      "pattern": "creează obiect {class} numit {name}",
+      "defaults": {}
+    },
+    {
+      "op": "parent_object",
+      "pattern": "include {reference} în {container}",
+      "defaults": {}
+    },
+    {
+      "op": "find",
+      "pattern": "găsește {class} numit {name} în {container} ca {alias}",
+      "defaults": {}
+    },
+    {
+      "op": "method",
+      "pattern": "apelează metoda {method} pe {reference} cu {arguments}",
+      "defaults": {}
+    },
+    {
+      "op": "prompt_cooldown",
+      "pattern": "setează pauza interacțiunii pentru {reference} la {seconds} secunde",
+      "defaults": {}
+    },
+    {
+      "op": "prompt_hold_duration",
+      "pattern": "setează durata interacțiunii pentru {reference} la {seconds} secunde",
+      "defaults": {}
+    },
+    {
+      "op": "hold_start",
+      "pattern": "când jucătorul începe să țină interacțiunea pentru {reference}",
+      "defaults": {}
+    },
+    {
+      "op": "hold_stop",
+      "pattern": "când jucătorul încetează să țină interacțiunea pentru {reference}",
+      "defaults": {}
+    },
+    {
+      "op": "color_value",
+      "pattern": "restabilește culoarea {reference} din {value}",
+      "defaults": {}
+    },
+    {
+      "op": "material_value",
+      "pattern": "restabilește materialul {reference} din {value}",
+      "defaults": {}
+    },
+    {
+      "op": "after",
+      "pattern": "după {seconds} secunde",
+      "defaults": {}
+    },
+    {
+      "op": "list",
+      "pattern": "creează o listă numită {name}",
+      "defaults": {}
+    },
+    {
+      "op": "dictionary",
+      "pattern": "creează un dicționar numit {name}",
+      "defaults": {}
+    },
+    {
+      "op": "append",
+      "pattern": "adaugă elementul {value} în {collection}",
+      "defaults": {}
+    },
+    {
+      "op": "insert",
+      "pattern": "inserează {value} la {index} în {collection}",
+      "defaults": {}
+    },
+    {
+      "op": "remove",
+      "pattern": "elimină elementul {index} din {collection}",
+      "defaults": {}
+    },
+    {
+      "op": "index_set",
+      "pattern": "setează {target} la {value}",
+      "defaults": {}
+    },
+    {
+      "op": "index_increase",
+      "pattern": "mărește {target} cu {amount}",
+      "defaults": {}
+    },
+    {
+      "op": "index_decrease",
+      "pattern": "micșorează {target} cu {amount}",
+      "defaults": {}
+    },
+    {
+      "op": "each",
+      "pattern": "pentru fiecare {name} în {collection}",
+      "defaults": {}
+    },
+    {
+      "op": "each_pair",
+      "pattern": "parcurge cheia {key} și valoarea {name} din {collection}",
+      "defaults": {}
+    },
+    {
+      "op": "function",
+      "pattern": "funcție {name} cu {parameters} returnează {type}",
+      "defaults": {}
+    },
+    {
+      "op": "return",
+      "pattern": "returnează {value}",
+      "defaults": {}
+    },
+    {
+      "op": "function",
+      "pattern": "funcția {name} cu {parameters} returnează {type}",
+      "defaults": {
+        "natural": true
+      }
+    },
+    {
+      "op": "function",
+      "pattern": "creează o funcție numită {name}",
+      "defaults": {
+        "natural": true,
+        "procedure": true
+      }
+    },
+    {
+      "op": "function",
+      "pattern": "funcția {name} returnează {type}",
+      "defaults": {
+        "natural": true
+      }
+    },
+    {
+      "op": "function",
+      "pattern": "creează o funcție numită {name} care primește {parameters}",
+      "defaults": {
+        "natural": true,
+        "procedure": true
+      }
+    },
+    {
+      "op": "entry_set",
+      "pattern": "setează intrarea din dicționar {key} din {collection} la {value}",
+      "defaults": {}
+    },
+    {
+      "op": "function_call",
+      "pattern": "execută funcția numită {name}",
+      "defaults": {}
+    },
+    {
+      "op": "function_call",
+      "pattern": "execută funcția numită {name} cu {arguments}",
+      "defaults": {}
+    },
+    {
+      "op": "function_answer",
+      "pattern": "execută funcția numită {name} și salvează răspunsul ca {answer}",
+      "defaults": {}
+    },
+    {
+      "op": "function_answer",
+      "pattern": "execută funcția numită {name} cu {arguments} și salvează răspunsul ca {answer}",
+      "defaults": {}
+    }
+  ],
+  "vocabulary": {
+    "colors": {
+      "verde": [
+        0,
+        255,
+        0
+      ],
+      "albastru": [
+        0,
+        0,
+        255
+      ],
+      "roșu": [
+        255,
+        0,
+        0
+      ],
+      "galben": [
+        255,
+        255,
+        0
+      ],
+      "alb": [
+        255,
+        255,
+        255
+      ],
+      "negru": [
+        0,
+        0,
+        0
+      ],
+      "portocaliu": [
+        255,
+        165,
+        0
+      ],
+      "mov": [
+        128,
+        0,
+        128
+      ],
+      "roz": [
+        255,
+        192,
+        203
+      ],
+      "gri": [
+        128,
+        128,
+        128
+      ]
+    },
+    "containers": {
+      "workspace": "workspace"
+    },
+    "properties": {
+      "transparență": "Transparency",
+      "reflexie": "Reflectance",
+      "coliziune": "CanCollide",
+      "atingere": "CanTouch",
+      "interogare": "CanQuery",
+      "umbră": "CastShadow",
+      "fărămasă": "Massless",
+      "material": "Material",
+      "valoare": "Value",
+      "nume": "Name",
+      "textacțiune": "ActionText",
+      "textobiect": "ObjectText",
+      "durată": "HoldDuration",
+      "distanță": "MaxActivationDistance",
+      "activat": "Enabled",
+      "vizibilitate": "RequiresLineOfSight",
+      "tastă": "KeyboardKeyCode",
+      "culoare": "Color",
+      "dimensiune": "Size",
+      "poziție": "Position",
+      "ancorat": "Anchored",
+      "culoarea": "Color",
+      "materialul": "Material",
+      "numele": "Name",
+      "valoarea": "Value",
+      "poziția": "Position",
+      "dimensiunea": "Size"
+    },
+    "materials": {
+      "plastic": "Plastic",
+      "plasticneted": "SmoothPlastic",
+      "neon": "Neon",
+      "lemn": "Wood",
+      "metal": "Metal",
+      "sticlă": "Glass",
+      "beton": "Concrete",
+      "cărămidă": "Brick",
+      "iarbă": "Grass",
+      "gheață": "Ice",
+      "ardezie": "Slate",
+      "nisip": "Sand"
+    },
+    "classes": {
+      "piesă": "Part",
+      "folder": "Folder",
+      "dosar": "Folder",
+      "model": "Model",
+      "valoare întreagă": "IntValue",
+      "valoare numerică": "NumberValue",
+      "valoare logică": "BoolValue",
+      "valoare text": "StringValue",
+      "interacțiune": "ProximityPrompt"
+    },
+    "types": {
+      "număr": "number",
+      "text": "string",
+      "logic": "boolean",
+      "listă": "list",
+      "dicționar": "dictionary",
+      "valoare": "value",
+      "nil": "nil",
+      "number": "number",
+      "string": "string",
+      "boolean": "boolean",
+      "list": "list",
+      "dictionary": "dictionary",
+      "value": "value",
+      "color": "color",
+      "vector": "vector",
+      "material": "material",
+      "culoare": "color"
+    }
+  },
+  "references": {
+    "all": [
+      "toate piesele"
+    ],
+    "single": [
+      "piesa"
+    ],
+    "ordinal": [
+      "piesa numărul {index}"
+    ]
+  },
+  "aliases": [
+    {
+      "suffix": "ă",
+      "replacement": "a"
+    }
+  ],
+  "render": {
+    "create": "creează o piesă",
+    "create_named": "creează o piesă numită {name}",
+    "create_unparented": "creează o piesă fără părinte",
+    "create_named_unparented": "creează o piesă numită {name} fără părinte",
+    "reference": "piesa numărul {index}",
+    "name": "numește {reference} ca {name}",
+    "color": "colorează {reference} în {color}",
+    "rgb": "pictează {reference} rgb {r} {g} {b}",
+    "parent": "pune {reference} în {container}",
+    "size": "dimensionează {reference} la {x} {y} {z}",
+    "position": "mută {reference} la {x} {y} {z}",
+    "anchor": "ancorează {reference}",
+    "unanchor": "dezancorează {reference}"
+  },
+  "logic": {
+    "comparisons": {
+      "este egal cu": "eq",
+      "egal cu": "eq",
+      "nu este egal cu": "ne",
+      "diferit de": "ne",
+      "este peste": "gt",
+      "peste": "gt",
+      "este sub": "lt",
+      "sub": "lt",
+      "este cel puțin": "ge",
+      "cel puțin": "ge",
+      "este cel mult": "le",
+      "cel mult": "le",
+      "este mai mare decât": "gt",
+      "este mai mic decât": "lt",
+      "este diferit de": "ne",
+      "este egal": "eq"
+    },
+    "operators": {
+      "și": "and",
+      "sau": "or",
+      "nu": "not"
+    },
+    "booleans": {
+      "adevărat": true,
+      "fals": false
+    },
+    "arithmetic": {
+      "plus": "+",
+      "minus": "-",
+      "ori": "*",
+      "înmulțit cu": "*",
+      "împărțit la": "/",
+      "modulo": "%",
+      "la puterea": "^",
+      "unit cu": ".."
+    },
+    "syntax": {
+      "length": "lungimea lui",
+      "list": "o listă de",
+      "nil": "nil",
+      "none": "nimic",
+      "of": "lui"
+    }
+  },
+  "diagnostics": {
+    "coordinate_expressions": "Limitele expresiilor de coordonate nu sunt clare. Separă expresiile X, Y, Z (sau RGB) prin virgule. Alege o corectare de mai jos sau adaugă virgule la limitele dorite.",
+    "action_if": "verificarea unei condiții",
+    "action_otherwise": "o alternativă",
+    "action_end": "încheierea unui bloc",
+    "action_remember": "memorarea unui număr, text sau valori adevărat/fals",
+    "action_increase": "mărirea unui număr",
+    "action_decrease": "micșorarea unui număr",
+    "action_repeat": "repetarea instrucțiunilor",
+    "action_wait": "așteptarea",
+    "action_touch": "atingerea de către un jucător",
+    "action_damage": "rănirea jucătorului care atinge",
+    "action_heal": "vindecarea jucătorului care atinge",
+    "action_destroy": "distrugerea pieselor",
+    "action_action": "definirea unei acțiuni",
+    "action_call": "executarea unei acțiuni",
+    "unfinished": "Blocul '{block}' de la linia {line} nu este încheiat. Adaugă '{end}' pentru a-l închide.",
+    "nesting": "Încheierea sau alternativa nu aparține acestui loc. Verifică blocul de la linia {line}; altfel aparține direct unui dacă. Limita este de 16 blocuri imbricate.",
+    "unknown_variable": "Nu cunosc variabila '{name}'. Declar-o cu reține înainte de utilizare.",
+    "variable_name": "Folosește un singur identificator pentru o variabilă sau acțiune, de exemplu scor. Cuvintele logice nu pot fi nume.",
+    "duplicate_variable": "'{name}' este deja reținut aici. Folosește setează pentru a-i schimba valoarea.",
+    "condition": "Așteptam o condiție booleană sau două valori de același tip cu o comparație. Verifică ambele părți și parantezele.",
+    "repeat_limit": "Repetă de un număr întreg de ori între 0 și 1000. Fiecare executare permite cel mult 10000 de iterații în total.",
+    "wait_limit": "Așteaptă între 0 și 3600 de secunde.",
+    "amount_limit": "Folosește o valoare între 0 și 1000000.",
+    "unsupported_event": "Evenimentul nu este acceptat. Forme acceptate: {forms}.",
+    "scope": "Definește acțiunile și evenimentele la nivelul principal, în afara altor blocuri.",
+    "player_scope": "Nu există un jucător al evenimentului aici. Pune instrucțiunea sau apelul într-un eveniment de contact al jucătorului.",
+    "unknown_action": "Acțiunea '{name}' nu este cunoscută. Definește-o înainte de apel. Apelurile recursive sau înaintea definirii nu sunt acceptate.",
+    "arguments": "Apelul '{name}' cere exact parametrul declarat de acțiune, sau niciun parametru dacă nu a fost declarat.",
+    "declaration_limit": "Prea multe declarații. Folosește maximum 32 de declarații de variabile/parametri și 16 acțiuni.",
+    "action_create": "crearea pieselor",
+    "action_color": "schimbarea culorii",
+    "action_rgb": "schimbarea culorii RGB",
+    "action_parent": "plasarea pieselor",
+    "action_size": "schimbarea dimensiunii",
+    "action_position": "mutarea pieselor",
+    "action_anchor": "fixarea sau eliberarea pieselor",
+    "action_name": "numirea pieselor",
+    "syntax": "Nu înțeleg instrucțiunea '{text}'.",
+    "suggestion": "Ai vrut să scrii '{text}'?",
+    "understood": "Am înțeles: {text}.",
+    "unknown_reference": "Nu am găsit '{reference}' printre piesele create până acum.",
+    "ambiguous_reference": "'{reference}' se referă la mai multe piese. Alege una singură.",
+    "empty_selection": "Nu există încă piese. Creează o piesă înainte să o modifici.",
+    "quantity": "Creează între 1 și 128 de piese, maximum 128 într-un program.",
+    "number": "Folosește numere finite între -1000000 și 1000000.",
+    "size": "Fiecare dimensiune trebuie să fie între 0.001 și 2048 de studs.",
+    "rgb": "Fiecare canal RGB trebuie să fie un număr întreg între 0 și 255.",
+    "name": "Folosește un nume de 1 până la 128 de caractere fără caractere de control. Pune numele cu spații între ghilimele duble.",
+    "ambiguous_syntax": "Instrucțiunea are mai multe interpretări. Scrie mai precis.",
+    "reference_help": "Folosește numele exact între ghilimele sau o referință numerotată, de exemplu {examples}.",
+    "expression": "Așteptam o valoare sau expresie. Folosește un număr, un nume reținut, text între ghilimele sau adevărat/fals; verifică operatorii și parantezele.",
+    "type_mismatch": "Așteptam {expected}, dar această valoare este {actual}. Folosește același tip de valori.",
+    "loop_scope": "Folosește oprește bucla sau continuă bucla într-un bloc repetă, numără sau cât timp.",
+    "property_name": "Proprietatea {name} nu este acceptată. Alege o proprietate din lista de sugestii.",
+    "property_value": "Valoarea pentru {name} depășește intervalul permis sau are tipul greșit.",
+    "resource_limit": "Această execuție ar crea peste {limit} piese. Reutilizează piesele sau redu repetările. Ajustează explicit creations cu --limits sau --resource-profile când este potrivit.",
+    "action_assign": "schimbarea unei valori reținute",
+    "action_show": "afișarea unei valori în Output",
+    "action_elseif": "verificarea altei condiții",
+    "action_while": "repetarea cât timp o condiție este adevărată",
+    "action_count": "numărarea numerelor",
+    "action_break": "oprirea unei bucle",
+    "action_continue": "continuarea unei bucle",
+    "action_property": "schimbarea unei proprietăți a piesei",
+    "unreachable": "Această instrucțiune nu poate rula după oprește bucla sau continuă bucla. Mut-o înainte de ieșire sau elimin-o.",
+    "action_untouch": "reacție la încheierea atingerii jucătorului",
+    "missing_argument": "Așteptam {expected} după '{prefix}'. Completează instrucțiunea.",
+    "expected_number": "un număr sau o expresie numerică",
+    "expected_value": "o valoare",
+    "expected_reference": "un nume de piesă sau o referință numerotată",
+    "expected_name": "un nume",
+    "expected_condition": "o condiție adevărat/fals",
+    "instance_class": "Clasa '{name}' nu este acceptată. Folosește Part, Folder, Model, IntValue, NumberValue, BoolValue, StringValue sau ProximityPrompt.",
+    "instance_property": "Proprietatea '{name}' nu este acceptată pentru {class}.",
+    "instance_parent": "Alege un părinte compatibil. Interacțiunea aparține unei piese; un obiect nu se poate conține pe sine.",
+    "instance_value": "Folosește o valoare compatibilă pentru '{name}'. Numele obiectelor trebuie să fie text literal.",
+    "instance_container": "Alege un container numit sau workspace, replicatedstorage, serverstorage.",
+    "action_instance": "Creează un obiect Roblox numit, dintr-o clasă acceptată.",
+    "action_parent_object": "Pune un obiect în alt obiect sau într-un container acceptat.",
+    "action_find": "Caută un copil direct după nume și clasă. Numele lipsă sau duplicat oprește execuția.",
+    "prompt_target": "Folosește un ProximityPrompt numit sau adaugă întâi o interacțiune unei piese.",
+    "prompt_duplicate": "Piesa are deja o interacțiune. Configurează interacțiunea existentă.",
+    "event_duplicate": "Interacțiunea are deja un bloc. Pune instrucțiunile în acel bloc.",
+    "prompt_key_value": "Folosește o literă de la A la Z, de exemplu E, fără ghilimele.",
+    "action_prompt": "Atașează un ProximityPrompt real unei piese.",
+    "action_prompt_key": "Alege o literă de tastatură de la A la Z.",
+    "action_prompt_property": "Configurează textacțiune, textobiect, durată sau distanță pentru interacțiunea unei piese.",
+    "action_interact": "Execută un eveniment pe server pentru jucătorul care activează interacțiunea.",
+    "stat_unknown": "Statistica '{name}' nu există. Declară exact acel nume înainte de utilizare.",
+    "stat_definition": "Declară cel mult 16 statistici unice la nivel principal, cu valori numerice literale. Scorurile întregi necesită numere întregi.",
+    "action_stat": "Creează un scor întreg pentru fiecare jucător existent sau nou. Scorul este doar pentru sesiune.",
+    "action_number_stat": "Creează un scor numeric care poate conține fracții, doar pentru sesiune.",
+    "action_stat_set": "Înlocuiește statistica jucătorului curent. Necesită un eveniment sau o acțiune cu jucător.",
+    "action_stat_increase": "Adaugă la scorul jucătorului curent pe server.",
+    "action_stat_decrease": "Scade din scorul jucătorului curent pe server.",
+    "action_stat_reset": "Restabilește scorul jucătorului la valoarea de început.",
+    "action_stat_read": "Reține scorul curent al jucătorului într-o variabilă numerică locală.",
+    "collection_type": "Folosește o listă, un dicționar sau o valoare compatibilă.",
+    "collection_index": "Folosește indici întregi de la 1 la 256 și chei text pentru dicționare.",
+    "collection_nil": "Colecțiile nu pot stoca nil. Elimină explicit elementul.",
+    "function_unknown": "Funcția '{name}' nu există. Definește-o înainte de apel.",
+    "function_arguments": "Funcția '{name}' necesită numărul declarat de argumente.",
+    "function_signature": "Folosește un nume unic, cel mult 16 parametri cu tip și un tip de rezultat acceptat.",
+    "return_scope": "Returnează o valoare doar într-o funcție.",
+    "return_missing": "Fiecare cale a funcției trebuie să returneze o valoare.",
+    "action_list": "Creeaza o lista ordonata goala. Primul element are indicele 1.",
+    "action_dictionary": "Creeaza un dictionar gol care asociaza chei text cu valori.",
+    "action_append": "Adauga o valoare la sfarsitul unei liste.",
+    "action_insert": "Insereaza o valoare la un indice al listei si muta elementele urmatoare.",
+    "action_remove": "Elimina un element din lista sau o cheie din dictionar; indicii listei se reajusteaza.",
+    "action_index_set": "Inlocuieste un element din lista sau adauga/inlocuieste o cheie din dictionar.",
+    "action_index_increase": "Mareste un element numeric al colectiei, fara conversia textului in numere.",
+    "action_index_decrease": "Micsoreaza un element numeric al colectiei.",
+    "action_each": "Parcurge valorile unei copii a colectiei; elementul parcurs este local.",
+    "action_each_pair": "Parcurge cheile si valorile unei copii; ordinea dictionarului nu este garantata.",
+    "action_function": "Defineste un calcul reutilizabil cu parametri tipizati si o valoare returnata.",
+    "action_return": "Termina functia curenta si trimite aceasta valoare apelantului.",
+    "action_after": "Programeaza blocul pentru mai tarziu, fara sa opresti instructiunile curente.",
+    "property_read": "Citește o proprietate acceptată a unui singur obiect numit.",
+    "action_prompt_cooldown": "Seteaza pauza pana cand acelasi jucator poate termina o noua interactiune. Zero permite refolosirea imediata dupa terminarea instructiunilor.",
+    "action_prompt_hold_duration": "Seteaza cat timp tine jucatorul tasta de interactiune, intre 0 si 60 de secunde.",
+    "action_hold_start": "Executa blocul cand un jucator valid din apropiere incepe sa tina tasta promptului.",
+    "action_hold_stop": "Executa blocul cand un jucator valid din apropiere elibereaza tasta promptului.",
+    "action_color_value": "Aplica unei piese o culoare Color3 retinuta anterior.",
+    "action_material_value": "Aplica un material acceptat sau o valoare de material retinuta anterior.",
+    "interop": "Folosește un serviciu, obiect, proprietate sau metodă acceptată, cu argumente corecte. Codul Luau arbitrar și API-urile neacceptate nu sunt permise.",
+    "action_method": "Apeleaza o metoda acceptata a obiectului, cu argumente verificate.",
+    "action_entry_set": "Setează o intrare dintr-un dicționar, păstrând exact cheia scrisă.",
+    "action_function_call": "Execută funcția indicată o singură dată. Rezultatul este ignorat; numai instrucțiunile funcției pot afișa text.",
+    "action_function_answer": "Execută funcția o singură dată și reține răspunsul într-o variabilă locală nouă. Nu salvează date permanent."
+  },
+  "intelligence": {
+    "commands": {
+      "create": {
+        "semantic_id": "object.create",
+        "primary": "creează",
+        "description": "Creează piese Roblox noi, cu nume opțional.",
+        "category": "Obiecte",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "creează",
+              "construiește",
+              "fă"
+            ],
+            "from": "creează"
+          }
+        ],
+        "words": {
+          "numită": [
+            "numită",
+            "denumită"
+          ],
+          "o": [
+            "o",
+            ""
+          ]
+        },
+        "forms": [
+          {
+            "pattern": "creează piesă {name}",
+            "defaults": {
+              "count": 1
+            }
+          }
+        ],
+        "examples": [
+          "creează o piesă"
+        ],
+        "concept": "Instance.new(\"Part\") and optional Name assignment",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "count": "cantitate",
+          "name": "nume",
+          "unparented": "fără părinte"
+        }
+      },
+      "color": {
+        "semantic_id": "object.color",
+        "primary": "colorează",
+        "description": "Schimbă culoarea pieselor selectate.",
+        "category": "Obiecte",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "colorează",
+              "vopsește"
+            ],
+            "from": "colorează"
+          }
+        ],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "setează culoarea {reference} la {color}",
+            "defaults": {}
+          },
+          {
+            "pattern": "schimbă culoarea {reference} în {color}",
+            "defaults": {}
+          },
+          {
+            "pattern": "fă {reference} {color}",
+            "defaults": {}
+          },
+          {
+            "pattern": "setează {reference} culoarea la {color}",
+            "defaults": {}
+          },
+          {
+            "pattern": "schimbă {reference} culoarea în {color}",
+            "defaults": {}
+          },
+          {
+            "pattern": "colorează {reference} {color}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "creează o piesă numită house\ncolorează house în verde"
+        ],
+        "concept": "Color3.fromRGB and BasePart.Color",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "reference": "piesă",
+          "color": "culoare"
+        }
+      },
+      "rgb": {
+        "semantic_id": "object.rgb",
+        "primary": "pictează",
+        "description": "Schimbă culoarea folosind canale RGB întregi între 0 și 255.",
+        "category": "Obiecte",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "pictează",
+              "colorează"
+            ],
+            "from": "pictează"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează o piesă numită house\npictează house rgb 12 34 56"
+        ],
+        "concept": "Color3.fromRGB",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "reference": "piesă",
+          "r": "roșu",
+          "g": "verde",
+          "b": "albastru"
+        }
+      },
+      "parent": {
+        "semantic_id": "object.parent",
+        "primary": "pune",
+        "description": "Pune piesele create în Workspace.",
+        "category": "Obiecte",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "pune",
+              "plasează"
+            ],
+            "from": "pune"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează o piesă numită house\npune house în workspace"
+        ],
+        "concept": "Instance.Parent = workspace",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "reference": "piesă",
+          "container": "destinație"
+        }
+      },
+      "size": {
+        "semantic_id": "object.size",
+        "primary": "dimensionează",
+        "description": "Stabilește lățimea, înălțimea și adâncimea în studs.",
+        "category": "Obiecte",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "dimensionează",
+              "redimensionează"
+            ],
+            "from": "dimensionează"
+          }
+        ],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "setează dimensiunea {reference} la {x} {y} {z}",
+            "defaults": {}
+          },
+          {
+            "pattern": "setează {reference} dimensiunea la {x} {y} {z}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "creează o piesă numită house\ndimensionează house la 4 4 4"
+        ],
+        "concept": "BasePart.Size = Vector3.new",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "reference": "piesă",
+          "x": "X",
+          "y": "Y",
+          "z": "Z"
+        }
+      },
+      "position": {
+        "semantic_id": "object.position",
+        "primary": "mută",
+        "description": "Stabilește poziția absolută X, Y, Z; nu adaugă o deplasare.",
+        "category": "Obiecte",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "mută",
+              "poziționează"
+            ],
+            "from": "mută"
+          }
+        ],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "poziționează {reference} la {x} {y} {z}",
+            "defaults": {}
+          },
+          {
+            "pattern": "setează poziția {reference} la {x} {y} {z}",
+            "defaults": {}
+          },
+          {
+            "pattern": "setează {reference} poziția la {x} {y} {z}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "creează o piesă numită house\nmută house la 4 4 4"
+        ],
+        "concept": "BasePart.Position = Vector3.new",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "reference": "piesă",
+          "x": "X",
+          "y": "Y",
+          "z": "Z"
+        }
+      },
+      "anchor": {
+        "semantic_id": "object.anchor",
+        "primary": "ancorează",
+        "description": "Alege dacă piesa rămâne fixă sau este afectată de fizică.",
+        "category": "Obiecte",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "ancorează",
+              "fixează"
+            ],
+            "from": "ancorează"
+          },
+          {
+            "alternatives": [
+              "dezancorează",
+              "eliberează"
+            ],
+            "from": "dezancorează"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează o piesă numită house\nancorează house"
+        ],
+        "concept": "BasePart.Anchored",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "reference": "piesă",
+          "value": "valoare"
+        }
+      },
+      "name": {
+        "semantic_id": "object.name",
+        "primary": "numește",
+        "description": "Schimbă numele afișat și referința piesei în blocul curent.",
+        "category": "Obiecte",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "numește",
+              "redenumește"
+            ],
+            "from": "numește"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează o piesă numită house\nnumește house ca tower"
+        ],
+        "concept": "Instance.Name",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "reference": "piesă",
+          "name": "nume"
+        }
+      },
+      "if": {
+        "semantic_id": "control.if",
+        "primary": "dacă",
+        "description": "Execută blocul când condiția este adevărată.",
+        "category": "Condiții și blocuri",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "dacă",
+              "verifică dacă"
+            ],
+            "from": "dacă"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "reține score ca 0\ndacă score este peste 0\nmărește score cu 1\nsfârșit"
+        ],
+        "concept": "if expression then",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "condition": "condiție"
+        }
+      },
+      "otherwise": {
+        "semantic_id": "control.else",
+        "primary": "altfel",
+        "description": "Execută alternativa când condițiile precedente sunt false.",
+        "category": "Condiții și blocuri",
+        "contexts": [
+          "if_branch"
+        ],
+        "prefixes": [
+          {
+            "alternatives": [
+              "altfel",
+              "în caz contrar"
+            ],
+            "from": "altfel"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "reține score ca 0\ndacă score este peste 0\nmărește score cu 1\naltfel\nmicșorează score cu 1\nsfârșit"
+        ],
+        "concept": "else",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {}
+      },
+      "end": {
+        "semantic_id": "control.end",
+        "primary": "sfârșit",
+        "description": "Închide cel mai apropiat bloc deschis.",
+        "category": "Condiții și blocuri",
+        "contexts": [
+          "block"
+        ],
+        "prefixes": [
+          {
+            "alternatives": [
+              "sfârșit",
+              "încheie"
+            ],
+            "from": "sfârșit"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "repetă 1 ori\nașteaptă 0 secunde\nsfârșit"
+        ],
+        "concept": "end or end of event callback",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {}
+      },
+      "remember": {
+        "semantic_id": "value.declare",
+        "primary": "reține",
+        "description": "Declară o variabilă locală numerică, text sau adevărat/fals.",
+        "category": "Variabile",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "reține",
+              "memorează",
+              "declară"
+            ],
+            "from": "reține"
+          }
+        ],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "ține minte {name} ca {value}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "reține score ca 0"
+        ],
+        "concept": "local typed variable",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "name": "nume",
+          "value": "valoare"
+        }
+      },
+      "increase": {
+        "semantic_id": "value.increase",
+        "primary": "mărește",
+        "description": "Adaugă o cantitate nenegativă la o variabilă numerică.",
+        "category": "Variabile",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "mărește",
+              "crește"
+            ],
+            "from": "mărește"
+          }
+        ],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "adaugă {amount} la {name}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "reține score ca 0\nmărește score cu 10"
+        ],
+        "concept": "numeric addition assignment",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "name": "nume",
+          "amount": "cantitate"
+        }
+      },
+      "decrease": {
+        "semantic_id": "value.decrease",
+        "primary": "micșorează",
+        "description": "Scade o cantitate nenegativă dintr-o variabilă numerică.",
+        "category": "Variabile",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "micșorează",
+              "redu"
+            ],
+            "from": "micșorează"
+          }
+        ],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "scade {amount} din {name}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "reține score ca 0\nmicșorează score cu 10"
+        ],
+        "concept": "numeric subtraction assignment",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "name": "nume",
+          "amount": "cantitate"
+        }
+      },
+      "repeat": {
+        "semantic_id": "loop.repeat",
+        "primary": "repetă",
+        "description": "Repetă blocul de un număr întreg de ori.",
+        "category": "Bucle",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "repetă",
+              "execută de"
+            ],
+            "from": "repetă"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "repetă 5 ori\nașteaptă 0 secunde\nsfârșit"
+        ],
+        "concept": "numeric for loop",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "count": "cantitate"
+        }
+      },
+      "wait": {
+        "semantic_id": "timing.wait",
+        "primary": "așteaptă",
+        "description": "Așteaptă numărul indicat de secunde.",
+        "category": "Temporizare",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "așteaptă",
+              "pauză"
+            ],
+            "from": "așteaptă"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "așteaptă 2 secunde"
+        ],
+        "concept": "task.wait",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "seconds": "secunde"
+        }
+      },
+      "touch": {
+        "semantic_id": "event.touch",
+        "primary": "când jucătorul atinge",
+        "description": "Reacționează la atingerea piesei de către un jucător viu.",
+        "category": "Evenimente de jucător",
+        "contexts": [
+          "top"
+        ],
+        "prefixes": [
+          {
+            "alternatives": [
+              "când jucătorul atinge",
+              "atunci când jucătorul atinge"
+            ],
+            "from": "când jucătorul atinge"
+          }
+        ],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "la atingerea {reference} de către jucător",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "creează o piesă numită house\ncând jucătorul atinge house\nrănește jucătorul cu 20\nsfârșit"
+        ],
+        "concept": "BasePart.Touched:Connect; Players:GetPlayerFromCharacter",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "reference": "piesă"
+        }
+      },
+      "damage": {
+        "semantic_id": "player.damage",
+        "primary": "rănește jucătorul cu",
+        "description": "Reduce sănătatea jucătorului evenimentului, respectând ForceField.",
+        "category": "Sănătatea jucătorului",
+        "contexts": [
+          "player"
+        ],
+        "prefixes": [
+          {
+            "alternatives": [
+              "rănește jucătorul cu",
+              "lovește jucătorul cu"
+            ],
+            "from": "rănește jucătorul cu"
+          }
+        ],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "scade sănătatea jucătorului cu {amount}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "creează o piesă numită house\ncând jucătorul atinge house\nrănește jucătorul cu 10\nsfârșit"
+        ],
+        "concept": "Humanoid:TakeDamage",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "amount": "cantitate"
+        }
+      },
+      "heal": {
+        "semantic_id": "player.heal",
+        "primary": "vindecă jucătorul cu",
+        "description": "Vindecă același jucător viu fără a depăși sănătatea maximă.",
+        "category": "Sănătatea jucătorului",
+        "contexts": [
+          "player"
+        ],
+        "prefixes": [
+          {
+            "alternatives": [
+              "vindecă jucătorul cu",
+              "refă sănătatea jucătorului cu"
+            ],
+            "from": "vindecă jucătorul cu"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează o piesă numită house\ncând jucătorul atinge house\nvindecă jucătorul cu 10\nsfârșit"
+        ],
+        "concept": "Humanoid.Health = math.min(MaxHealth, Health + amount)",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "amount": "cantitate"
+        }
+      },
+      "destroy": {
+        "semantic_id": "object.destroy",
+        "primary": "distruge",
+        "description": "Distruge piesele create selectate.",
+        "category": "Obiecte",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "distruge",
+              "șterge",
+              "elimină"
+            ],
+            "from": "distruge"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează o piesă numită house\ndistruge house"
+        ],
+        "concept": "Instance:Destroy and clear internal reference",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "reference": "piesă"
+        }
+      },
+      "action": {
+        "semantic_id": "action.define",
+        "primary": "acțiune",
+        "description": "Definește o acțiune reutilizabilă cu zero sau un parametru numeric.",
+        "category": "Acțiuni",
+        "contexts": [
+          "top"
+        ],
+        "prefixes": [
+          {
+            "alternatives": [
+              "acțiune",
+              "definește acțiunea",
+              "funcție"
+            ],
+            "from": "acțiune"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "reține score ca 0\nacțiune award\nmărește score cu 1\nsfârșit\nexecută award"
+        ],
+        "concept": "named function stored in an action table",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "name": "nume",
+          "parameter": "parametru"
+        }
+      },
+      "call": {
+        "semantic_id": "action.call",
+        "primary": "execută",
+        "description": "Execută o acțiune definită anterior, cu argument numeric opțional.",
+        "category": "Acțiuni",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "execută",
+              "apelează",
+              "rulează"
+            ],
+            "from": "execută"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "reține score ca 0\nacțiune award\nmărește score cu 1\nsfârșit\nexecută award"
+        ],
+        "concept": "function call with shared event context",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "name": "nume",
+          "amount": "cantitate"
+        }
+      },
+      "assign": {
+        "semantic_id": "value.assign",
+        "primary": "setează",
+        "description": "Înlocuiește valoarea unei variabile existente, păstrând tipul.",
+        "category": "Variabile",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "setează",
+              "schimbă",
+              "actualizează"
+            ],
+            "from": "setează"
+          }
+        ],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "atribuie {value} lui {name}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "reține house ca 1\nsetează house la 0"
+        ],
+        "concept": "typed assignment",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "name": "nume",
+          "value": "valoare"
+        }
+      },
+      "show": {
+        "semantic_id": "output.show",
+        "primary": "afișează",
+        "description": "Afișează o valoare în Roblox Output.",
+        "category": "Afișare",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "afișează",
+              "arată",
+              "scrie"
+            ],
+            "from": "afișează"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "afișează 0"
+        ],
+        "concept": "print",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "value": "valoare"
+        }
+      },
+      "elseif": {
+        "semantic_id": "control.elseif",
+        "primary": "altfel dacă",
+        "description": "Încearcă altă condiție când condițiile precedente sunt false.",
+        "category": "Condiții și blocuri",
+        "contexts": [
+          "if_branch"
+        ],
+        "prefixes": [
+          {
+            "alternatives": [
+              "altfel dacă",
+              "sau dacă"
+            ],
+            "from": "altfel dacă"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "reține score ca 0\ndacă score este peste 0\naltfel dacă score este peste 0\nmărește score cu 1\nsfârșit"
+        ],
+        "concept": "elseif equivalent",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "condition": "condiție"
+        }
+      },
+      "while": {
+        "semantic_id": "loop.while",
+        "primary": "cât timp",
+        "description": "Repetă blocul cât timp condiția rămâne adevărată.",
+        "category": "Bucle",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "cât timp",
+              "atâta timp cât"
+            ],
+            "from": "cât timp"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "reține score ca 0\ncât timp score este peste 0\noprește bucla\nsfârșit"
+        ],
+        "concept": "while loop with shared iteration budget",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "condition": "condiție"
+        }
+      },
+      "count": {
+        "semantic_id": "loop.count",
+        "primary": "numără",
+        "description": "Numără crescător printr-un interval inclusiv, cu un contor local.",
+        "category": "Bucle",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "numără",
+              "parcurge"
+            ],
+            "from": "numără"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "numără house de la 1 până la 3\nafișează house\nsfârșit"
+        ],
+        "concept": "numeric for with local counter",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "name": "nume",
+          "start": "început",
+          "stop": "sfârșit"
+        }
+      },
+      "break": {
+        "semantic_id": "loop.break",
+        "primary": "oprește bucla",
+        "description": "Oprește cea mai apropiată buclă.",
+        "category": "Bucle",
+        "contexts": [
+          "loop"
+        ],
+        "prefixes": [
+          {
+            "alternatives": [
+              "oprește bucla",
+              "ieși din buclă"
+            ],
+            "from": "oprește bucla"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "repetă 2 ori\noprește bucla\nsfârșit"
+        ],
+        "concept": "break",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {}
+      },
+      "continue": {
+        "semantic_id": "loop.continue",
+        "primary": "continuă bucla",
+        "description": "Sare la următoarea repetare a celei mai apropiate bucle.",
+        "category": "Bucle",
+        "contexts": [
+          "loop"
+        ],
+        "prefixes": [
+          {
+            "alternatives": [
+              "continuă bucla",
+              "sari peste repetare"
+            ],
+            "from": "continuă bucla"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "repetă 2 ori\ncontinuă bucla\nsfârșit"
+        ],
+        "concept": "continue",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {}
+      },
+      "property": {
+        "semantic_id": "object.property",
+        "primary": "schimbă",
+        "description": "Schimbă o proprietate de piesă permisă, cu verificarea valorii.",
+        "category": "Obiecte",
+        "contexts": [],
+        "prefixes": [
+          {
+            "alternatives": [
+              "schimbă",
+              "setează",
+              "modifică"
+            ],
+            "from": "schimbă"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează o piesă numită house\nschimbă house proprietatea transparență la 0"
+        ],
+        "concept": "validated BasePart property assignment",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "reference": "piesă",
+          "property": "proprietate",
+          "value": "valoare"
+        }
+      },
+      "untouch": {
+        "semantic_id": "event.untouch",
+        "primary": "când jucătorul nu mai atinge",
+        "description": "Reacționează când o parte a corpului jucătorului încetează contactul.",
+        "category": "Evenimente de jucător",
+        "contexts": [
+          "top"
+        ],
+        "prefixes": [
+          {
+            "alternatives": [
+              "când jucătorul nu mai atinge",
+              "atunci când jucătorul nu mai atinge"
+            ],
+            "from": "când jucătorul nu mai atinge"
+          }
+        ],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează o piesă numită house\ncând jucătorul nu mai atinge house\nrănește jucătorul cu 20\nsfârșit"
+        ],
+        "concept": "BasePart.TouchEnded:Connect; Players:GetPlayerFromCharacter",
+        "mistakes": [
+          "Verifică argumentele și contextul; închide fiecare bloc deschis."
+        ],
+        "argument_labels": {
+          "reference": "piesă"
+        }
+      },
+      "instance": {
+        "semantic_id": "instance.instance",
+        "primary": "creează obiect",
+        "description": "Creează un obiect Roblox numit, dintr-o clasă acceptată.",
+        "category": "Obiecte",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "construiește obiect {class} numit {name}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "creează obiect folder numit GameData"
+        ],
+        "concept": "Instance.new(class)",
+        "mistakes": [
+          "Folosește lista de clase și proprietăți acceptate."
+        ],
+        "argument_labels": {
+          "class": "clasă",
+          "name": "nume"
+        }
+      },
+      "parent_object": {
+        "semantic_id": "instance.parentobject",
+        "primary": "include",
+        "description": "Pune un obiect în alt obiect sau într-un container acceptat.",
+        "category": "Obiecte",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "plasează {reference} în interiorul {container}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "creează obiect folder numit GameData\ncreează obiect valoare întreagă numit Score\ninclude Score în GameData"
+        ],
+        "concept": "Instance.Parent",
+        "mistakes": [
+          "Folosește lista de clase și proprietăți acceptate."
+        ],
+        "argument_labels": {
+          "reference": "obiect",
+          "container": "container"
+        }
+      },
+      "find": {
+        "semantic_id": "instance.find",
+        "primary": "găsește",
+        "description": "Caută un copil direct după nume și clasă. Numele lipsă sau duplicat oprește execuția.",
+        "category": "Obiecte",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "găsește {class} în {container} numit {name} ca {alias}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "găsește folder numit GameData în workspace ca data"
+        ],
+        "concept": "GetChildren / ClassName",
+        "mistakes": [
+          "Folosește lista de clase și proprietăți acceptate."
+        ],
+        "argument_labels": {
+          "class": "clasă",
+          "name": "nume",
+          "container": "container",
+          "alias": "nume local"
+        }
+      },
+      "prompt": {
+        "semantic_id": "instance.prompt",
+        "primary": "atașează o interacțiune la",
+        "description": "Atașează un ProximityPrompt real unei piese.",
+        "category": "Obiecte",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "atașează un prompt la {reference}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "creează o piesă numită pad\natașează o interacțiune la pad"
+        ],
+        "concept": "ProximityPrompt / Triggered",
+        "mistakes": [
+          "Folosește lista de clase și proprietăți acceptate."
+        ],
+        "argument_labels": {
+          "reference": "obiect"
+        }
+      },
+      "prompt_key": {
+        "semantic_id": "instance.promptkey",
+        "primary": "setează tasta interacțiunii pentru",
+        "description": "Alege o literă de tastatură de la A la Z.",
+        "category": "Obiecte",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "setează tasta pentru {reference} la {key}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "creează o piesă numită pad\natașează o interacțiune la pad\nsetează tasta interacțiunii pentru pad la E"
+        ],
+        "concept": "ProximityPrompt / Triggered",
+        "mistakes": [
+          "Folosește lista de clase și proprietăți acceptate."
+        ],
+        "argument_labels": {
+          "reference": "obiect",
+          "key": "tastă"
+        }
+      },
+      "prompt_property": {
+        "semantic_id": "instance.promptproperty",
+        "primary": "configurează interacțiunea pentru",
+        "description": "Configurează textacțiune, textobiect, durată sau distanță pentru interacțiunea unei piese.",
+        "category": "Obiecte",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "configurează promptul pentru {reference} proprietatea {property} la {value}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "creează o piesă numită pad\natașează o interacțiune la pad\nconfigurează interacțiunea pentru pad proprietatea textacțiune la \"Press\""
+        ],
+        "concept": "ProximityPrompt / Triggered",
+        "mistakes": [
+          "Folosește lista de clase și proprietăți acceptate."
+        ],
+        "argument_labels": {
+          "reference": "obiect",
+          "property": "proprietate",
+          "value": "valoare"
+        }
+      },
+      "interact": {
+        "semantic_id": "instance.interact",
+        "primary": "când jucătorul interacționează cu",
+        "description": "Execută un eveniment pe server pentru jucătorul care activează interacțiunea.",
+        "category": "Obiecte",
+        "contexts": [
+          "top"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "când jucătorul activează {reference}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "creează o piesă numită pad\natașează o interacțiune la pad\ncând jucătorul interacționează cu pad\nafișează \"Pressed!\"\nsfârșit"
+        ],
+        "concept": "ProximityPrompt / Triggered",
+        "mistakes": [
+          "Folosește lista de clase și proprietăți acceptate."
+        ],
+        "argument_labels": {
+          "reference": "obiect"
+        }
+      },
+      "stat": {
+        "semantic_id": "instance.stat",
+        "primary": "creează o statistică numită",
+        "description": "Creează un scor întreg pentru fiecare jucător existent sau nou. Scorul este doar pentru sesiune.",
+        "category": "Obiecte",
+        "contexts": [
+          "top"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "creează o statistică întreagă numită {name} pornind de la {value}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "creează o statistică numită Score pornind de la 0"
+        ],
+        "concept": "leaderstats / IntValue / NumberValue",
+        "mistakes": [
+          "Folosește lista de clase și proprietăți acceptate."
+        ],
+        "argument_labels": {
+          "name": "nume",
+          "value": "valoare"
+        }
+      },
+      "number_stat": {
+        "semantic_id": "instance.numberstat",
+        "primary": "creează o statistică numerică numită",
+        "description": "Creează un scor numeric care poate conține fracții, doar pentru sesiune.",
+        "category": "Obiecte",
+        "contexts": [
+          "top"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează o statistică numerică numită Score pornind de la 0.5"
+        ],
+        "concept": "leaderstats / IntValue / NumberValue",
+        "mistakes": [
+          "Folosește lista de clase și proprietăți acceptate."
+        ],
+        "argument_labels": {
+          "name": "nume",
+          "value": "valoare"
+        }
+      },
+      "stat_set": {
+        "semantic_id": "instance.statset",
+        "primary": "setează scorul jucătorului",
+        "description": "Înlocuiește statistica jucătorului curent. Necesită un eveniment sau o acțiune cu jucător.",
+        "category": "Obiecte",
+        "contexts": [
+          "player"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează o statistică numită Score pornind de la 0\ncreează o piesă numită pad\ncând jucătorul atinge pad\nsetează scorul jucătorului Score la 20\nsfârșit"
+        ],
+        "concept": "leaderstats / IntValue / NumberValue",
+        "mistakes": [
+          "Folosește lista de clase și proprietăți acceptate."
+        ],
+        "argument_labels": {
+          "name": "nume",
+          "value": "valoare"
+        }
+      },
+      "stat_increase": {
+        "semantic_id": "instance.statincrease",
+        "primary": "mărește scorul jucătorului",
+        "description": "Adaugă la scorul jucătorului curent pe server.",
+        "category": "Obiecte",
+        "contexts": [
+          "player"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează o statistică numită Score pornind de la 0\ncreează o piesă numită pad\ncând jucătorul atinge pad\nmărește scorul jucătorului Score cu 10\nsfârșit"
+        ],
+        "concept": "leaderstats / IntValue / NumberValue",
+        "mistakes": [
+          "Folosește lista de clase și proprietăți acceptate."
+        ],
+        "argument_labels": {
+          "name": "nume",
+          "amount": "cantitate"
+        }
+      },
+      "stat_decrease": {
+        "semantic_id": "instance.statdecrease",
+        "primary": "micșorează scorul jucătorului",
+        "description": "Scade din scorul jucătorului curent pe server.",
+        "category": "Obiecte",
+        "contexts": [
+          "player"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează o statistică numită Score pornind de la 0\ncreează o piesă numită pad\ncând jucătorul atinge pad\nmicșorează scorul jucătorului Score cu 10\nsfârșit"
+        ],
+        "concept": "leaderstats / IntValue / NumberValue",
+        "mistakes": [
+          "Folosește lista de clase și proprietăți acceptate."
+        ],
+        "argument_labels": {
+          "name": "nume",
+          "amount": "cantitate"
+        }
+      },
+      "stat_reset": {
+        "semantic_id": "instance.statreset",
+        "primary": "resetează scorul jucătorului",
+        "description": "Restabilește scorul jucătorului la valoarea de început.",
+        "category": "Obiecte",
+        "contexts": [
+          "player"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează o statistică numită Score pornind de la 0\ncreează o piesă numită pad\ncând jucătorul atinge pad\nresetează scorul jucătorului Score\nsfârșit"
+        ],
+        "concept": "leaderstats / IntValue / NumberValue",
+        "mistakes": [
+          "Folosește lista de clase și proprietăți acceptate."
+        ],
+        "argument_labels": {
+          "name": "nume"
+        }
+      },
+      "stat_read": {
+        "semantic_id": "instance.statread",
+        "primary": "citește statistica",
+        "description": "Reține scorul curent al jucătorului într-o variabilă numerică locală.",
+        "category": "Obiecte",
+        "contexts": [
+          "player"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează o statistică numită Score pornind de la 0\ncreează o piesă numită pad\ncând jucătorul atinge pad\ncitește statistica Score a jucătorului în current\nafișează current\nsfârșit"
+        ],
+        "concept": "leaderstats / IntValue / NumberValue",
+        "mistakes": [
+          "Folosește lista de clase și proprietăți acceptate."
+        ],
+        "argument_labels": {
+          "name": "nume",
+          "alias": "nume local"
+        }
+      },
+      "list": {
+        "semantic_id": "language.list",
+        "primary": "creează o listă numită",
+        "description": "Creeaza o lista ordonata goala. Primul element are indicele 1.",
+        "category": "Colectii",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează o listă numită items"
+        ],
+        "concept": "Native Luau tables with checked indices and bounded snapshots",
+        "mistakes": [
+          "Verifica tipurile argumentelor si exemplul de sintaxa acceptata."
+        ],
+        "argument_labels": {
+          "name": "nume"
+        }
+      },
+      "dictionary": {
+        "semantic_id": "language.dictionary",
+        "primary": "creează un dicționar numit",
+        "description": "Creeaza un dictionar gol care asociaza chei text cu valori.",
+        "category": "Colectii",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează un dicționar numit data"
+        ],
+        "concept": "Native Luau tables with checked indices and bounded snapshots",
+        "mistakes": [
+          "Verifica tipurile argumentelor si exemplul de sintaxa acceptata."
+        ],
+        "argument_labels": {
+          "name": "nume"
+        }
+      },
+      "append": {
+        "semantic_id": "language.append",
+        "primary": "adaugă elementul",
+        "description": "Adauga o valoare la sfarsitul unei liste.",
+        "category": "Colectii",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează o listă numită items\nadaugă elementul \"Zombie\" în items"
+        ],
+        "concept": "Native Luau tables with checked indices and bounded snapshots",
+        "mistakes": [
+          "Verifica tipurile argumentelor si exemplul de sintaxa acceptata."
+        ],
+        "argument_labels": {
+          "value": "valoare",
+          "collection": "colectie"
+        }
+      },
+      "insert": {
+        "semantic_id": "language.insert",
+        "primary": "inserează",
+        "description": "Insereaza o valoare la un indice al listei si muta elementele urmatoare.",
+        "category": "Colectii",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "reține items ca [1, 3]\ninserează 2 la 2 în items"
+        ],
+        "concept": "Native Luau tables with checked indices and bounded snapshots",
+        "mistakes": [
+          "Verifica tipurile argumentelor si exemplul de sintaxa acceptata."
+        ],
+        "argument_labels": {
+          "value": "valoare",
+          "index": "indice",
+          "collection": "colectie"
+        }
+      },
+      "remove": {
+        "semantic_id": "language.remove",
+        "primary": "elimină elementul",
+        "description": "Elimina un element din lista sau o cheie din dictionar; indicii listei se reajusteaza.",
+        "category": "Colectii",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "reține items ca [1, 2]\nelimină elementul 1 din items"
+        ],
+        "concept": "Native Luau tables with checked indices and bounded snapshots",
+        "mistakes": [
+          "Verifica tipurile argumentelor si exemplul de sintaxa acceptata."
+        ],
+        "argument_labels": {
+          "index": "indice",
+          "collection": "colectie"
+        }
+      },
+      "index_set": {
+        "semantic_id": "language.indexset",
+        "primary": "setează",
+        "description": "Inlocuieste un element din lista sau adauga/inlocuieste o cheie din dictionar.",
+        "category": "Colectii",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "reține data ca {}\nsetează data[\"Coins\"] la 100"
+        ],
+        "concept": "Native Luau tables with checked indices and bounded snapshots",
+        "mistakes": [
+          "Verifica tipurile argumentelor si exemplul de sintaxa acceptata."
+        ],
+        "argument_labels": {
+          "target": "element",
+          "value": "valoare"
+        }
+      },
+      "index_increase": {
+        "semantic_id": "language.indexincrease",
+        "primary": "mărește",
+        "description": "Mareste un element numeric al colectiei, fara conversia textului in numere.",
+        "category": "Colectii",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "reține data ca {\"Coins\": 100}\nmărește data[\"Coins\"] cu 25"
+        ],
+        "concept": "Native Luau tables with checked indices and bounded snapshots",
+        "mistakes": [
+          "Verifica tipurile argumentelor si exemplul de sintaxa acceptata."
+        ],
+        "argument_labels": {
+          "target": "element",
+          "amount": "cantitate"
+        }
+      },
+      "index_decrease": {
+        "semantic_id": "language.indexdecrease",
+        "primary": "micșorează",
+        "description": "Micsoreaza un element numeric al colectiei.",
+        "category": "Colectii",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "reține items ca [10]\nmicșorează items[1] cu 2"
+        ],
+        "concept": "Native Luau tables with checked indices and bounded snapshots",
+        "mistakes": [
+          "Verifica tipurile argumentelor si exemplul de sintaxa acceptata."
+        ],
+        "argument_labels": {
+          "target": "element",
+          "amount": "cantitate"
+        }
+      },
+      "each": {
+        "semantic_id": "language.each",
+        "primary": "pentru fiecare",
+        "description": "Parcurge valorile unei copii a colectiei; elementul parcurs este local.",
+        "category": "Colectii",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "reține items ca [1, 2]\npentru fiecare item în items\nafișează item\nsfârșit"
+        ],
+        "concept": "Native Luau tables with checked indices and bounded snapshots",
+        "mistakes": [
+          "Verifica tipurile argumentelor si exemplul de sintaxa acceptata."
+        ],
+        "argument_labels": {
+          "name": "nume",
+          "collection": "colectie"
+        }
+      },
+      "each_pair": {
+        "semantic_id": "language.eachpair",
+        "primary": "parcurge cheia",
+        "description": "Parcurge cheile si valorile unei copii; ordinea dictionarului nu este garantata.",
+        "category": "Colectii",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "reține data ca {\"Coins\": 10}\nparcurge cheia key și valoarea item din data\nafișează item\nsfârșit"
+        ],
+        "concept": "Native Luau tables with checked indices and bounded snapshots",
+        "mistakes": [
+          "Verifica tipurile argumentelor si exemplul de sintaxa acceptata."
+        ],
+        "argument_labels": {
+          "key": "cheie",
+          "name": "nume",
+          "collection": "colectie"
+        }
+      },
+      "function": {
+        "semantic_id": "language.function",
+        "primary": "funcție",
+        "description": "Definește o funcție reutilizabilă cu intrări tipizate. Fără un tip de rezultat declarat, funcția returnează nil.",
+        "category": "Functii",
+        "contexts": [
+          "top"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "definește funcția {name} cu {parameters} returnează {type}",
+            "defaults": {}
+          },
+          {
+            "pattern": "creează o funcție numită {name} care primește {parameters} și returnează {type}",
+            "defaults": {
+              "natural": true
+            }
+          },
+          {
+            "pattern": "creează o funcție numită {name} care returnează {type}",
+            "defaults": {
+              "natural": true
+            }
+          },
+          {
+            "pattern": "funcția {name}",
+            "defaults": {
+              "natural": true,
+              "procedure": true
+            }
+          },
+          {
+            "pattern": "funcția {name} cu {parameters}",
+            "defaults": {
+              "natural": true,
+              "procedure": true
+            }
+          }
+        ],
+        "examples": [
+          "creează o funcție numită double care primește un număr numit value și returnează un număr\nreturnează value * 2\nsfârșit\nafișează double(5)",
+          "funcție double cu număr value returnează număr\nreturnează value * 2\nsfârșit\nafișează double(5)"
+        ],
+        "concept": "Typed lexical functions and a checked return value",
+        "mistakes": [
+          "Verifica tipurile argumentelor si exemplul de sintaxa acceptata."
+        ],
+        "argument_labels": {
+          "name": "nume",
+          "parameters": "parametri",
+          "type": "tip"
+        }
+      },
+      "return": {
+        "semantic_id": "language.return",
+        "primary": "returnează",
+        "description": "Termina functia curenta si trimite aceasta valoare apelantului.",
+        "category": "Functii",
+        "contexts": [
+          "function"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "funcție double cu număr value returnează număr\nreturnează value * 2\nsfârșit\nafișează double(5)"
+        ],
+        "concept": "Typed lexical functions and a checked return value",
+        "mistakes": [
+          "Verifica tipurile argumentelor si exemplul de sintaxa acceptata."
+        ],
+        "argument_labels": {
+          "value": "valoare"
+        }
+      },
+      "after": {
+        "semantic_id": "language.after",
+        "primary": "după",
+        "description": "Programeaza blocul pentru mai tarziu, fara sa opresti instructiunile curente.",
+        "category": "Timp",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "după 0.5 secunde\nafișează \"Later\"\nsfârșit"
+        ],
+        "concept": "Bounded task.delay callback",
+        "mistakes": [
+          "Verifica tipurile argumentelor si exemplul de sintaxa acceptata."
+        ],
+        "argument_labels": {
+          "seconds": "secunde"
+        }
+      },
+      "prompt_cooldown": {
+        "semantic_id": "language.promptcooldown",
+        "primary": "setează pauza interacțiunii pentru",
+        "description": "Seteaza pauza pana cand acelasi jucator poate termina o noua interactiune. Zero permite refolosirea imediata dupa terminarea instructiunilor.",
+        "category": "Interactiuni",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează o piesă numită pad\natașează un prompt la pad\nsetează pauza interacțiunii pentru pad la 3 secunde"
+        ],
+        "concept": "Per-player prompt cooldown metadata",
+        "mistakes": [
+          "Verifica tipurile argumentelor si exemplul de sintaxa acceptata."
+        ],
+        "argument_labels": {
+          "reference": "obiect",
+          "seconds": "secunde"
+        }
+      },
+      "prompt_hold_duration": {
+        "semantic_id": "language.promptholdduration",
+        "primary": "setează durata interacțiunii pentru",
+        "description": "Seteaza cat timp tine jucatorul tasta de interactiune, intre 0 si 60 de secunde.",
+        "category": "Interactiuni",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează o piesă numită pad\natașează un prompt la pad\nsetează durata interacțiunii pentru pad la 1.5 secunde"
+        ],
+        "concept": "ProximityPrompt.HoldDuration",
+        "mistakes": [
+          "Verifica tipurile argumentelor si exemplul de sintaxa acceptata."
+        ],
+        "argument_labels": {
+          "reference": "obiect",
+          "seconds": "secunde"
+        }
+      },
+      "hold_start": {
+        "semantic_id": "language.holdstart",
+        "primary": "când jucătorul începe să țină interacțiunea pentru",
+        "description": "Executa blocul cand un jucator valid din apropiere incepe sa tina tasta promptului.",
+        "category": "Interactiuni",
+        "contexts": [
+          "top"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează o piesă numită pad\natașează un prompt la pad\ncând jucătorul începe să țină interacțiunea pentru pad\nafișează \"Start\"\nsfârșit"
+        ],
+        "concept": "ProximityPrompt.PromptButtonHoldBegan",
+        "mistakes": [
+          "Verifica tipurile argumentelor si exemplul de sintaxa acceptata."
+        ],
+        "argument_labels": {
+          "reference": "obiect"
+        }
+      },
+      "hold_stop": {
+        "semantic_id": "language.holdstop",
+        "primary": "când jucătorul încetează să țină interacțiunea pentru",
+        "description": "Executa blocul cand un jucator valid din apropiere elibereaza tasta promptului.",
+        "category": "Interactiuni",
+        "contexts": [
+          "top"
+        ],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează o piesă numită pad\natașează un prompt la pad\ncând jucătorul încetează să țină interacțiunea pentru pad\nafișează \"Stop\"\nsfârșit"
+        ],
+        "concept": "ProximityPrompt.PromptButtonHoldEnded",
+        "mistakes": [
+          "Verifica tipurile argumentelor si exemplul de sintaxa acceptata."
+        ],
+        "argument_labels": {
+          "reference": "obiect"
+        }
+      },
+      "color_value": {
+        "semantic_id": "language.colorvalue",
+        "primary": "restabilește culoarea",
+        "description": "Aplica unei piese o culoare Color3 retinuta anterior.",
+        "category": "Obiecte",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "colorează {reference} în {value}",
+            "defaults": {}
+          },
+          {
+            "pattern": "colorează {reference} {value}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "creează o piesă numită pad\nreține originalColor ca culoare lui pad\nrestabilește culoarea pad din originalColor"
+        ],
+        "concept": "Stored typed Instance property value",
+        "mistakes": [
+          "Verifica tipurile argumentelor si exemplul de sintaxa acceptata."
+        ],
+        "argument_labels": {
+          "reference": "obiect",
+          "value": "valoare"
+        }
+      },
+      "material_value": {
+        "semantic_id": "language.materialvalue",
+        "primary": "restabilește materialul",
+        "description": "Aplica un material acceptat sau o valoare de material retinuta anterior.",
+        "category": "Obiecte",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "schimbă {reference} material la {value}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "creează o piesă numită pad\nreține originalMaterial ca material lui pad\nrestabilește materialul pad din originalMaterial"
+        ],
+        "concept": "Stored typed Instance property value",
+        "mistakes": [
+          "Verifica tipurile argumentelor si exemplul de sintaxa acceptata."
+        ],
+        "argument_labels": {
+          "reference": "obiect",
+          "value": "valoare"
+        }
+      },
+      "method": {
+        "semantic_id": "language.method",
+        "primary": "apelează metoda",
+        "description": "Apeleaza o metoda acceptata a obiectului, cu argumente verificate.",
+        "category": "Apeluri API",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creeaza o piesa numita Door\napeleaza metoda IsA pe Door cu \"BasePart\""
+        ],
+        "concept": "Allowlisted typed Instance method call",
+        "mistakes": [
+          "Verifica tipurile argumentelor si exemplul de sintaxa acceptata."
+        ],
+        "argument_labels": {
+          "method": "metoda",
+          "reference": "obiect",
+          "arguments": "argumente"
+        }
+      },
+      "entry_set": {
+        "semantic_id": "language.entry.set",
+        "primary": "setează intrarea",
+        "description": "Setează o intrare dintr-un dicționar, păstrând exact cheia scrisă.",
+        "category": "Colecții",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [
+          {
+            "pattern": "setează intrarea {key} din {collection} la {value}",
+            "defaults": {}
+          }
+        ],
+        "examples": [
+          "creează un dicționar numit settings\nsetează intrarea Bonus din settings la 1\nafișează settings[\"Bonus\"]"
+        ],
+        "concept": "Dictionary entry assignment with a literal text key",
+        "mistakes": [
+          "Folosește un dicționar și o cheie text literală. Cheile cu spații trebuie puse între ghilimele."
+        ],
+        "argument_labels": {
+          "key": "cheie",
+          "collection": "dicționar",
+          "value": "valoare"
+        }
+      },
+      "function_call": {
+        "semantic_id": "language.function.call",
+        "primary": "execută funcția numită",
+        "description": "Execută funcția indicată o singură dată. Rezultatul este ignorat; numai instrucțiunile funcției pot afișa text.",
+        "category": "Funcții",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează o funcție numită openDoor\nafișează \"Opening door!\"\nsfârșit\nexecută funcția numită openDoor",
+          "creează o funcție numită greetPlayer care primește text numit playerName\nafișează playerName\nsfârșit\nexecută funcția numită greetPlayer cu \"Alex\""
+        ],
+        "concept": "Evaluate the existing typed function invocation once; discard its result",
+        "mistakes": [
+          "Definește funcția înainte de apel. Separă intrările prin virgule; și rămâne operator logic."
+        ],
+        "argument_labels": {
+          "name": "nume",
+          "arguments": "intrări"
+        }
+      },
+      "function_answer": {
+        "semantic_id": "language.function.answer",
+        "primary": "execută funcția numită",
+        "description": "Execută funcția o singură dată și reține răspunsul într-o variabilă locală nouă. Nu salvează date permanent.",
+        "category": "Funcții",
+        "contexts": [],
+        "prefixes": [],
+        "words": {},
+        "forms": [],
+        "examples": [
+          "creează o funcție numită doubleNumber care primește un număr numit value și returnează un număr\nreturnează value * 2\nsfârșit\nexecută funcția numită doubleNumber cu 5 și salvează răspunsul ca doubledValue\nafișează doubledValue"
+        ],
+        "concept": "Existing Remember/Invoke: evaluate once and declare a typed local variable",
+        "mistakes": [
+          "Separă intrările prin virgule; și rămâne operator logic. Funcțiile nil nu oferă un răspuns."
+        ],
+        "argument_labels": {
+          "name": "funcție",
+          "arguments": "intrări",
+          "answer": "variabilă nouă"
+        }
+      }
+    },
+    "messages": {
+      "duplicate_meaning": "'{first}' și '{second}' au același sens aici. Alege una dintre variante.",
+      "partial_expected": "După '{prefix}', așteptam {expected}.",
+      "unknown_word": "Am recunoscut '{prefix}', dar '{word}' nu se potrivește aici. Așteptam {expected}.",
+      "equivalent": "Alternativele execută aceeași operație aici; nu adaugă funcționalitate.",
+      "position": "Piesa nu are o poziție explicită. X și Z sunt axe orizontale; Y controlează înălțimea. Alege coordonatele potrivite.",
+      "anchor": "Piesa nu este ancorată explicit. Fizica Roblox o poate face să cadă.",
+      "touch_size": "Piesa de contact are explicit o dimensiune foarte mică. O platformă mai mare poate fi mai ușor de testat.",
+      "unknown_command": "Nu recunosc '{word}' ca instrucțiune acceptată. Alege o comandă din Ghidul limbajului.",
+      "misspelled_command": "Nu recunosc '{word}'. Ai vrut să scrii {expected}?",
+      "function_parameter_name": "Ai spus că funcția primește {type}, dar nu ai dat un nume acestei intrări.",
+      "function_parameter_type": "Tipul acestei intrări nu este acceptat. Folosește un tip din exemplul funcției; nil nu poate fi tip de intrare.",
+      "function_parameter_called": "Scrie numit sau numită între tipul intrării și numele ei.",
+      "function_parameter_format": "Fiecare intrare are nevoie de tip și nume. Separă intrările prin virgule sau, în stilul natural, prin și.",
+      "function_parameter_limit": "O funcție poate primi cel mult 16 intrări. Împarte această declarașie în funcții mai mici.",
+      "function_return_type": "După returnează trebuie să urmeze un tip de rezultat acceptat, de exemplu un număr sau text.",
+      "function_example": "De exemplu: {example}",
+      "function_call_unknown": "Nu am găsit o funcție numită '{name}'. Definește-o înainte de acest apel; numele acțiunilor sunt separate.",
+      "function_call_suggestion": "Ai vrut să scrii {name}?",
+      "function_call_name": "Scrie numele funcției după numită. Folosește un identificator precum openDoor; numele cu spații nu sunt acceptate.",
+      "function_call_inputs": "După cu, scrie o expresie de intrare. Separă mai multe intrări prin virgule.",
+      "function_call_missing": "Nu ai dat toate intrările funcției '{name}'. Lipsesc: {parameters}. Număr așteptat: {expected}; primit: {actual}. Separă intrările prin virgule.",
+      "function_call_unneeded": "Funcția '{name}' nu necesită informații suplimentare. Elimină partea care începe cu cu.",
+      "function_call_extra": "Funcția '{name}' a primit prea multe intrări. Număr așteptat: {expected}; primit: {actual}. Elimină intrările suplimentare.",
+      "function_call_type": "Intrarea '{parameter}' a funcției '{name}' necesită {expected}, dar ai dat {actual}.",
+      "function_call_separators": "Fiecare intrare trebuie să fie o expresie completă. Separă intrările prin virgule; închide parantezele apelurilor, listelor și dicționarelor. Nu folosi și pentru a separa intrările.",
+      "function_call_limit": "Un apel de funcție poate primi cel mult 16 intrări.",
+      "function_call_syntax": "Folosește execută funcția numită nume, opțional urmat de cu și intrări separate prin virgule. Un apel compact de sine stătător trebuie să fie un singur apel, precum nume().",
+      "function_answer_name": "După și salvează răspunsul ca, scrie un nume nou de variabilă, precum doubledValue. Cuvintele logice și numele cu spații nu sunt acceptate.",
+      "function_answer_syntax": "Folosește execută funcția numită nume [cu intrări] și salvează răspunsul ca variabilăNouă. Scrie o singură parte de salvare, la sfârșit.",
+      "function_answer_nil": "Funcția '{name}' returnează nil, adică niciun răspuns. Execut-o fără salvare sau folosește reține rezultat ca nume() pentru a reține nil explicit."
+    },
+    "accent_insensitive": true,
+    "terms": {
+      "arithmetic.add": {
+        "description": "Adună două numere.",
+        "category": "Expresii",
+        "example": "2 plus 3"
+      },
+      "arithmetic.subtract": {
+        "description": "Scade al doilea număr din primul.",
+        "category": "Expresii",
+        "example": "5 minus 2"
+      },
+      "arithmetic.multiply": {
+        "description": "Înmulțește două numere.",
+        "category": "Expresii",
+        "example": "2 * 3"
+      },
+      "arithmetic.divide": {
+        "description": "Împarte două numere; împărțirea la zero este o eroare.",
+        "category": "Expresii",
+        "example": "5 / 2"
+      },
+      "arithmetic.floor": {
+        "description": "Împarte și rotunjește în jos la un număr întreg.",
+        "category": "Expresii",
+        "example": "5 // 2"
+      },
+      "arithmetic.modulo": {
+        "description": "Calculează restul împărțirii.",
+        "category": "Expresii",
+        "example": "5 % 2"
+      },
+      "arithmetic.power": {
+        "description": "Ridică un număr la o putere.",
+        "category": "Expresii",
+        "example": "2 ^ 3"
+      },
+      "arithmetic.concat": {
+        "description": "Unește două texte. Ambele valori trebuie să fie texte.",
+        "category": "Expresii",
+        "example": "\"Hello\" .. \"!\""
+      },
+      "comparison.eq": {
+        "description": "Verifică dacă două valori de același tip sunt egale.",
+        "category": "Expresii",
+        "example": "2 == 2"
+      },
+      "comparison.ne": {
+        "description": "Verifică dacă două valori de același tip sunt diferite.",
+        "category": "Expresii",
+        "example": "2 ~= 3"
+      },
+      "comparison.gt": {
+        "description": "Verifică dacă prima valoare este mai mare.",
+        "category": "Expresii",
+        "example": "3 > 2"
+      },
+      "comparison.lt": {
+        "description": "Verifică dacă prima valoare este mai mică.",
+        "category": "Expresii",
+        "example": "2 < 3"
+      },
+      "comparison.ge": {
+        "description": "Verifică dacă prima valoare este mai mare sau egală.",
+        "category": "Expresii",
+        "example": "3 >= 3"
+      },
+      "comparison.le": {
+        "description": "Verifică dacă prima valoare este mai mică sau egală.",
+        "category": "Expresii",
+        "example": "2 <= 3"
+      },
+      "logic.and": {
+        "description": "Ambele condiții trebuie să fie adevărate.",
+        "category": "Expresii",
+        "example": "adevărat și fals"
+      },
+      "logic.or": {
+        "description": "Cel puțin o condiție trebuie să fie adevărată.",
+        "category": "Expresii",
+        "example": "adevărat sau fals"
+      },
+      "logic.not": {
+        "description": "Inversează o condiție logică.",
+        "category": "Expresii",
+        "example": "nu fals"
+      },
+      "value.true": {
+        "description": "Valoarea logică pentru da sau activat.",
+        "category": "Expresii",
+        "example": "adevărat"
+      },
+      "value.false": {
+        "description": "Valoarea logică pentru nu sau dezactivat.",
+        "category": "Expresii",
+        "example": "fals"
+      }
+    },
+    "articles": [
+      "obiectul"
+    ],
+    "function_syntax": {
+      "articles": [
+        "un",
+        "o"
+      ],
+      "called": [
+        "numit",
+        "numită"
+      ],
+      "and": "și"
+    }
+  }
+}

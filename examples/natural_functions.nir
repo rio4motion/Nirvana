@@ -1,0 +1,26 @@
+# Both natural function styles; identifiers and text stay exact.
+the function totalReward with a list called amounts returns a number
+    remember total as 0
+    for each amount in amounts
+        increase total by amount
+    end
+    return total
+end
+
+create a function called doubleNumber that takes a number called value and gives back a number
+    return value * 2
+end
+
+create a function called greetPlayer that takes text called playerName
+    show playerName
+end
+
+create a function called openDoor
+    show "Opening door"
+end
+
+remember rewards as [2, 3, 5]
+remember payout as doubleNumber(totalReward(rewards))
+create a dictionary named settings
+set the Bonus entry in settings to payout
+show settings["Bonus"]

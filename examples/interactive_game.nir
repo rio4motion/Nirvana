@@ -1,0 +1,27 @@
+# A red platform near the Baseplate spawn. Touch it after the spawn shield expires.
+build a part called danger
+color danger red
+size danger to 12 1 12
+move danger to 0 0.5 -14
+anchor danger
+place danger in workspace
+
+# This separate numeric exercise does not change the damage or the platform.
+remember score as 0
+action award with amount
+    increase score by amount
+end
+repeat 5 times
+    do award with 2
+end
+if score is equal to 10 and not score is below 0
+    decrease score by 5
+otherwise
+    increase score by 1
+end
+
+when player touches danger
+    damage player by 20
+    wait 2 seconds
+    heal player by 10
+end

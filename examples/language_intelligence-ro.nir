@@ -1,0 +1,19 @@
+# Verbe echivalente: creează / construiește / fă
+memorează height ca 3
+construiește o piesă denumită "Platform"
+setează dimensiunea Platform la 12, 1, 12
+setează poziția Platform la -1.5, height plus 2, 0
+fixează Platform
+modifică Platform proprietatea material la neon
+
+definește acțiunea raisePlatform cu amount
+    poziționează Platform la -1.5, height + amount, 0
+încheie
+
+parcurge step de la 1 până la 3
+    apelează raisePlatform cu step
+încheie
+
+atunci când jucătorul atinge Platform
+    scrie "Welcome!"
+încheie
