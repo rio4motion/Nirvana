@@ -1,6 +1,6 @@
 # Nirvana feature tracker
 
-Updated 2026-10-23 (statuses re-verified against the repository; no source changes
+Updated 2026-10-23 (check runner added; no compiler, pack or example changes
 since 2026-10-17). This file records evidence and planning; a listed idea or plan
 does **not** authorize implementation. Source is Nirvana 0.4.0 at `E:\Nirvana`;
 historical wheels were not rebuilt. See [current overnight evidence](OVERNIGHT_STABILITY_SPRINT.md), [bug log](OVERNIGHT_BUG_LOG.md), [previous call evidence](CLARITY_SPRINT_2.md), [first clarity evidence](CLARITY_SPRINT.md),
@@ -31,7 +31,7 @@ evidence layers.
 | Natural function calls | Implemented but not Roblox-verified | Yes: run the function called f [with comma-separated inputs]; Romanian executa functia numita f [cu ...], with/without diacritics. Standalone compact user-function calls work too. | Existing 30 focused tests (9 Luau/host methods) and 18 Edge checks retained in overnight regression. | Reads as a direct instruction; design assessment, not a user study. | User-defined functions only; plain calls discard results. Declare functions before calling them. Scope/types/limits stay the same; no implicit Player. Use brackets for lists alongside other inputs. | Preserve alongside answer-saving; verify in Studio. |
 | Natural function return-value capture | Implemented but not Roblox-verified | Approved Syntax #3: run the function called f [with inputs] and save the answer as result. Romanian executa functia numita f [cu intrari] si salveaza raspunsul ca result, including diacritics. Existing Remember/Invoke creates one local and calls once. | 22 focused methods, including 5 official Luau/host methods; capture/keyboard/diagnostic Edge coverage and full regression in the overnight report. | Reads as one instruction; no beginner study claimed. | New variable only; commas between inputs. Declared nil functions have no answer; generic value may still contain nil. Existing compact nil storage remains. No persistence. | Review/run the existing Studio acceptance protocol with natural_answers examples. |
 | Roblox Studio verification | Planned (owner acceptance gate) | Existing manual protocol is ready; actual new-feature verification is not complete. | User previously reported original score-button success; no new Studio evidence since. | Needed before engine claims. | Automated host/browser evidence cannot substitute for Roblox. Coding assistants cannot run it. | Owner records `M3_ROBLOX_STUDIO.md`, including new function example and two-client cases. |
-| Single automated check runner (developer tooling) | Planned | No. Checks are separate commands listed in the overnight report and AGENTS.md. | Not applicable yet. | Not a language feature. | No language, pack, IR or backend change is in scope. | Recommended next implementation task in NEXT_STEPS.md: add `tools/run_checks.py`. |
+| Single automated check runner (developer tooling) | Implemented | Yes: `tools/run_checks.py` runs the six Python-side checks in order; `--browser` adds six Edge suites, one at a time. Per-check PASS/FAIL, duration and result line; logs in `.tools/checks/`; non-zero exit on any failure. | 9 stub-based methods in `tests/test_run_checks.py` (failure, missing program, timeout, ordering, logs, counts); a real full run passed 12/12. | Not a language feature. | Standard library only. A timed-out browser script is killed, but its Edge/server grandchildren may survive. It only calls the existing tools. | Use it for every task's verification step. |
 | Nirvana Studio desktop executable | On hold | No. Current CLI/browser demo remains. | No desktop package tests. | Product plan only. | No desktop Explorer, script selector or packaged application. | Separate approved milestone after language/engine proof. |
 | Nirvana Connect Roblox Studio plugin | On hold | No. | No plugin tests. | Product plan only. | No automatic Studio synchronization or installation. | Define protocol/permissions in a future approved milestone. |
 | Future Luau compatibility expansion | On hold | No new category in this sprint; existing fixed audit preserved. | Existing 30 accepted / 12 rejected probes pass. | Advanced work deferred behind clarity. | Modules/remotes/persistence/metatables and other missing categories stay missing. | Require a separately approved bounded milestone. |
@@ -39,8 +39,10 @@ evidence layers.
 | Gamepass management / ownership checks | Planned | No ownership checks, purchases or entitlement API added. | No gamepass tests or live Roblox proof. | Future capability, not a syntax claim. | Not implemented in this sprint. | Separate approved API/product review; keep outside clarity work. |
 
 The owner's overnight instruction approved Syntax #3 and it is implemented. The
-recommended next implementation task is the check runner in NEXT_STEPS.md; actual
-Studio acceptance remains a separate owner gate using the existing protocol. Optional list
+check runner (Task #4) is implemented. The recommended next task in NEXT_STEPS.md
+is a design proposal for natural collection reads; it is not approved for
+implementation. Actual Studio acceptance remains a separate owner gate using the
+existing protocol. Optional list
 declarations and ordinal indexed-read sentences remain Category C proposals, not
 implemented syntax. The full Studio protocol remains a separate acceptance dependency. No status above claims
 new Roblox verification, native-beginner testing, deployment or a rebuilt release.

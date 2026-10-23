@@ -1,52 +1,61 @@
 # Exact next development task
 
-Updated 2026-10-23 (handoff preparation; no source changes since the
-2026-10-17 [overnight stability sprint](docs/OVERNIGHT_STABILITY_SPRINT.md)).
+Updated 2026-10-23, after Task #4 (the unified check runner) was completed.
 Start with [AGENTS.md](AGENTS.md), [PROJECT_STATE.md](PROJECT_STATE.md), the
 [bug log](docs/OVERNIGHT_BUG_LOG.md) and the [feature tracker](docs/NIRVANA_FEATURE_TRACKER.md).
+Verify with `.\.venv\Scripts\python.exe -X utf8 tools\run_checks.py`.
 Historical wheels were not rebuilt; run the current source.
 
-## Recommended next implementation task (the only one)
+## Recommended next task (the only one): a design proposal, not code
 
-**Add `tools/run_checks.py`: one command that runs every automated check in the
-documented order and prints one pass/fail summary.**
+**Write `docs/COLLECTION_READS_PROPOSAL.md`: a design proposal for natural
+sentences that read one list item and one dictionary entry, in English and
+Romanian. Do not implement it.**
 
-At present the checks are seven separate commands plus six browser scripts, and
-each assistant has to rebuild that list from the sprint reports. A single runner
-makes verification the same for every assistant and every owner review. It is
-developer tooling only. It adds no language feature.
+Why this task: today reads use indexed notation such as `rewards[1]` and
+`settings["Bonus"]`, which fails the golden rule. Changing a collection already
+has natural forms that the read sentences should mirror:
+`set the Bonus entry in settings to 1` and `remove item 1 from rewards`
+(Romanian `seteaza intrarea Bonus din settings la 1`, `elimina elementul 1 din
+rewards`). Both collection rows in
+the feature tracker point to natural reads as the next bounded step. The
+overnight report rated `show the first item in rewards` Category C and listed
+questions the owner must answer before any implementation.
 
-Scope:
+The proposal must cover:
 
-- Default run, in order: `unittest discover -s tests`, `tools/verify_luau.py`,
-  `tools/verify_coverage.py`, `tools/build_catalog.py --check`,
-  `tools/build_sprint_examples.py --check` and `tools/verify_sprint_docs.py`.
-  Use `sys.executable -X utf8`, with the repository root found from the script's
-  own location.
-- With `--browser`, it then runs `node tools/verify_editor_{clarity,m3,stabilization,sprint,calls,overnight}.cjs`
-  strictly one at a time, because they share the clipboard. Browser checks stay
-  opt-in.
-- For each check, print PASS/FAIL, the duration and the result line it already
-  prints (for example `Ran 418 tests`). Exit non-zero if any check fails. Write
-  full logs only under `.tools/checks/`.
-- Use the standard library only. Do not add dependencies. Do not change the
-  compiler, packs, IR, backends, examples, existing tests or existing tools.
+- **Candidate sentences**, two or three per read, each graded against the golden
+  rule and Category A/B/C (see [CLARITY_SPRINT.md](docs/CLARITY_SPRINT.md)). For
+  example `show item 1 of rewards`, `show the first item in rewards` and
+  `show the Bonus entry in settings`. Give Romanian drafts for each, marked as
+  awaiting native review.
+- **Open questions with a recommended answer for each:** which ordinals, if any
+  (first, second, last?); positions taken from variables or expressions;
+  nested collections; quoted and spaced keys; where a read may appear (show,
+  remember, inside expressions); and overlaps with existing grammar (`item`,
+  `entry`, `of` and `in` used as identifiers or in other templates).
+- **Meaning:** how each sentence lowers to the *existing* index IR, with no new
+  IR nodes. Out-of-range positions and missing keys keep their current runtime
+  errors. The diagnostics for wrong types and malformed sentences should be
+  listed with draft wording.
+- **Compatibility:** indexed notation stays supported unchanged, and the
+  proposal lists the existing tests that must keep passing.
+- **A test plan** in English and Romanian, plus one example program per
+  language to add once the proposal is approved.
 
 Done when:
 
-- `.\.venv\Scripts\python.exe -X utf8 tools\run_checks.py` reports 418 tests
-  passing, 29 official Luau fixtures, 30 accepted / 12 rejected probes, the
-  catalog in sync, EN/RO parity and 13 guide programs. With `--browser` it also
-  reports 173 Edge checks.
-- A small new test shows that a failing stub check makes the runner exit
-  non-zero. Do not break real source files to prove this.
-- AGENTS.md "Running tests", PROJECT_STATE.md and the feature tracker point to
-  the runner. Use the AGENTS.md final-report format.
+- The proposal file exists and the two collection rows in the feature tracker
+  link to it as "proposal awaiting owner approval".
+- No change to packs, parser, compiler, IR, backends, examples or tests:
+  `tools\run_checks.py` still reports 427 tests and the other current counts.
+- Use the AGENTS.md final-report format, and stop. Implementation needs the
+  owner's explicit approval of one chosen sentence form.
 
 ## Owner acceptance gate (manual; not a coding-assistant task)
 
 Roblox Studio acceptance is still outstanding. It is the owner's job, and it does
-not block the tooling task above. Use [M3_ROBLOX_STUDIO.md](docs/M3_ROBLOX_STUDIO.md).
+not block the design task above. Use [M3_ROBLOX_STUDIO.md](docs/M3_ROBLOX_STUDIO.md).
 In a server Script, run [natural_answers.nir](examples/natural_answers.nir)'s
 generated Luau and its Romanian equivalent, and confirm the output is exactly
 `10`. Then record the protocol's repeated interactions, hold

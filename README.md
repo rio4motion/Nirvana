@@ -136,6 +136,16 @@ The output uses numbered references when needed to preserve object identity, eve
 
 ## Development and verification
 
+Run every automated check with one command. Add `--browser` to include the Edge
+editor suites, which use the clipboard. Logs go to `.tools/checks/`. See
+[AGENTS.md](AGENTS.md#running-tests).
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 tools\run_checks.py
+```
+
+Individual checks:
+
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe tools\verify_luau.py

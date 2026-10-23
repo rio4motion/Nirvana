@@ -168,6 +168,12 @@ For new behavior, first define a language-neutral schema/IR operation and semant
 
 ## 9. Run tests
 
+**Current single command (2026-10-23):** `.\.venv\Scripts\python.exe -X utf8 tools\run_checks.py`
+runs all six automated checks in order, and `--browser` adds the six Edge
+suites, one at a time. It prints one summary and exits non-zero on any failure.
+Logs go to `.tools/checks/`. The commands below are the original individual
+steps.
+
 From `E:\Nirvana`, with the existing Python environment:
 
 ```powershell

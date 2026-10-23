@@ -4,7 +4,32 @@ Updated 2026-10-17. Workspace: `E:\Nirvana`. Use the current source checkout;
 historical wheels remain unchanged. A local Git repository was created on
 2026-10-23 (branch `main`, no remote); earlier sections predate it.
 
-## Handoff re-verification — 2026-10-23
+## Check runner checkpoint — 2026-10-23 (current)
+
+Task #4 is done, on branch `tooling/check-runner`. `tools/run_checks.py` runs
+every automated check in order and prints one summary; `--browser` adds the six
+Edge suites, one at a time. Logs go to `.tools/checks/<timestamp>/`, and the exit
+code is non-zero if any check fails. It is development tooling only: the compiler,
+parser, IR, backends, packs, examples, existing tests and existing tools are
+unchanged.
+
+Verified with `tools\run_checks.py --browser` (12/12 checks passed, exit 0):
+
+| Check | Result |
+| --- | --- |
+| Python suite | **427 passed** (418 existing + 9 new runner tests), 0 failures/errors/skips |
+| Official Luau | **29 fixtures** passed |
+| Coverage probes | **30 accepted / 12 rejected** |
+| Catalog | in sync, **83 entries** |
+| Bilingual examples | EN/RO IR parity passed |
+| Guide programs | **13 compiled** |
+| Edge | **173 distinct checks** (clarity 43 + 13, m3 16, stabilization 25, sprint 25, calls 18, overnight 33) |
+
+The clarity and m3 scripts each rerun the original 43-check editor suite. The
+runner counts that suite once, as earlier reports did. None of this verifies
+Roblox Studio. Next: [NEXT_STEPS.md](NEXT_STEPS.md).
+
+## Handoff re-verification — 2026-10-23 (historical)
 
 Documentation only; no source, pack, example, test or tool file changed. All 40
 files listed in `docs/OVERNIGHT_CHANGED_FILES.json` still match their recorded

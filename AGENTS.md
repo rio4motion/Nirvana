@@ -64,8 +64,18 @@ in [DEVELOPER_HANDBOOK.md §1](docs/DEVELOPER_HANDBOOK.md) and
 
 ## Running tests
 
-Use the project interpreter from the repository root. Run these on Windows in
-PowerShell:
+Use the project interpreter from the repository root. **Run everything with one
+command** (Windows PowerShell):
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 tools\run_checks.py            # the six checks below, in order
+.\.venv\Scripts\python.exe -X utf8 tools\run_checks.py --browser  # plus the six Edge suites, one at a time
+```
+
+It prints PASS/FAIL, the duration and the result line for each check. It exits
+non-zero if any check fails and saves full logs in `.tools/checks/<timestamp>/`.
+`--browser` takes over the clipboard for about a minute. The individual commands
+are below, for when you need to run one check on its own:
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests        # full suite
@@ -79,8 +89,10 @@ PowerShell:
 
 The browser checks are `node tools\verify_editor_{clarity,m3,stabilization,sprint,calls,overnight}.cjs`.
 They need Edge and `.tools/editor-qa` Playwright. Run them **one at a time**,
-because they share the system clipboard. The full command list and the expected
-counts are in [OVERNIGHT_STABILITY_SPRINT.md §G](docs/OVERNIGHT_STABILITY_SPRINT.md).
+because they share the system clipboard. The clarity and m3 scripts both rerun
+the original 43-check editor suite, so count it once: the runner reports
+**173 distinct Edge checks**. Current expected counts are in
+[PROJECT_STATE.md](PROJECT_STATE.md).
 If `.venv` is missing, run `setup.ps1`.
 
 Evidence layers stay separate: the Python suite, official standalone Luau,
