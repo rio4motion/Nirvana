@@ -1,61 +1,55 @@
 # Exact next development task
 
-Updated 2026-10-23, after Task #4 (the unified check runner) was completed.
+Updated 2026-10-24, after the collection-reads design proposal was written.
 Start with [AGENTS.md](AGENTS.md), [PROJECT_STATE.md](PROJECT_STATE.md), the
 [bug log](docs/OVERNIGHT_BUG_LOG.md) and the [feature tracker](docs/NIRVANA_FEATURE_TRACKER.md).
 Verify with `.\.venv\Scripts\python.exe -X utf8 tools\run_checks.py`.
 Historical wheels were not rebuilt; run the current source.
 
-## Recommended next task (the only one): a design proposal, not code
+## Next task (the only one): implement natural collection reads, after approval
 
-**Write `docs/COLLECTION_READS_PROPOSAL.md`: a design proposal for natural
-sentences that read one list item and one dictionary entry, in English and
-Romanian. Do not implement it.**
+**Blocked until the owner approves decisions D1–D9 in
+[COLLECTION_READS_PROPOSAL.md §11](docs/COLLECTION_READS_PROPOSAL.md#11-decisions-needed-from-the-owner).
+Do not start implementing before that approval is given in chat.** The owner
+may approve, change or reject each decision; implement only what is approved.
 
-Why this task: today reads use indexed notation such as `rewards[1]` and
-`settings["Bonus"]`, which fails the golden rule. Changing a collection already
-has natural forms that the read sentences should mirror:
-`set the Bonus entry in settings to 1` and `remove item 1 from rewards`
-(Romanian `seteaza intrarea Bonus din settings la 1`, `elimina elementul 1 din
-rewards`). Both collection rows in
-the feature tracker point to natural reads as the next bounded step. The
-overnight report rated `show the first item in rewards` Category C and listed
-questions the owner must answer before any implementation.
+Once approved, implement exactly the approved read sentences in English and
+Romanian. The proposal's recommended forms are:
 
-The proposal must cover:
+| Read | English | Romanian (awaiting native review) |
+| --- | --- | --- |
+| List item | `item 2 of rewards`, `item position of rewards`, `item (i + 1) of rewards` | `elementul 2 din rewards`, `elementul position din rewards`, `elementul (i + 1) din rewards` |
+| First / last | `the first item of rewards`, `the last item of rewards` | `primul element din rewards`, `ultimul element din rewards` |
+| Dictionary entry | `the Bonus entry in settings`, `Bonus entry in settings`, `the "Player Bonus" entry in settings` | `intrarea Bonus din settings`, `intrarea "Player Bonus" din settings` |
 
-- **Candidate sentences**, two or three per read, each graded against the golden
-  rule and Category A/B/C (see [CLARITY_SPRINT.md](docs/CLARITY_SPRINT.md)). For
-  example `show item 1 of rewards`, `show the first item in rewards` and
-  `show the Bonus entry in settings`. Give Romanian drafts for each, marked as
-  awaiting native review.
-- **Open questions with a recommended answer for each:** which ordinals, if any
-  (first, second, last?); positions taken from variables or expressions;
-  nested collections; quoted and spaced keys; where a read may appear (show,
-  remember, inside expressions); and overlaps with existing grammar (`item`,
-  `entry`, `of` and `in` used as identifiers or in other templates).
-- **Meaning:** how each sentence lowers to the *existing* index IR, with no new
-  IR nodes. Out-of-range positions and missing keys keep their current runtime
-  errors. The diagnostics for wrong types and malformed sentences should be
-  listed with draft wording.
-- **Compatibility:** indexed notation stays supported unchanged, and the
-  proposal lists the existing tests that must keep passing.
-- **A test plan** in English and Romanian, plus one example program per
-  language to add once the proposal is approved.
+Scope once approved:
+
+- Each read lowers to the existing `ir.Index`, and `last` to
+  `Index(c, Length(c))`, with no new IR, backend or helper code.
+- Add the words to both packs as data, next to `length of`, plus the draft
+  diagnostics of proposal §6, editor completions and guide entries, and
+  catalog entries.
+- Keep indexed notation and every identifier named `item`, `entry`, `first`,
+  `last`, `of` or `the` working exactly as today.
+- Don't change the one-word slots (`count … from … to …`, `restore … from …`);
+  give their diagnostic instead.
+- Add the tests in proposal §9 and the two example programs in §10, with
+  generated `.luau` siblings.
 
 Done when:
 
-- The proposal file exists and the two collection rows in the feature tracker
-  link to it as "proposal awaiting owner approval".
-- No change to packs, parser, compiler, IR, backends, examples or tests:
-  `tools\run_checks.py` still reports 427 tests and the other current counts.
-- Use the AGENTS.md final-report format, and stop. Implementation needs the
-  owner's explicit approval of one chosen sentence form.
+- Every §9 test passes in both languages, and `tools\run_checks.py --browser`
+  passes: the 427 existing tests plus the new ones, 29 or more Luau fixtures,
+  30/12 probes unchanged, the catalog in sync, EN/RO parity, 13 or more guide
+  programs, and 173 or more Edge checks.
+- The protected files in AGENTS.md are unchanged.
+- The feature tracker, PROJECT_STATE.md and this file are updated. Use the
+  AGENTS.md final-report format, and stop.
 
 ## Owner acceptance gate (manual; not a coding-assistant task)
 
 Roblox Studio acceptance is still outstanding. It is the owner's job, and it does
-not block the design task above. Use [M3_ROBLOX_STUDIO.md](docs/M3_ROBLOX_STUDIO.md).
+not block the task above. Use [M3_ROBLOX_STUDIO.md](docs/M3_ROBLOX_STUDIO.md).
 In a server Script, run [natural_answers.nir](examples/natural_answers.nir)'s
 generated Luau and its Romanian equivalent, and confirm the output is exactly
 `10`. Then record the protocol's repeated interactions, hold
@@ -84,11 +78,11 @@ simulated-host and browser evidence.
 
 ## Not approved
 
-No new syntax construct is approved by this handoff. The list-declaration
-(`create a list called rewards containing 2, 3, and 5`) and ordinal-index
-(`show the first item in rewards`) ideas were reviewed as Category C and remain
-proposals. Before either one is implemented, the owner must specify Boolean/list
-boundaries, ordinals, dynamic indexes, nested collections, literal text and
+No new syntax construct is approved by this handoff. The collection reads above
+await approval (proposal §11). The list-declaration idea
+(`create a list called rewards containing 2, 3, and 5`) remains a Category C
+proposal with no design yet. Before it is implemented, the owner must specify
+the comma/Boolean `and` boundary, zero and nested inputs, quoted data and
 rejection diagnostics.
 
 Full Live Explain modes, connector lines, automatic block indentation, desktop

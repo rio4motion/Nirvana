@@ -4,7 +4,25 @@ Updated 2026-10-17. Workspace: `E:\Nirvana`. Use the current source checkout;
 historical wheels remain unchanged. A local Git repository was created on
 2026-10-23 (branch `main`, no remote); earlier sections predate it.
 
-## Check runner checkpoint — 2026-10-23 (current)
+## Collection-reads design checkpoint — 2026-10-24 (current)
+
+Design only, on branch `design/collection-reads`, which starts from
+`tooling/check-runner`. [docs/COLLECTION_READS_PROPOSAL.md](docs/COLLECTION_READS_PROPOSAL.md)
+proposes natural reads in English and Romanian:
+
+- `item 2 of rewards` / `elementul 2 din rewards`;
+- `the first item of rewards` and `the last item of rewards` /
+  `primul element din rewards` and `ultimul element din rewards`;
+- `the Bonus entry in settings` / `intrarea Bonus din settings`.
+
+Each lowers to the existing `ir.Index`. The proposal covers grammar conflicts,
+which were checked by running the current parser's split step on hypothetical
+lines, plus draft diagnostics, compatibility and a test plan. **Nothing is
+implemented, and it awaits owner approval of decisions D1–D9.** Romanian
+wording awaits native review. No pack, parser, compiler, IR, backend, example,
+test or tool file changed; the counts below still hold.
+
+## Check runner checkpoint — 2026-10-23
 
 Task #4 is done, on branch `tooling/check-runner`. `tools/run_checks.py` runs
 every automated check in order and prints one summary; `--browser` adds the six
